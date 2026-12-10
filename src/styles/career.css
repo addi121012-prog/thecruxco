@@ -196,7 +196,7 @@
 .cx-hero__art { background: var(--paper); border: 2px solid var(--edge); box-shadow: 10px 10px 0 var(--brand); color: var(--ink); }
 .cx-btn { border-width: 2px; border-radius: 10px; font-weight: 700; }
 .cx-band .cx-btn--ghost { border-color: var(--pink-ink); color: var(--pink-ink); }
-.cx-band .cx-btn--ghost:hover { background: rgba(255,255,255,.4); }
+.cx-band .cx-btn--ghost:hover { background: rgba(61,15,30,.08); }
 .cx-usp { border: 2px solid var(--edge); border-radius: 14px; }
 .cx-usp div { border-right: 2px solid var(--edge) !important; }
 .cx-usp div:last-child { border-right: 0 !important; }
@@ -228,7 +228,7 @@
 .cx-panel { border: 2px solid var(--edge); box-shadow: 10px 10px 0 var(--brand); }
 .cx-auth__pitch h1 { font-weight: 900; letter-spacing: -0.04em; }
 .cx-checkout h1 { font-weight: 900; letter-spacing: -0.035em; }
-.cx-cert { border-color: #04140D; box-shadow: 12px 12px 0 #00A86B; background: #fff; }
+.cx-cert { border-color: #04140D; box-shadow: 12px 12px 0 #00A86B; background: #E6F4EC; }
 .cx-cert::before { border-color: #CFE9DD; }
 .cx-cert .brand-l span { color: #00A86B; }
 .cx-cert .seal { background: #00A86B; color: #04140D; }
