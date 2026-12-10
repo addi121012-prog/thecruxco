@@ -17,6 +17,11 @@ export const TIER_PRICING: Record<Tier, { price: number; listPrice: number; labe
 
 export const OFFER_LABEL = 'Launch offer';
 
+// Preview switch: while true, checkout shows "Skip payment (preview)" on the live site,
+// so anyone can enrol without paying. Those enrolments are saved with source='preview'.
+// Set to false once Razorpay is live.
+export const FREE_PREVIEW = true;
+
 export interface Course {
   slug: string;
   title: string;

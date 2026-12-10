@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CareerBar from '../../../components/CareerBar.astro';
-import { getCourse, priceOf, OFFER_LABEL } from '../../../config/career';
+import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW } from '../../../config/career';
 import { careerContext, isEnrolled, razorpayConfig } from '../../../server/career/core';
 import '../../../styles/career.css';
 export const prerender = false;
@@ -40,10 +40,10 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
       <div class="cx-err" id="err" role="alert"></div>
       <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
       <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
-      {!payReady && (
+      {(FREE_PREVIEW || !payReady) && (
         <div class="cx-note" id="note">
-          Online payments are being switched on. Please check back shortly, or write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.
-          {!rz.isProd && <div style="margin-top:10px"><button class="cx-btn cx-btn--ghost cx-btn--block" id="dev" type="button">Test mode: enrol without paying</button></div>}
+          {FREE_PREVIEW ? 'Preview mode: payments are not switched on yet. You can enter the course without paying.' : <>Online payments are being switched on. Please check back shortly, or write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.</>}
+          {(FREE_PREVIEW || !rz.isProd) && <div style="margin-top:10px"><button class="cx-btn cx-btn--ghost cx-btn--block" id="dev" type="button">Skip payment (preview)</button></div>}
         </div>
       )}
       <p class="cx-alt" style="font-size:12.5px">One-time payment. Prices include GST where applicable. <a href="/refund-policy/">Refund policy</a></p>
