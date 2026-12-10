@@ -9,6 +9,8 @@ export async function GET() {
   const staticPages = [
     { url: '/', priority: '1.0', changefreq: 'daily' },
     { url: '/career/', priority: '1.0', changefreq: 'weekly' },
+    { url: '/terms/', priority: '0.3', changefreq: 'yearly' },
+    { url: '/refund-policy/', priority: '0.3', changefreq: 'yearly' },
     { url: '/reviews/', priority: '0.9', changefreq: 'weekly' },
     { url: '/essays/', priority: '0.9', changefreq: 'daily' },
     { url: '/about/', priority: '0.6', changefreq: 'monthly' },

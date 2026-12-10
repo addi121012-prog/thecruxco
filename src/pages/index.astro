@@ -1,19 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
-import { BOARD } from '../config/career';
+import { COURSES, TIER_PRICING } from '../config/career';
 import '../styles/career.css';
 
-const desc = 'The Crux is a growing family of things worth your time. The Crux Career is open: exam-ready study material, opening soon.';
+const desc = 'The Crux is a growing family of things worth your time. The Crux Career is open: short, hands-on professional courses with a verifiable certificate.';
+const first = COURSES.find((c) => c.status === 'live');
 ---
 <Base title={SITE.name} description={desc}>
-  <section class="container-wide cx-hero">
+  <section class="container-wide cx-hero cx-hero--solo">
     <span class="cx-eyebrow">The Crux</span>
     <h1>Cut <span class="cx-mark">through</span> the noise.</h1>
-    <p class="cx-lede">The Crux is a growing family of things worth your time: study material, a store, articles and a lifestyle section. <strong>One is open today, The Crux Career.</strong> The rest are on the way.</p>
+    <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a store, articles and a lifestyle section. <strong>One is open today, The Crux Career.</strong> The rest are on the way.</p>
     <div class="cx-actions">
       <a class="btn-solid" href="/career/">Open The Crux Career →</a>
-      <span class="cx-count" id="cx-count">CBSE boards start {BOARD.startLabel} · <b id="cx-days">--</b> days to go</span>
+      {first && <a class="cx-count" href="/career/#courses">New: <b>{first.title}</b> · ₹{TIER_PRICING[first.tier].price}</a>}
     </div>
   </section>
 
@@ -25,7 +26,7 @@ const desc = 'The Crux is a growing family of things worth your time. The Crux C
       <a class="cx-tile cx-tile--open" href="/career/">
         <span class="cx-pill cx-pill--live">OPEN NOW</span>
         <h3>The Crux Career</h3>
-        <p>Exam-ready study material, opening soon.</p>
+        <p>Hands-on professional courses with a certificate. First up: Product Management.</p>
         <span class="cx-go">Enter →</span>
       </a>
       <div class="cx-tile cx-tile--soon">
@@ -46,13 +47,4 @@ const desc = 'The Crux is a growing family of things worth your time. The Crux C
     </div>
   </section>
 
-  <script is:inline define:vars={{ start: BOARD.start }}>
-    (function () {
-      var d = Math.ceil((new Date(start).getTime() - Date.now()) / 86400000);
-      var el = document.getElementById('cx-days');
-      if (!el) return;
-      if (d > 0) el.textContent = d;
-      else document.getElementById('cx-count').textContent = 'Board season is here. Good luck.';
-    })();
-  </script>
 </Base>

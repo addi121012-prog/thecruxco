@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/career.css';
+---
+<Base title="Reset password · The Crux Career" description="Reset your The Crux Career password." noindex>
+  <div class="container-wide cx-auth">
+    <div class="cx-auth__pitch">
+      <span class="cx-eyebrow">The Crux Career</span>
+      <h1>Forgot your password?</h1>
+      <p class="cx-lede" style="margin-top:0">Enter your email and we will send you a link to set a new one.</p>
+    </div>
+    <div class="cx-panel">
+      <h2>Reset password</h2>
+      <p class="sub">The link is valid for one hour.</p>
+      <form id="f" novalidate>
+        <div class="cx-field"><label for="email">Email</label><input class="cx-input" id="email" type="email" autocomplete="email" required /></div>
+        <div class="cx-err" id="err" role="alert"></div>
+        <button class="cx-btn cx-btn--block" type="submit">Send reset link</button>
+      </form>
+      <p class="cx-alt"><a href="/career/login/">Back to log in</a></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('f'), err = document.getElementById('err');
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault(); if (!f.reportValidity()) return;
+        var b = f.querySelector('button'); b.disabled = true; err.textContent = '';
+        try {
+          var r = await fetch('/api/auth/request-reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email').value, ctx: 'career' }) });
+          var d = await r.json().catch(function () { return {}; });
+          if (!r.ok || !d.ok) throw new Error(d.error || 'Something went wrong.');
+          f.innerHTML = '<p style="font-size:15px">' + 'If that email has an account, a reset link is on its way. Check your inbox and spam folder.' + '</p>';
+        } catch (ex) { err.textContent = ex.message; b.disabled = false; }
+      });
+    })();
+  </script>
+</Base>

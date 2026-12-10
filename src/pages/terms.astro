@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { TIER_PRICING } from '../config/career';
+---
+<Base title="Terms of use" description="Terms for using The Crux and buying courses on The Crux Career.">
+  <article class="container">
+    <header style="padding-top:32px;">
+      <span class="kicker">Legal</span>
+      <h1>Terms of use</h1>
+      <p class="dateline">Last updated: 10 December 2026</p>
+    </header>
+    <div class="prose">
+      <p>These terms apply to thecruxco.com and to courses sold on The Crux Career. By creating an account or buying a course you agree to them.</p>
+      <h2>1. Your account</h2>
+      <p>Give accurate details, especially your name, because it appears on your certificate. Keep your password private. One account is for one person; please do not share logins.</p>
+      <h2>2. Courses and pricing</h2>
+      <p>Major courses cost ₹{TIER_PRICING.major.price} and minor courses ₹{TIER_PRICING.minor.price}, unless a different price is shown at checkout. Payment is one-time; there is no subscription. Prices include applicable taxes unless stated otherwise.</p>
+      <h2>3. Access</h2>
+      <p>Once your payment is confirmed you get access to the course for as long as The Crux Career operates, with no expiry date. If we ever retire a course, we will give at least 90 days' notice so you can finish it and download your certificate.</p>
+      <h2>4. Certificates</h2>
+      <p>A certificate is issued when you complete the course requirements and pass the final exam. It confirms completion of a course by The Crux. It is not a degree, diploma or government-accredited qualification. We may revoke a certificate obtained through cheating or account sharing.</p>
+      <h2>5. Acceptable use</h2>
+      <p>Course content is for your personal learning. Do not copy, resell, publish or share it, or your account, with others.</p>
+      <h2>6. Refunds</h2>
+      <p>See our <a href="/refund-policy/">refund policy</a>.</p>
+      <h2>7. Liability</h2>
+      <p>We work hard to keep courses accurate and useful, but they are educational material, not professional advice, and do not guarantee a job or a particular result. To the extent the law allows, our total liability for any claim is limited to the amount you paid for the course concerned.</p>
+      <h2>8. Contact</h2>
+      <p>Questions about these terms: <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>. These terms are governed by the laws of India.</p>
+    </div>
+  </article>
+</Base>

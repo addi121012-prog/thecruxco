@@ -11,13 +11,15 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const db = getDB(locals);
     const env = getEnv(locals);
     if (!(await rateLimit(db, 'reset:' + clientIp(request), 10, 3600000))) return fail('Too many attempts. Please wait a while and try again.', 429);
-    const email = vEmail((await readBody(request)).email);
+    const body = await readBody(request);
+    const email = vEmail(body.email);
+    const career = body.ctx === 'career';
     const user: any = await first(db, 'SELECT * FROM users WHERE email=?', [email]);
     if (user) {
       const tk = token(24);
       const t = Date.now();
       await run(db, 'INSERT INTO password_resets (id,user_id,token,created_at,expires_at) VALUES (?,?,?,?,?)', [uid('pr'), user.id, tk, t, t + 3600_000]);
-      const link = `${new URL(request.url).origin}/reset-password?token=${tk}`;
+      const link = `${new URL(request.url).origin}/reset-password?token=${tk}${career ? '&ctx=career' : ''}`;
       await sendEmail(env, email, 'Reset your The Crux password', `<p>Reset your password using the link below (valid 1 hour):</p><p><a href="${link}">${link}</a></p>`, `Reset your password: ${link}`);
     }
     // Never reveal whether the email exists.

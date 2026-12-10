@@ -1,0 +1,63 @@
+---
+import { getCourse, CAREER } from '../../../config/career';
+import { COURSE_CONTENT } from '../../../courses/product-management';
+import { EXAMS } from '../../../server/career/exams';
+import { careerContext, isEnrolled } from '../../../server/career/core';
+import { first } from '../../../server/db';
+import '../../../styles/global.css';
+import '../../../styles/career.css';
+import '../../../styles/learn.css';
+export const prerender = false;
+
+const slug = String(Astro.params.slug || '');
+const course = getCourse(slug);
+const content = COURSE_CONTENT[slug];
+if (!course || !content) return Astro.redirect('/career/');
+const { db, user } = await careerContext(Astro.locals, Astro.request);
+const here = `/career/learn/${slug}/`;
+if (!user) return Astro.redirect(`/career/login/?next=${encodeURIComponent(here)}`);
+if (!(await isEnrolled(db, user.id, slug))) return Astro.redirect(`/career/checkout/${slug}/`);
+
+const prog: any = await first(db, 'SELECT data FROM career_progress WHERE user_id=? AND course_slug=?', [user.id, slug]);
+const cert: any = await first(db, 'SELECT code, score FROM career_certificates WHERE user_id=? AND course_slug=?', [user.id, slug]);
+const exam = (EXAMS[slug] || []).map((q) => ({ q: q.q, o: q.o })); // no answers
+const data = {
+  slug, title: content.title, intro: content.intro, credits: content.credits,
+  modules: content.modules, exam, passMark: CAREER.passMark,
+  progress: prog ? JSON.parse(prog.data) : null,
+  user: { name: user.name || '', email: user.email },
+  cert: cert ? { code: cert.code, score: cert.score } : null,
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{content.title} · The Crux Career</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script is:inline>
+    try { var t = localStorage.getItem('crux-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body class="lx">
+  <header class="lx-top">
+    <div class="lx-top__row">
+      <button class="lx-menu" id="lx-menu" type="button" aria-controls="lx-side" aria-expanded="false">Contents</button>
+      <a class="lx-brand" href="/career/">The Crux<span>.</span> Career</a>
+      <div class="lx-title">{content.title}</div>
+      <div class="lx-prog"><div class="lx-prog__bar"><span id="lx-bar"></span></div><span id="lx-pct">0%</span></div>
+      <span class="lx-save" id="lx-save" aria-live="polite"></span>
+      <a class="lx-out" href="/api/career/auth/logout">Log out</a>
+    </div>
+  </header>
+  <div class="lx-body">
+    <nav class="lx-side" id="lx-side" aria-label="Course contents"></nav>
+    <main class="lx-main"><article class="lx-art" id="lx-view"><p class="lx-meta">Loading your course…</p></article></main>
+  </div>
+  <script type="application/json" id="cx-data" set:html={json}></script>
+  <script src="/career/player.js" is:inline defer></script>
+</body>
+</html>

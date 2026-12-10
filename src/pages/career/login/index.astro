@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CareerAuthForm from '../../../components/CareerAuthForm.astro';
+import '../../../styles/career.css';
+---
+<Base title="Log in · The Crux Career" description="Log in to The Crux Career." noindex>
+  <div class="container-wide cx-auth">
+    <div class="cx-auth__pitch">
+      <span class="cx-eyebrow">The Crux Career</span>
+      <h1>Pick up <span class="cx-mark">where you left off</span>.</h1>
+      <p class="cx-lede" style="margin-top:0">Your progress is saved after every lesson and exercise.</p>
+    </div>
+    <CareerAuthForm mode="login" />
+  </div>
+</Base>

@@ -6,6 +6,8 @@ import { loadContext } from './server/workspace';
 export const onRequest = defineMiddleware(async (context, next) => {
   const { locals, request, url } = context;
   const path = url.pathname;
+  // The Crux Career routes load the session themselves (some work logged out, e.g. the webhook).
+  if (path.startsWith('/api/career/')) return next();
   const needsRuntime = path.startsWith('/app') || path.startsWith('/api');
   if (!needsRuntime) return next();
 

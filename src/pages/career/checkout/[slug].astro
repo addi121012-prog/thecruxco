@@ -1,0 +1,90 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CareerBar from '../../../components/CareerBar.astro';
+import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW } from '../../../config/career';
+import { careerContext, isEnrolled, razorpayConfig } from '../../../server/career/core';
+import '../../../styles/career.css';
+export const prerender = false;
+
+const slug = String(Astro.params.slug || '');
+const course = getCourse(slug);
+if (!course || course.status !== 'live') return Astro.redirect('/career/');
+const { db, user } = await careerContext(Astro.locals, Astro.request);
+const here = `/career/checkout/${slug}/`;
+if (!user) return Astro.redirect(`/career/signup/?next=${encodeURIComponent(here)}`);
+if (await isEnrolled(db, user.id, slug)) return Astro.redirect(`/career/learn/${slug}/`);
+const p = priceOf(course);
+const rz = razorpayConfig(Astro.locals);
+const payReady = !!(rz.keyId && rz.keySecret);
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+---
+<Base title={`Enrol · ${course.title}`} description={course.tagline} noindex>
+  <CareerBar />
+  <div class="container-wide cx-checkout">
+    <div>
+      <span class="cx-eyebrow">{p.label} · Lifetime access</span>
+      <h1>{course.title}</h1>
+      <p class="cx-lede" style="margin-top:0">{course.tagline}</p>
+      <h3 style="font-family:var(--sans);font-size:16px;margin:28px 0 8px">What you will be able to do</h3>
+      <ul class="cx-outcomes">{course.outcomes.map((o) => <li>{o}</li>)}</ul>
+      <p class="cx-fine">{course.modules} modules · {course.lessons} lessons with exercises · module checkpoints · graded final exam · certificate · {course.hours}</p>
+    </div>
+    <aside class="cx-panel">
+      <h2>Order summary</h2>
+      <p class="sub">Signed in as {user.email}</p>
+      <div class="cx-sum">
+        <div class="line"><span>{course.title}</span><s>{inr(p.listPrice)}</s></div>
+        <div class="line off"><span>{OFFER_LABEL} ({p.off}% off)</span><span>−{inr(p.listPrice - p.price)}</span></div>
+        <div class="line total"><span>Total</span><span>{inr(p.price)}</span></div>
+      </div>
+      <div class="cx-err" id="err" role="alert"></div>
+      <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
+      <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
+      {(FREE_PREVIEW || !payReady) && (
+        <div class="cx-note" id="note">
+          {FREE_PREVIEW ? 'Preview mode: payments are not switched on yet. You can enter the course without paying.' : <>Online payments are being switched on. Please check back shortly, or write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.</>}
+          {(FREE_PREVIEW || !rz.isProd) && <div style="margin-top:10px"><button class="cx-btn cx-btn--ghost cx-btn--block" id="dev" type="button">Skip payment (preview)</button></div>}
+        </div>
+      )}
+      <p class="cx-alt" style="font-size:12.5px">One-time payment. Prices include GST where applicable. <a href="/refund-policy/">Refund policy</a></p>
+    </aside>
+  </div>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" is:inline defer></script>
+  <script is:inline define:vars={{ slug, payReady }}>
+    (function () {
+      var btn = document.getElementById('pay'), err = document.getElementById('err');
+      function post(url, body) {
+        return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) { var e = new Error(d.error || 'Something went wrong'); e.data = d; throw e; } return d; }); });
+      }
+      function reset(msg) { btn.disabled = false; btn.textContent = btn.getAttribute('data-label'); if (msg) err.textContent = msg; }
+      btn.setAttribute('data-label', btn.textContent);
+      if (!payReady) btn.disabled = true;
+      btn.addEventListener('click', function () {
+        err.textContent = ''; btn.disabled = true; btn.textContent = 'Opening payment…';
+        post('/api/career/order', { course: slug }).then(function (o) {
+          if (o.enrolled) { location.href = o.redirect; return; }
+          if (!window.Razorpay) { reset('The payment window did not load. Please check your connection and try again.'); return; }
+          var rzp = new window.Razorpay({
+            key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency,
+            name: 'The Crux Career', description: o.course,
+            prefill: { name: o.name, email: o.email }, theme: { color: '#0E0E0E' },
+            handler: function (res) {
+              btn.textContent = 'Confirming payment…';
+              post('/api/career/verify', res).then(function (d) { location.href = d.redirect; })
+                .catch(function (e) { reset(e.message); });
+            },
+            modal: { ondismiss: function () { reset(''); } },
+          });
+          rzp.on('payment.failed', function (r) { reset((r && r.error && r.error.description) || 'Payment failed. No money was taken. Please try again.'); });
+          rzp.open();
+        }).catch(function (e) { reset(e.message); });
+      });
+      var dev = document.getElementById('dev');
+      if (dev) dev.addEventListener('click', function () {
+        dev.disabled = true;
+        post('/api/career/dev-enroll', { course: slug }).then(function (d) { location.href = d.redirect; }).catch(function (e) { dev.disabled = false; err.textContent = e.message; });
+      });
+    })();
+  </script>
+</Base>
