@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { first } from '../../../server/db';
+import { careerContext } from '../../../server/career/core';
+import { getCourse } from '../../../config/career';
+import '../../../styles/career.css';
+export const prerender = false;
+
+const code = String(Astro.params.code || '').toUpperCase().slice(0, 40);
+const { db } = await careerContext(Astro.locals, Astro.request);
+const c: any = await first(db, 'SELECT * FROM career_certificates WHERE code=?', [code]);
+const course = c ? getCourse(c.course_slug) : null;
+const issued = c ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(c.issued_at)) : '';
+const url = new URL(`/career/certificate/${code}/`, Astro.site).toString();
+const li = c && course ? `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(course.title)}&organizationName=${encodeURIComponent('The Crux Career')}&issueYear=${new Date(c.issued_at).getFullYear()}&issueMonth=${new Date(c.issued_at).getMonth() + 1}&certUrl=${encodeURIComponent(url)}&certId=${encodeURIComponent(code)}` : '';
+if (!c) Astro.response.status = 404;
+---
+<Base title={c ? `Certificate · ${c.name}` : 'Certificate not found'} description={c && course ? `${c.name} completed ${course.title} on The Crux Career.` : 'Certificate verification'} noindex={!c}>
+  <div class="container-wide cx-cert-wrap">
+    {c && course ? (
+      <>
+        <div class="cx-verified">✓ Verified certificate · ID {code}</div>
+        <div class="cx-cert">
+          <div class="seal">THE CRUX<br/>CAREER<br/>CERTIFIED</div>
+          <div class="brand-l">The Crux<span>.</span> Career</div>
+          <div class="kicker">Certificate of completion</div>
+          <div class="who">{c.name}</div>
+          <div class="what">has completed <b>{course.title}</b>, a {course.modules}-module hands-on course, and passed the graded final exam with a score of <b>{c.score}%</b>.</div>
+          <div class="foot">
+            <div>Issued<b>{issued}</b></div>
+            <div>Certificate ID<b>{code}</b></div>
+            <div>Verify at<b>thecruxco.com/career</b></div>
+          </div>
+        </div>
+        <div class="cx-cert-actions">
+          <a class="cx-btn" href={li} target="_blank" rel="noopener">Add to LinkedIn</a>
+          <button class="cx-btn cx-btn--ghost" type="button" id="copy">Copy link</button>
+          <button class="cx-btn cx-btn--ghost" type="button" onclick="window.print()">Print or save as PDF</button>
+        </div>
+        <p class="cx-fine" style="text-align:center">This certificate confirms completion of a course by The Crux. It is not a university degree or government-accredited qualification.</p>
+        <script is:inline define:vars={{ url }}>
+          document.getElementById('copy').addEventListener('click', function (e) {
+            var b = e.currentTarget;
+            (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = 'Link copied'; }, function () { b.textContent = url; });
+          });
+        </script>
+      </>
+    ) : (
+      <section class="cx-sec" style="text-align:center">
+        <h1>Certificate not found</h1>
+        <p class="cx-sub" style="margin:0 auto 20px">We could not find a certificate with the ID <b>{code}</b>. Check the ID and try again.</p>
+        <a class="cx-btn" href="/career/">Go to The Crux Career</a>
+      </section>
+    )}
+  </div>
+</Base>

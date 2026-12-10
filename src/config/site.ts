@@ -7,7 +7,7 @@ export const SITE = {
   url: 'https://thecruxco.com',
   tagline: 'Cut through the noise.',
   description:
-    'The Crux is a growing family of things worth your time. The Crux Career is open: exam-ready study material, opening soon.',
+    'The Crux is a growing family of things worth your time. The Crux Career is open: hands-on professional courses with a verifiable certificate.',
   email: 'hello@thecruxco.com',
   location: 'India',
   // The daily-takes section. Rename here to change it everywhere (route stays /essays).

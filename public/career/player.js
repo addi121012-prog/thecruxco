@@ -1,0 +1,377 @@
+/* The Crux Career course player. Plain JS, no build step. */
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('cx-data').textContent);
+  var P = Object.assign({ done: {}, ex: {}, quiz: {}, last: '' }, D.progress || {});
+  ['done', 'ex', 'quiz'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+  var side = document.getElementById('lx-side');
+  var view = document.getElementById('lx-view');
+  var welcome = /[?&]welcome=1/.test(location.search);
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  function inr(n) {
+    n = Math.round(Number(n) || 0);
+    var a = Math.abs(n);
+    if (a >= 1e7) return '₹' + (n / 1e7).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' crore';
+    if (a >= 1e5) return '₹' + (n / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' lakh';
+    return '₹' + n.toLocaleString('en-IN');
+  }
+
+  // ---------- structure ----------
+  var flat = [];
+  D.modules.forEach(function (m, mi) {
+    m.lessons.forEach(function (l, li) { flat.push({ kind: 'lesson', id: l.id, m: m, mi: mi, l: l, li: li }); });
+    flat.push({ kind: 'check', id: m.id + '-check', m: m, mi: mi });
+  });
+  var byId = {}; flat.forEach(function (x, i) { x.i = i; byId[x.id] = x; });
+  function passNeed(m) { return Math.ceil(m.checkpoint.length * 0.75); }
+  function quizPassed(m) { return (P.quiz[m.id] || 0) >= passNeed(m); }
+  function modDone(m) { return m.lessons.every(function (l) { return P.done[l.id]; }) && quizPassed(m); }
+  function allDone() { return D.modules.every(modDone); }
+  function pct() {
+    var tot = 0, got = 0;
+    D.modules.forEach(function (m) { m.lessons.forEach(function (l) { tot++; if (P.done[l.id]) got++; }); tot++; if (quizPassed(m)) got++; });
+    return Math.round((got / tot) * 100);
+  }
+
+  // ---------- saving ----------
+  var saveTimer = null, saving = false, dirty = false;
+  var saveEl = document.getElementById('lx-save');
+  function save() { dirty = true; saveEl.textContent = 'Saving…'; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700); }
+  function flush(keepalive) {
+    if (!dirty || saving) return;
+    saving = true; dirty = false;
+    fetch('/api/career/progress', { method: 'PUT', keepalive: !!keepalive, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: D.slug, data: P }) })
+      .then(function (r) { if (!r.ok) throw new Error(); saveEl.textContent = 'Saved'; })
+      .catch(function () { dirty = true; saveEl.textContent = 'Offline, retrying'; setTimeout(flush, 5000); })
+      .then(function () { saving = false; if (dirty) flush(); });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(true); });
+
+  // ---------- sidebar ----------
+  function renderSide(cur) {
+    var curMod = cur && byId[cur] ? byId[cur].m.id : null;
+    var h = '';
+    D.modules.forEach(function (m, mi) {
+      var ld = m.lessons.filter(function (l) { return P.done[l.id]; }).length;
+      var open = m.id === curMod;
+      h += '<div class="lx-mod' + (modDone(m) ? ' done' : '') + (open ? ' open' : '') + '" data-mod="' + m.id + '">' +
+        '<button type="button" data-toggle="' + m.id + '"><span class="n">' + (modDone(m) ? '✓' : mi + 1) + '</span><span>' + esc(m.title) +
+        '<span class="c">' + ld + '/' + m.lessons.length + ' lessons' + (quizPassed(m) ? ' · checkpoint passed' : '') + '</span></span></button><ul>';
+      m.lessons.forEach(function (l) {
+        h += '<li><a href="#' + l.id + '" class="' + (P.done[l.id] ? 'ok ' : '') + (cur === l.id ? 'on' : '') + '"><span class="t"></span><span>' + esc(l.title) + '</span></a></li>';
+      });
+      h += '<li><a href="#' + m.id + '-check" class="' + (quizPassed(m) ? 'ok ' : '') + (cur === m.id + '-check' ? 'on' : '') + '"><span class="t"></span><span>Module checkpoint</span></a></li></ul></div>';
+    });
+    h += '<div class="lx-final"><a href="#exam" class="' + (allDone() ? '' : 'locked ') + (cur === 'exam' ? 'on' : '') + '">' + (D.cert ? '✓ Final exam passed' : (allDone() ? 'Final exam →' : '🔒 Final exam')) + '</a>' +
+      (D.cert ? '<a href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/" style="margin-top:8px">View certificate</a>' : '') + '</div>';
+    side.innerHTML = h;
+    var p = pct();
+    document.getElementById('lx-bar').style.width = p + '%';
+    document.getElementById('lx-pct').textContent = p + '%';
+  }
+  side.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toggle]');
+    if (t) { t.parentElement.classList.toggle('open'); return; }
+    if (e.target.closest('a')) closeMenu();
+  });
+  var menuBtn = document.getElementById('lx-menu');
+  function closeMenu() { side.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', function () { var o = side.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+
+  // ---------- exercises ----------
+  function exBox(title, isDone) {
+    return el('<section class="ex"><div class="ex__head"><span>' + title + '</span><span class="st">' + (isDone ? 'Completed ✓' : 'Required to complete this lesson') + '</span></div><div class="ex__body"></div></section>');
+  }
+  function markEx(id, box) {
+    if (!P.ex[id]) { P.ex[id] = 1; save(); }
+    box.querySelector('.st').textContent = 'Completed ✓';
+    document.dispatchEvent(new Event('cx:exdone'));
+  }
+
+  function exSort(ex, id, box) {
+    var body = box.querySelector('.ex__body'), ans = {};
+    function draw() {
+      var ok = 0, h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>';
+      ex.items.forEach(function (it, i) {
+        var v = ans[i], st = v == null ? '' : (v === it[1] ? 'right' : 'wrong');
+        if (st === 'right') ok++;
+        h += '<div class="ex-item ' + st + '"><p>' + esc(it[0]) + '</p><div class="ex-btns">' +
+          ex.buckets.map(function (b, bi) { return '<button type="button" class="ex-chip' + (v === bi ? ' sel' : '') + '" data-i="' + i + '" data-b="' + bi + '">' + esc(b) + '</button>'; }).join('') + '</div>' +
+          (st === 'wrong' ? '<div class="ex-why">Not quite. Think again.</div>' : '') +
+          (st === 'right' && it[2] ? '<div class="ex-why">' + esc(it[2]) + '</div>' : '') + '</div>';
+      });
+      h += '<div class="ex-msg ' + (ok === ex.items.length ? 'good' : '') + '">' + ok + ' of ' + ex.items.length + ' correct' + (ok === ex.items.length ? '. Well done.' : '') + '</div>';
+      body.innerHTML = h;
+      if (ok === ex.items.length) markEx(id, box);
+    }
+    body.addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (!b) return; ans[b.dataset.i] = Number(b.dataset.b); draw(); });
+    draw();
+  }
+
+  function exChoice(ex, id, box) {
+    var body = box.querySelector('.ex__body'), ans = {};
+    function draw() {
+      var ok = 0, h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>';
+      ex.questions.forEach(function (q, qi) {
+        var v = ans[qi];
+        if (v === q.a) ok++;
+        h += '<div class="ex-q"><p>' + esc(q.q) + '</p>' + q.o.map(function (o, oi) {
+          var c = 'ex-opt';
+          if (v === oi) c += oi === q.a ? ' right' : ' wrong';
+          return '<button type="button" class="' + c + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>';
+        }).join('') + (v != null ? '<div class="ex-why" style="color:' + (v === q.a ? 'var(--ok)' : 'var(--bad)') + '">' + (v === q.a ? 'Correct. ' : 'Not quite. Try another option. ') + (v === q.a ? esc(q.w) : '') + '</div>' : '') + '</div>';
+      });
+      body.innerHTML = h;
+      if (ok === ex.questions.length) markEx(id, box);
+    }
+    body.addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; ans[b.dataset.q] = Number(b.dataset.o); draw(); });
+    draw();
+  }
+
+  function exRank(ex, id, box) {
+    var body = box.querySelector('.ex__body');
+    var order = ex.items.map(function (_, i) { return i; }).reverse();
+    if (order.length > 2) { var t = order[0]; order[0] = order[1]; order[1] = t; }
+    var tries = 0, reveal = !!P.ex[id], msg = '', good = false;
+    function draw() {
+      var h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p><div class="ex-sub"><span>' + esc(ex.scoreLabel) + ' = ' + esc(ex.formula) + '</span></div>';
+      order.forEach(function (ix, p) {
+        var it = ex.items[ix];
+        h += '<div class="ex-rank"><b>' + (p + 1) + '</b><div><strong>' + esc(it.label) + '</strong><small>' + esc(it.meta) + '</small></div>' +
+          (reveal ? '<span class="sc">' + it.score + '</span>' : '<span></span>') +
+          '<div class="ex-mv"><button type="button" data-u="' + p + '"' + (p === 0 ? ' disabled' : '') + ' aria-label="Move up">↑</button><button type="button" data-d="' + p + '"' + (p === order.length - 1 ? ' disabled' : '') + ' aria-label="Move down">↓</button></div></div>';
+      });
+      h += '<div class="ex-act"><button type="button" class="cx-btn" data-check>Check ranking</button><span class="ex-msg ' + (good ? 'good' : 'bad') + '">' + esc(msg) + '</span></div>';
+      body.innerHTML = h;
+    }
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-check')) {
+        tries++;
+        var ok = order.every(function (ix, p) { return p === 0 || ex.items[order[p - 1]].score >= ex.items[ix].score; });
+        good = ok;
+        if (ok) { reveal = true; msg = 'Spot on. That is the order the evidence supports.'; draw(); markEx(id, box); return; }
+        if (tries >= 2) { reveal = true; msg = 'Scores revealed. Reorder to match, then check again.'; }
+        else msg = 'Not yet. Work out ' + ex.formula + ' for each item.';
+        draw(); return;
+      }
+      var p = b.dataset.u != null ? Number(b.dataset.u) : Number(b.dataset.d), q = b.dataset.u != null ? p - 1 : p + 1;
+      var t = order[p]; order[p] = order[q]; order[q] = t; msg = ''; draw();
+    });
+    draw();
+  }
+
+  var CALCS = {
+    potential: {
+      fields: [['n', 'Clinics with the problem', 40000], ['reach', 'Share you can reach (%)', 30], ['win', 'Share of those who buy (%)', 10], ['price', 'Price per clinic per year (₹)', 12000]],
+      run: function (v) {
+        var tam = v.n * v.price, sam = tam * v.reach / 100, cust = v.n * v.reach / 100 * v.win / 100, som = cust * v.price;
+        return { out: [['TAM (everyone with the problem)', inr(tam)], ['SAM (who you can reach)', inr(sam)], ['SOM (realistic yearly revenue)', inr(som)], ['Paying clinics', Math.round(cust).toLocaleString('en-IN')]],
+          verdict: som >= 1e7 ? 'A realistic revenue above ₹1 crore a year: worth a serious business case.' : 'Under ₹1 crore a year realistically. Check if a bigger segment or higher price makes sense.' };
+      },
+    },
+    funnel: {
+      fields: [['ac', 'A: Online ads, cost (₹)', 30000], ['al', 'A: Leads', 600], ['ap', 'A: Paying clinics', 2], ['bc', 'B: Doctors’ association talk, cost (₹)', 10000], ['bl', 'B: Leads', 40], ['bp', 'B: Paying clinics', 8]],
+      run: function (v) {
+        var a = v.ap ? v.ac / v.ap : Infinity, b = v.bp ? v.bc / v.bp : Infinity;
+        var cpl = function (c, l) { return l ? inr(c / l) : '—'; }, cv = function (p, l) { return l ? (p / l * 100).toFixed(1) + '%' : '—'; };
+        return { out: [['A: cost per lead', cpl(v.ac, v.al)], ['A: lead → customer', cv(v.ap, v.al)], ['A: cost per customer', isFinite(a) ? inr(a) : '—', a < b], ['B: cost per lead', cpl(v.bc, v.bl)], ['B: lead → customer', cv(v.bp, v.bl)], ['B: cost per customer', isFinite(b) ? inr(b) : '—', b < a]],
+          verdict: a === b ? 'Both cost the same per customer.' : (a < b ? 'A wins on cost per customer.' : 'B wins on cost per customer.') + ' Cheap leads are not the same as cheap customers.' };
+      },
+    },
+    ltv: {
+      fields: [['arpu', 'Revenue per clinic per month (₹)', 1500], ['gm', 'Gross margin (%)', 80], ['churn', 'Monthly churn (%)', 4], ['cac', 'Cost to acquire a clinic (₹)', 9000]],
+      run: function (v) {
+        var life = v.churn > 0 ? 100 / v.churn : Infinity, ltv = v.arpu * v.gm / 100 * life, ratio = v.cac ? ltv / v.cac : Infinity, pay = v.arpu * v.gm > 0 ? v.cac / (v.arpu * v.gm / 100) : Infinity;
+        return { out: [['Average lifetime', isFinite(life) ? life.toFixed(0) + ' months' : '∞'], ['Lifetime value (LTV)', isFinite(ltv) ? inr(ltv) : '∞'], ['LTV : CAC', isFinite(ratio) ? ratio.toFixed(1) + ' : 1' : '∞'], ['Payback period', isFinite(pay) ? pay.toFixed(1) + ' months' : '—']],
+          verdict: ratio >= 3 && pay <= 12 ? 'Healthy: LTV:CAC of 3 or more and payback within a year.' : 'Needs work: try lowering churn or CAC, or raising price, and watch the ratio move.' };
+      },
+    },
+  };
+  function exCalc(ex, id, box) {
+    var c = CALCS[ex.id], body = box.querySelector('.ex__body');
+    body.innerHTML = '<p class="ex__prompt">' + esc(ex.prompt) + '</p><div class="ex-calc">' + c.fields.map(function (f) {
+      return '<label>' + esc(f[1]) + '<input type="number" inputmode="decimal" min="0" step="any" data-k="' + f[0] + '" value="' + f[2] + '"></label>';
+    }).join('') + '</div><div class="ex-out"></div><div class="ex-verdict"></div><div class="ex-act"><button type="button" class="cx-btn" data-done>I’ve explored this</button><span class="ex-msg"></span></div>';
+    var changed = false;
+    function calc() {
+      var v = {}; body.querySelectorAll('[data-k]').forEach(function (i) { v[i.dataset.k] = Math.max(0, Number(i.value) || 0); });
+      var r = c.run(v);
+      body.querySelector('.ex-out').innerHTML = r.out.map(function (o) { return '<div class="' + (o[2] ? 'win' : '') + '">' + esc(o[0]) + '<b>' + esc(o[1]) + '</b></div>'; }).join('');
+      body.querySelector('.ex-verdict').textContent = r.verdict;
+    }
+    body.addEventListener('input', function () { changed = true; calc(); });
+    body.querySelector('[data-done]').addEventListener('click', function () {
+      var m = body.querySelector('.ex-msg');
+      if (!changed && !P.ex[id]) { m.className = 'ex-msg bad'; m.textContent = 'Change at least one number first and watch what moves.'; return; }
+      m.className = 'ex-msg good'; m.textContent = 'Nice. Exercise complete.'; markEx(id, box);
+    });
+    calc();
+  }
+
+  // ---------- views ----------
+  function crumb(x) { return '<div class="lx-crumb">Module ' + (x.mi + 1) + ' · ' + esc(x.m.title) + '</div>'; }
+  function navFor(x, nextLabel, nextEnabled) {
+    var prev = flat[x.i - 1], next = flat[x.i + 1];
+    return '<div class="lx-nav"><span>' + (prev ? '<a class="cx-btn cx-btn--ghost" href="#' + prev.id + '">← Previous</a>' : '') + '</span>' +
+      '<span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="lx-hint" id="lx-hint"></span>' +
+      '<button class="cx-btn" type="button" id="lx-next"' + (nextEnabled ? '' : ' disabled') + '>' + nextLabel + '</button></span></div>';
+  }
+  function welcomeBanner() {
+    if (!welcome) return '';
+    welcome = false;
+    history.replaceState(null, '', location.pathname + location.hash);
+    return '<div class="lx-banner"><b>You’re in. Welcome to the course.</b>Your progress saves automatically after every lesson and exercise. Come back on any device.</div>';
+  }
+
+  function showHome() {
+    var first = flat.find(function (x) { return x.kind === 'lesson' && !P.done[x.id]; }) || flat[0];
+    view.innerHTML = welcomeBanner() + '<div class="lx-crumb">Your course</div><h1>' + esc(D.title) + '</h1><p class="lx-meta">' + D.modules.length + ' modules · ' + flat.filter(function (x) { return x.kind === 'lesson'; }).length + ' lessons · ' + pct() + '% complete</p>' +
+      '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + '3 of 4 right) to finish the module. When all nine are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
+      '<div class="lx-nav"><span></span><a class="cx-btn" href="#' + first.id + '">' + (pct() > 0 ? 'Continue where you left off →' : 'Start lesson 1 →') + '</a></div><p class="lx-credits">' + esc(D.credits) + '</p>';
+    renderSide(null);
+  }
+
+  function showLesson(x) {
+    var l = x.l, ex = l.exercise, exId = l.id;
+    var done = !!P.done[l.id];
+    view.innerHTML = welcomeBanner() + crumb(x) + '<h1>' + esc(l.title) + '</h1><p class="lx-meta">' + l.mins + ' min · Lesson ' + (x.li + 1) + ' of ' + x.m.lessons.length + (done ? ' · Completed ✓' : '') + '</p>' +
+      '<div class="lx-content">' + l.html + '</div><div id="lx-ex"></div>' +
+      navFor(x, done ? 'Next →' : 'Mark complete and continue →', !ex || done || !!P.ex[exId]);
+    if (ex) {
+      var titles = { sort: 'Exercise · Sort it', choice: 'Exercise · Your call', rank: 'Exercise · Rank it', calc: 'Exercise · Run the numbers' };
+      var box = exBox(titles[ex.type], !!P.ex[exId]);
+      document.getElementById('lx-ex').appendChild(box);
+      ({ sort: exSort, choice: exChoice, rank: exRank, calc: exCalc })[ex.type](ex, exId, box);
+      if (!done && !P.ex[exId]) document.getElementById('lx-hint').textContent = 'Finish the exercise to continue';
+    }
+    var btn = document.getElementById('lx-next');
+    var onEx = function () { btn.disabled = false; var h = document.getElementById('lx-hint'); if (h) h.textContent = ''; };
+    document.addEventListener('cx:exdone', onEx);
+    btn.addEventListener('click', function () {
+      if (!P.done[l.id]) { P.done[l.id] = Date.now(); save(); }
+      var n = flat[x.i + 1]; location.hash = n ? n.id : 'exam';
+    });
+    cleanup = function () { document.removeEventListener('cx:exdone', onEx); };
+    renderSide(l.id);
+  }
+
+  function showCheck(x) {
+    var m = x.m, need = passNeed(m), ans = {}, graded = false;
+    var lessonsLeft = m.lessons.filter(function (l) { return !P.done[l.id]; });
+    function draw() {
+      var score = 0;
+      var h = crumb(x) + '<h1>Module checkpoint</h1><p class="lx-meta">' + m.checkpoint.length + ' questions · get ' + need + ' right to pass' + (quizPassed(m) ? ' · Passed ✓ (best ' + P.quiz[m.id] + '/' + m.checkpoint.length + ')' : '') + '</p>';
+      if (lessonsLeft.length) h += '<div class="lx-banner" style="background:var(--card);color:var(--ink)"><b>Tip</b>You still have ' + lessonsLeft.length + ' lesson(s) to finish in this module. You can take the checkpoint now, but the module completes only when all lessons are done too.</div>';
+      h += '<div class="ex"><div class="ex__body">';
+      m.checkpoint.forEach(function (q, qi) {
+        var v = ans[qi]; if (graded && v === q.a) score++;
+        h += '<div class="ex-q"><p>' + (qi + 1) + '. ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) {
+          var c = 'ex-opt';
+          if (graded) { if (oi === q.a) c += ' right'; else if (v === oi) c += ' wrong'; } else if (v === oi) c += ' sel';
+          return '<button type="button" class="' + c + '" data-q="' + qi + '" data-o="' + oi + '"' + (graded ? ' disabled' : '') + '>' + esc(o) + '</button>';
+        }).join('') + (graded ? '<div class="ex-why">' + esc(q.w) + '</div>' : '') + '</div>';
+      });
+      h += '</div></div>';
+      if (graded) {
+        var pass = score >= need;
+        h += '<div class="lx-result' + (pass ? ' pass' : '') + '"><h2>' + score + ' / ' + m.checkpoint.length + (pass ? ' · Passed' : ' · Not yet') + '</h2><p style="margin:0">' + (pass ? 'Nice work. On to the next module.' : 'Read the explanations above, revisit the lessons if needed, then try again.') + '</p></div>';
+        var nx = flat[x.i + 1];
+        h += '<div class="lx-nav"><button class="cx-btn cx-btn--ghost" type="button" id="lx-retry">Retake checkpoint</button>' + (pass ? '<a class="cx-btn" href="#' + (nx ? nx.id : 'exam') + '">' + (nx ? 'Next module →' : 'Go to final exam →') + '</a>' : '') + '</div>';
+      } else {
+        h += '<div class="lx-nav"><span class="lx-hint" id="lx-hint"></span><button class="cx-btn" type="button" id="lx-grade">Submit answers</button></div>';
+      }
+      view.innerHTML = h;
+      if (graded) document.getElementById('lx-retry').onclick = function () { ans = {}; graded = false; draw(); window.scrollTo(0, 0); };
+      else document.getElementById('lx-grade').onclick = function () {
+        if (Object.keys(ans).length < m.checkpoint.length) { document.getElementById('lx-hint').textContent = 'Answer all ' + m.checkpoint.length + ' questions first'; return; }
+        graded = true;
+        var s = m.checkpoint.filter(function (q, qi) { return ans[qi] === q.a; }).length;
+        if (s > (P.quiz[m.id] || 0)) { P.quiz[m.id] = s; save(); }
+        draw(); renderSide(x.id);
+      };
+    }
+    view.onclick = function (e) { var b = e.target.closest('[data-o]'); if (!b || graded || b.disabled) return; ans[b.dataset.q] = Number(b.dataset.o); draw(); };
+    draw();
+    renderSide(x.id);
+  }
+
+  function showExam() {
+    renderSide('exam');
+    if (!allDone()) {
+      var left = D.modules.filter(function (m) { return !modDone(m); });
+      view.innerHTML = '<div class="lx-crumb">Final exam</div><h1>Almost there</h1><div class="lx-lock"><p style="margin-top:0">The final exam unlocks when every module is complete: all lessons done and the checkpoint passed. Still to finish:</p><ul>' +
+        left.map(function (m) { var f = flat.find(function (x) { return x.m.id === m.id && ((x.kind === 'lesson' && !P.done[x.id]) || (x.kind === 'check' && !quizPassed(m))); }); return '<li><a href="#' + (f ? f.id : m.lessons[0].id) + '">' + esc(m.title) + '</a></li>'; }).join('') + '</ul></div>';
+      return;
+    }
+    var ans = {}, intro = !!D.cert;
+    function draw() {
+      if (intro) {
+        view.innerHTML = '<div class="lx-crumb">Final exam</div><h1>You passed. Congratulations!</h1><div class="lx-result pass"><h2>Your certificate is ready</h2><p style="margin:0 0 12px">Best score: ' + D.cert.score + '%. Share it on LinkedIn or add the link to your CV.</p><div class="ex-act"><a class="cx-btn" href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/">View certificate</a><button type="button" class="cx-btn cx-btn--ghost" id="lx-again">Retake for a higher score</button></div></div>';
+        document.getElementById('lx-again').onclick = function () { intro = false; draw(); };
+        return;
+      }
+      var h = '<div class="lx-crumb">Final exam</div><h1>Final exam</h1><p class="lx-meta">' + D.exam.length + ' questions · pass mark ' + D.passMark + '% · graded instantly</p>' +
+        '<div class="cx-field" style="max-width:420px"><label for="lx-name" style="font-weight:600;font-size:13px">Name on your certificate</label><input class="cx-input" id="lx-name" maxlength="60" value="' + esc(D.user.name) + '"></div><div class="ex"><div class="ex__body">';
+      D.exam.forEach(function (q, qi) {
+        h += '<div class="ex-q"><p>' + (qi + 1) + '. ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) { return '<button type="button" class="ex-opt' + (ans[qi] === oi ? ' sel' : '') + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+      });
+      h += '</div></div><div class="lx-nav"><span class="lx-hint" id="lx-hint">' + Object.keys(ans).length + ' of ' + D.exam.length + ' answered</span><button class="cx-btn" type="button" id="lx-submit">Submit exam</button></div><div id="lx-res"></div>';
+      var keepName = document.getElementById('lx-name') ? document.getElementById('lx-name').value : null;
+      view.innerHTML = h;
+      if (keepName != null) document.getElementById('lx-name').value = keepName;
+      document.getElementById('lx-submit').onclick = submit;
+    }
+    function submit() {
+      var hint = document.getElementById('lx-hint');
+      if (Object.keys(ans).length < D.exam.length) { hint.textContent = 'Please answer all ' + D.exam.length + ' questions (' + Object.keys(ans).length + ' done)'; return; }
+      var name = document.getElementById('lx-name').value.trim();
+      if (!name) { hint.textContent = 'Enter the name for your certificate'; return; }
+      var btn = document.getElementById('lx-submit'); btn.disabled = true; btn.textContent = 'Grading…';
+      var arr = D.exam.map(function (_, i) { return ans[i]; });
+      fetch('/api/career/exam', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: D.slug, answers: arr, name: name }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || 'Could not grade'); return d; }); })
+        .then(function (d) {
+          if (d.passed) { D.cert = { code: d.code, score: Math.max(d.pct, D.cert ? D.cert.score : 0) }; D.user.name = name; }
+          var res = '<div class="lx-result' + (d.passed ? ' pass' : '') + '"><h2>' + d.score + ' / ' + d.total + ' (' + d.pct + '%)' + (d.passed ? ' · Passed' : ' · Not yet') + '</h2>' +
+            (d.passed ? '<p>Congratulations! Your certificate has been issued.</p><a class="cx-btn" href="/career/certificate/' + encodeURIComponent(d.code) + '/">View your certificate</a>'
+              : '<p style="margin:0">You need ' + d.passMark + '% to pass. Revise these modules, then try again:</p><ul>' + d.review.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><div class="ex-act"><button type="button" class="cx-btn" id="lx-retake">Retake exam</button></div>') + '</div>';
+          document.getElementById('lx-res').innerHTML = res;
+          btn.textContent = 'Submitted';
+          var rt = document.getElementById('lx-retake'); if (rt) rt.onclick = function () { ans = {}; draw(); window.scrollTo(0, 0); };
+          document.getElementById('lx-res').scrollIntoView({ behavior: 'smooth' });
+          renderSide('exam');
+        })
+        .catch(function (e) { btn.disabled = false; btn.textContent = 'Submit exam'; hint.textContent = e.message; });
+    }
+    view.onclick = function (e) {
+      var b = e.target.closest('[data-o]'); if (!b || intro) return;
+      if (document.getElementById('lx-submit') && document.getElementById('lx-submit').textContent === 'Submitted') return;
+      ans[b.dataset.q] = Number(b.dataset.o);
+      b.parentElement.querySelectorAll('.ex-opt').forEach(function (o) { o.classList.toggle('sel', o === b); });
+      document.getElementById('lx-hint').textContent = Object.keys(ans).length + ' of ' + D.exam.length + ' answered';
+    };
+    draw();
+  }
+
+  // ---------- router ----------
+  var cleanup = null;
+  function route() {
+    if (cleanup) { cleanup(); cleanup = null; }
+    view.onclick = null;
+    var id = location.hash.replace('#', '');
+    var x = byId[id];
+    if (x && x.kind === 'lesson') showLesson(x);
+    else if (x && x.kind === 'check') showCheck(x);
+    else if (id === 'exam') showExam();
+    else showHome();
+    if (x && P.last !== id) { P.last = id; save(); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  if (!location.hash && P.last && byId[P.last] && !welcome) location.replace('#' + P.last);
+  else route();
+  if (!D.progress) { dirty = true; flush(); }
+})();

@@ -1824,3 +1824,6 @@ h3 { font-size: 20px; margin: 24px 0 6px; }
   .presales-split,.simple-cols,.price-grid{grid-template-columns:1fr}
   .flow-step:not(:last-child)::after{display:none}
 }
+
+/* Phones: hide the not-yet-open sections so the header fits. */
+@media (max-width: 600px) { .nav a.nav-soon { display: none; } .nav { gap: 14px; } }

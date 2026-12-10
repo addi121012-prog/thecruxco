@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import CareerBar from '../../components/CareerBar.astro';
+import { COURSES, TIER_PRICING, OFFER_LABEL, CAREER, priceOf } from '../../config/career';
+import { PM_COURSE } from '../../courses/product-management';
+import '../../styles/career.css';
+
+const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Start with Product Management.';
+const live = COURSES.filter((c) => c.status === 'live');
+const pm = live[0];
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+const faqs = [
+  ['How long do I get access?', 'For as long as The Crux Career exists. You pay once, with no subscription and no expiry. Your progress is saved to your account, so you can stop and continue on any device.'],
+  ['Are there videos?', 'No hour-long lectures. Each lesson is a 6 to 10 minute read with clear examples, followed by an exercise you do right there: sorting, ranking, calculating or choosing. You learn by doing it.'],
+  ['How does the certificate work?', `Finish every module checkpoint to unlock the final exam. Score ${CAREER.passMark}% or more and you get a certificate with your name, score and a unique ID. Anyone can check it on its public verification page, so you can add it to LinkedIn or your CV.`],
+  ['Is the certificate a university qualification?', 'No. It is a certificate of completion from The Crux that shows you finished the course and passed a graded exam. It is not a degree or a government-accredited qualification.'],
+  ['How do I pay?', 'Securely through Razorpay: UPI, debit or credit card, netbanking or wallets. You get access the moment the payment goes through.'],
+  ['Can I get a refund?', 'Yes, within 7 days of purchase if you have completed less than 25% of the course. See the refund policy for details.'],
+];
+---
+<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'product manager certification', 'The Crux Career']}>
+  <CareerBar />
+  <div class="container-wide">
+    <section class="cx-hero">
+      <div>
+        <span class="cx-eyebrow">The Crux Career</span>
+        <h1>Learn by <span class="cx-mark">doing</span>. Get certified.</h1>
+        <p class="cx-lede">Short, practical courses for people building a career. No long lectures: every lesson explains the idea clearly, then hands you an exercise. Pay once, keep it forever.</p>
+        <div class="cx-actions">
+          <a class="cx-btn" href="#courses">Browse courses</a>
+          <a class="cx-btn cx-btn--ghost" href="/career/signup/">Create free account</a>
+        </div>
+      </div>
+      <div class="cx-hero__art" aria-hidden="true">
+        <div class="row"><span>Module 6 · Prioritisation</span><span>Exercise</span></div>
+        <h4>Which request goes first?</h4>
+        <span class="cx-opt">30 reports · nice to have</span>
+        <span class="cx-opt cx-opt--ok">18 reports · potential customers</span>
+        <span class="cx-opt">22 reports · existing customers</span>
+        <div class="why">18 × 2 = 36 beats 22 × 1 = 22. Weight by who is asking.</div>
+        <div class="cx-meter"><span></span></div>
+        <div class="row" style="margin-top:6px"><span>Course progress</span><span>62%</span></div>
+      </div>
+    </section>
+
+    <section class="cx-sec">
+      <div class="cx-usp">
+        <div><i>01</i><b>Learn by doing</b><p>Every lesson ends with an exercise built for that idea, not a passive video.</p></div>
+        <div><i>02</i><b>Short, not shallow</b><p>6 to 10 minutes a lesson, with enough depth and real examples to use at work.</p></div>
+        <div><i>03</i><b>Pay once, no expiry</b><p>Lifetime access and your progress saved to your account on any device.</p></div>
+        <div><i>04</i><b>Verifiable certificate</b><p>Pass a graded final exam and get a certificate anyone can check online.</p></div>
+      </div>
+    </section>
+
+    <section class="cx-sec" id="courses">
+      <span class="cx-eyebrow">Courses</span>
+      <h2>Pick a course. Start today.</h2>
+      <p class="cx-sub">{OFFER_LABEL}: major courses {inr(TIER_PRICING.major.price)} instead of {inr(TIER_PRICING.major.listPrice)}, minor courses {inr(TIER_PRICING.minor.price)} instead of {inr(TIER_PRICING.minor.listPrice)}. One payment, lifetime access.</p>
+      <div class="cx-courses">
+        {live.map((c) => {
+          const p = priceOf(c);
+          return (
+            <a class="cx-card" href={`/career/checkout/${c.slug}/`} data-course={c.slug}>
+              <div class="cx-card__top">
+                <span class="cx-tag">{p.label}</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
+                <h3>{c.title}</h3>
+                <p>{c.tagline}</p>
+              </div>
+              <div class="cx-card__meta"><span>{c.modules} modules</span><span>{c.lessons} lessons + exercises</span><span>{c.hours}</span><span>{c.level}</span></div>
+              <div class="cx-card__buy">
+                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{OFFER_LABEL}</em></div>
+                <span class="cx-btn" data-cta>Enrol now →</span>
+              </div>
+            </a>
+          );
+        })}
+        <div class="cx-card cx-card--soon">
+          <span class="cx-eyebrow">More courses coming</span>
+          <ul class="cx-tiers">
+            <li><b>Major courses</b> (full career skill): {inr(TIER_PRICING.major.price)}</li>
+            <li><b>Minor courses</b> (one focused skill): {inr(TIER_PRICING.minor.price)}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {pm && (
+      <section class="cx-sec">
+        <span class="cx-eyebrow">Inside the course</span>
+        <h2>{pm.title}</h2>
+        <p class="cx-sub">{PM_COURSE.intro}</p>
+        <ul class="cx-outcomes">{pm.outcomes.map((o) => <li>{o}</li>)}</ul>
+        <h3 style="font-family:var(--sans);font-size:17px;margin:28px 0 14px">The nine modules</h3>
+        <ol class="cx-syl">{PM_COURSE.modules.map((m) => <li><b>{m.title}</b><span>{m.summary}</span></li>)}</ol>
+        <p class="cx-fine">Built for: {pm.forWho.join(' · ')}</p>
+      </section>
+    )}
+
+    <section class="cx-sec">
+      <span class="cx-eyebrow">How it works</span>
+      <h2>From sign-up to certificate</h2>
+      <ol class="cx-steps">
+        <li><b>Create an account</b>Free, takes 20 seconds.</li>
+        <li><b>Pay once</b>UPI, card or netbanking through Razorpay.</li>
+        <li><b>Learn and practise</b>At your pace. Progress saves automatically.</li>
+        <li><b>Pass and share</b>Clear the final exam, get your certificate.</li>
+      </ol>
+    </section>
+
+    <section class="cx-sec cx-faq">
+      <span class="cx-eyebrow">Questions</span>
+      <h2>Good to know</h2>
+      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p class="cx-fine">Read the <a href="/terms/">terms</a> and <a href="/refund-policy/">refund policy</a>. Questions? Write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.</p>
+    </section>
+  </div>
+
+  <script is:inline>
+    function cxApply(d) {
+      var enrolled = (d && d.enrolled) || [];
+      document.querySelectorAll('[data-course]').forEach(function (a) {
+        var slug = a.getAttribute('data-course');
+        if (enrolled.indexOf(slug) >= 0) {
+          a.setAttribute('href', '/career/learn/' + slug + '/');
+          var b = a.querySelector('[data-cta]'); if (b) b.textContent = 'Continue learning →';
+        }
+      });
+    }
+    if (window.__cxMe) cxApply(window.__cxMe);
+    document.addEventListener('cx:me', function (e) { cxApply(e.detail); });
+  </script>
+</Base>

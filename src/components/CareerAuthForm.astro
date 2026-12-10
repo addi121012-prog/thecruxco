@@ -1,0 +1,42 @@
+---
+interface Props { mode: 'signup' | 'login' }
+const { mode } = Astro.props;
+const isSignup = mode === 'signup';
+---
+<div class="cx-panel">
+  <h2>{isSignup ? 'Create your account' : 'Welcome back'}</h2>
+  <p class="sub">{isSignup ? 'Free to create. You only pay when you enrol in a course.' : 'Log in to continue your courses.'}</p>
+  <form id="cx-auth" novalidate>
+    {isSignup && <div class="cx-field"><label for="name">Full name <span style="font-weight:400;color:var(--muted)">(as it should appear on your certificate)</span></label><input class="cx-input" id="name" name="name" autocomplete="name" required maxlength="80" /></div>}
+    <div class="cx-field"><label for="email">Email</label><input class="cx-input" id="email" name="email" type="email" autocomplete="email" required /></div>
+    <div class="cx-field"><label for="password">Password{isSignup && <span style="font-weight:400;color:var(--muted)"> (at least 8 characters)</span>}</label><input class="cx-input" id="password" name="password" type="password" autocomplete={isSignup ? 'new-password' : 'current-password'} minlength="8" required /></div>
+    <div class="cx-err" id="cx-err" role="alert"></div>
+    <button class="cx-btn cx-btn--block" type="submit">{isSignup ? 'Create account' : 'Log in'}</button>
+  </form>
+  {isSignup
+    ? <p class="cx-alt">Already have an account? <a id="cx-swap" href="/career/login/">Log in</a></p>
+    : <p class="cx-alt"><a href="/career/forgot-password/">Forgot password?</a> · New here? <a id="cx-swap" href="/career/signup/">Create an account</a></p>}
+  {isSignup && <p class="cx-alt" style="font-size:12.5px">By creating an account you agree to the <a href="/terms/">terms</a> and <a href="/privacy/">privacy policy</a>.</p>}
+</div>
+<script is:inline define:vars={{ mode }}>
+  (function () {
+    var next = new URLSearchParams(location.search).get('next') || '';
+    var swap = document.getElementById('cx-swap');
+    if (next && swap) swap.href += '?next=' + encodeURIComponent(next);
+    var f = document.getElementById('cx-auth'), err = document.getElementById('cx-err');
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); err.textContent = '';
+      if (!f.reportValidity()) return;
+      var btn = f.querySelector('button'); btn.disabled = true;
+      var g = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+      var body = { email: g('email'), password: g('password'), next: next };
+      if (mode === 'signup') body.name = g('name');
+      try {
+        var r = await fetch('/api/career/auth/' + mode, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok || !d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+        location.href = d.redirect || '/career/';
+      } catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+    });
+  })();
+</script>

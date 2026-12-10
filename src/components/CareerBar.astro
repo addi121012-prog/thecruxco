@@ -1,0 +1,28 @@
+---
+// Sub-navigation for The Crux Career. Account state is filled in by the browser,
+// so the pages around it can stay static and fast.
+---
+<div class="cx-bar">
+  <div class="container-wide">
+    <a class="cx-bar__name" href="/career/">The Crux Career</a>
+    <div class="cx-bar__acct" id="cx-acct">
+      <a href="/career/login/">Log in</a>
+      <a class="cx-pillbtn" href="/career/signup/">Sign up</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    fetch('/api/career/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.user) return;
+      window.__cxMe = d;
+      var el = document.getElementById('cx-acct');
+      var first = String(d.user.name || d.user.email).split(' ')[0];
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      el.innerHTML = '<span>Hi, ' + esc(first) + '</span>' +
+        (d.enrolled.length ? '<a href="/career/learn/' + encodeURIComponent(d.enrolled[0]) + '/">My course</a>' : '') +
+        '<a href="/api/career/auth/logout">Log out</a>';
+      document.dispatchEvent(new CustomEvent('cx:me', { detail: d }));
+    }).catch(function () {});
+  })();
+</script>
