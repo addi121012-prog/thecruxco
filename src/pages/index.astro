@@ -8,7 +8,7 @@ const desc = 'The Crux is a growing family of things worth your time. The Crux C
 const first = COURSES.find((c) => c.status === 'live');
 ---
 <Base title={SITE.name} description={desc}>
-  <section class="container-wide cx-hero cx-hero--solo">
+  <div class="cx-band"><section class="container-wide cx-hero cx-hero--solo">
     <span class="cx-eyebrow">The Crux</span>
     <h1>Cut <span class="cx-mark">through</span> the noise.</h1>
     <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a store, articles and a lifestyle section. <strong>One is open today, The Crux Career.</strong> The rest are on the way.</p>
@@ -16,7 +16,7 @@ const first = COURSES.find((c) => c.status === 'live');
       <a class="btn-solid" href="/career/">Open The Crux Career →</a>
       {first && <a class="cx-count" href="/career/#courses">New: <b>{first.title}</b> · ₹{TIER_PRICING[first.tier].price}</a>}
     </div>
-  </section>
+  </section></div>
 
   <section class="container-wide cx-sec">
     <span class="cx-eyebrow">What is coming</span>
