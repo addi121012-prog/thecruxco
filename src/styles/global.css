@@ -4,34 +4,46 @@
    (unless user explicitly chose light).
    ---------------------------------------------------------- */
 
+/* Brand: white, emerald, pale pink, black (from the course MVP). Night: deep green. */
 :root {
-  --ink: #0E0E0E;
-  --paper: #FBFAF7;
-  --accent: #6F1D1B;
-  --muted: #6B6B6B;
-  --rule: #E5E2DA;
-  --card: #F4F1EA;
-  --serif: "Charter", "Source Serif Pro", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ink: #0B0B0B;
+  --paper: #FFFFFF;
+  --accent: #00875A;
+  --muted: #4E5652;
+  --rule: #E3E7E5;
+  --card: #F3FAF6;
+  --brand: #00A86B;
+  --brand-ink: #04140D;
+  --pink: #FFD6E0;
+  --pink-ink: #3D0F1E;
+  --edge: #04140D;
+  --serif: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root[data-theme="dark"] {
-  --ink: #F2F0EA;
-  --paper: #131311;
-  --muted: #9C9A93;
-  --rule: #2A2A26;
-  --accent: #E07B4A;
-  --card: #1B1B18;
+  --ink: #E8F5EE;
+  --paper: #04140D;
+  --muted: #9DB8AA;
+  --rule: #18392A;
+  --accent: #3DDC9B;
+  --card: #0A2219;
+  --pink: #3B1D28;
+  --pink-ink: #FFD6E0;
+  --edge: #2A6B50;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #F2F0EA;
-    --paper: #131311;
-    --muted: #9C9A93;
-    --rule: #2A2A26;
-    --accent: #E07B4A;
-    --card: #1B1B18;
+    --ink: #E8F5EE;
+    --paper: #04140D;
+    --muted: #9DB8AA;
+    --rule: #18392A;
+    --accent: #3DDC9B;
+    --card: #0A2219;
+    --pink: #3B1D28;
+    --pink-ink: #FFD6E0;
+    --edge: #2A6B50;
   }
 }
 
@@ -43,7 +55,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -137,26 +149,27 @@ a:hover { color: var(--accent); }
 
 /* Header */
 .site-header {
-  border-bottom: 1px solid var(--rule);
-  padding: 18px 0;
+  border-bottom: 2px solid var(--brand-ink);
+  padding: 14px 0;
   font-family: var(--sans);
-  background: var(--paper);
+  background: var(--brand);
+  color: var(--brand-ink);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 .site-header .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: 34px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 30px;
   line-height: 1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--brand-ink);
 }
 .brand__co { font-weight: 700; }
-.brand .dot { color: var(--accent); }
+.brand .dot { color: #fff; }
 .brand__logo { display: block; height: 28px; width: auto; }
 :root[data-theme="dark"] .brand__logo { filter: invert(1) hue-rotate(180deg); }
 @media (prefers-color-scheme: dark) {
@@ -164,8 +177,9 @@ a:hover { color: var(--accent); }
 }
 .header-right { display: flex; align-items: center; gap: 18px; }
 .nav { display: flex; gap: 22px; font-size: 14px; }
-.nav a { text-decoration: none; color: var(--muted); }
-.nav a:hover, .nav a.active { color: var(--ink); }
+.nav a { text-decoration: none; color: var(--brand-ink); opacity: .8; font-weight: 600; }
+.nav a:hover, .nav a.active { color: var(--brand-ink); opacity: 1; }
+.site-header .theme-toggle { color: var(--brand-ink); border-color: rgba(4,20,13,.35); background: transparent; }
 .header-cta {
   font-family: var(--sans);
   font-size: 13px;
@@ -216,7 +230,7 @@ a:hover { color: var(--accent); }
 .site-footer a:hover { color: var(--ink); }
 
 /* Typography */
-h1, h2, h3, h4 { font-family: var(--serif); letter-spacing: -0.01em; line-height: 1.2; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 h1 { font-size: 38px; margin: 24px 0 8px; }
 h2 { font-size: 26px; margin: 40px 0 12px; }
 h3 { font-size: 20px; margin: 24px 0 6px; }
