@@ -62,12 +62,13 @@ export const COURSES: Course[] = [
     ],
   },
   ...([
-    ['ai-made-simple', 'AI Made Simple: From ChatGPT to AI Agents', 'GenAI, LLMs, agents, agentic AI and RAG explained in plain words, then put to work so AI does the heavy lifting in your job.', 'major', 'Everyone, no coding'],
-    ['lead-your-first-team', 'Lead Your First Team: The New Manager\'s Playbook', 'One-on-ones, feedback, delegation and managing former peers: everything you need in your first two years as a manager.', 'major', 'New and aspiring managers'],
+    ['ai-for-professionals', 'AI for Professionals: From Fundamentals to AI Agents', 'GenAI, LLMs, RAG, AI agents and agentic AI explained in plain words, then put to work so AI does the heavy lifting in your job.', 'major', 'All professionals, no coding'],
+    ['people-management-leadership', 'People Management and Leadership Essentials', 'One-on-ones, feedback, delegation, motivation and managing former peers: the core skills of leading a team.', 'major', 'New and aspiring managers'],
     ['data-storytelling', 'Data Storytelling with Excel, SQL and AI', 'Turn raw data into a clear chart and a recommendation your boss acts on.', 'major', 'Beginner to intermediate'],
     ['project-management', 'Project Management: Plan, Deliver, Succeed', 'Run any project from start to finish: scope, schedule, budget, risk, people, and when to use waterfall, agile or a mix of both.', 'major', 'Beginner to intermediate'],
-    ['build-ai-apps', 'Build AI Apps: LLMs, RAG and Agents for Developers', 'Ship real AI features: model APIs, retrieval, tool-using agents, evaluation and cost control.', 'major', 'Developers'],
-    ['negotiate-salary', 'Ask for More: Negotiate Your Salary, Offers and Deals', 'Prepare your numbers, handle pushback and close a better offer without burning the relationship.', 'minor', 'Everyone'],
+    ['ai-engineering', 'AI Engineering: Build with LLMs, RAG and AI Agents', 'Build real AI products: model APIs, retrieval, tool-using agents, evaluation and cost control.', 'major', 'Hands-on, with code'],
+    ['growth-go-to-market', 'Growth and Go-to-Market in the AI Era', 'Find customers, launch and grow, with AI doing the heavy lifting on research and content.', 'major', 'Marketing, sales and founders'],
+    ['soft-skills-career-growth', 'Soft Skills for Career Growth: Communication, Influence and Negotiation', 'The people skills that decide who gets promoted: communicate clearly, persuade, handle conflict and negotiate with confidence.', 'minor', 'Freshers and early-career professionals'],
     ['stakeholder-communication', 'Stakeholder Management and Executive Communication', 'Map who matters, write updates leaders read, and get a yes in one meeting.', 'minor', 'Mid-level professionals'],
     ['critical-thinking-ai', 'Critical Thinking with AI: Check, Decide, Explain', 'Catch AI\'s mistakes, weigh evidence and explain your decisions clearly.', 'minor', 'Everyone using AI at work'],
   ] as const).map(([slug, title, tagline, tier, level]) => ({
@@ -78,8 +79,8 @@ export const COURSES: Course[] = [
 // Bundles: shown on the career page. They open for purchase when every course in them is live.
 export interface Bundle { slug: string; title: string; tagline: string; courses: string[]; price: number }
 export const BUNDLES: Bundle[] = [
-  { slug: 'ai-ready-professional', title: 'AI-Ready Professional', tagline: 'Understand AI, use it well, and catch it when it is wrong.', courses: ['ai-made-simple', 'critical-thinking-ai'], price: 1299 },
-  { slug: 'new-manager-kit', title: 'New Manager Kit', tagline: 'Lead your team, manage up and negotiate with confidence.', courses: ['lead-your-first-team', 'stakeholder-communication', 'negotiate-salary'], price: 1699 },
+  { slug: 'ai-ready-professional', title: 'AI-Ready Professional', tagline: 'Understand AI, use it well, and catch it when it is wrong.', courses: ['ai-for-professionals', 'critical-thinking-ai'], price: 1299 },
+  { slug: 'new-manager-kit', title: 'New Manager Kit', tagline: 'Lead your team, manage up and negotiate with confidence.', courses: ['people-management-leadership', 'stakeholder-communication', 'soft-skills-career-growth'], price: 1699 },
   { slug: 'pm-career-track', title: 'PM Career Track', tagline: 'Product, project and data skills for a product or project role.', courses: ['product-management', 'project-management', 'data-storytelling'], price: 2499 },
 ];
 export function bundleValue(b: Bundle) {
