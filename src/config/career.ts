@@ -35,7 +35,11 @@ export const COURSE_CATEGORY: Record<string, string> = {
 // Preview switch: while true, checkout shows "Skip payment (preview)" on the live site,
 // so anyone can enrol without paying. Those enrolments are saved with source='preview'.
 // Set to false once Razorpay is live.
-export const FREE_PREVIEW = true;
+export const FREE_PREVIEW = false;
+
+// Launch coupon: the first `seats` people who apply it get every course free (100% off).
+// A person claims one seat; after that the code works for them on any course.
+export const LAUNCH_COUPON = { code: 'CRUXFIRST100', seats: 100, label: 'Founding 100' };
 
 export interface Course {
   slug: string;

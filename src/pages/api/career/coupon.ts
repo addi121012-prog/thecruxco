@@ -1,0 +1,29 @@
+import type { APIRoute } from 'astro';
+import { readBody, ok, fail } from '../../../server/response';
+import { str } from '../../../server/validate';
+import { rateLimit } from '../../../server/ratelimit';
+import { careerContext, enrol, isEnrolled, claimCoupon } from '../../../server/career/core';
+import { getCourse, LAUNCH_COUPON } from '../../../config/career';
+export const prerender = false;
+// Applies a coupon. The launch coupon is 100% off, so a valid claim enrols straight away.
+export const POST: APIRoute = async ({ locals, request }) => {
+  try {
+    const { db, user } = await careerContext(locals, request);
+    if (!user) return fail('Please log in first', 401);
+    const body = await readBody(request);
+    const course = getCourse(str(body.course, 80));
+    if (!course || course.status !== 'live') return fail('Course not found', 404);
+    if (await isEnrolled(db, user.id, course.slug)) return ok({ redirect: `/career/learn/${course.slug}/` });
+    if (!(await rateLimit(db, 'ccoupon:' + user.id, 15, 3600000))) return fail('Too many attempts. Please wait a while and try again.', 429);
+    const code = str(body.code, 40).trim().toUpperCase().replace(/\s+/g, '');
+    if (!code) return fail('Enter a coupon code');
+    if (code !== LAUNCH_COUPON.code) return fail('That code is not valid. Check the spelling and try again.');
+    const held = await claimCoupon(db, code, LAUNCH_COUPON.seats, user.id);
+    if (!held) return fail(`All ${LAUNCH_COUPON.seats} free spots have been claimed. Thank you for the interest!`, 410);
+    await enrol(db, user.id, course.slug, null, 'coupon:' + code);
+    return ok({ redirect: `/career/learn/${course.slug}/?welcome=1` });
+  } catch (e) {
+    console.log('[career:coupon]', String(e));
+    return fail('Could not apply the coupon. Please try again.', 500);
+  }
+};

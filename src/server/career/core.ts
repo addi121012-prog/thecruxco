@@ -28,6 +28,9 @@ const SCHEMA = [
     code TEXT PRIMARY KEY, user_id TEXT NOT NULL, course_slug TEXT NOT NULL,
     name TEXT NOT NULL, score INTEGER NOT NULL, issued_at INTEGER NOT NULL,
     UNIQUE (user_id, course_slug))`,
+  `CREATE TABLE IF NOT EXISTS career_coupon_claims (
+    code TEXT NOT NULL, user_id TEXT NOT NULL, created_at INTEGER NOT NULL,
+    PRIMARY KEY (code, user_id))`,
 ];
 
 let schemaReady = false;
@@ -60,6 +63,19 @@ export async function settleOrder(db: any, rzpOrderId: string, rzpPaymentId: str
   }
   await enrol(db, o.user_id, o.course_slug, o.id);
   return o;
+}
+
+// ---- Launch coupon ----------------------------------------------------
+export async function couponSeatsLeft(db: any, code: string, seats: number): Promise<number> {
+  const r: any = await first(db, 'SELECT COUNT(*) AS n FROM career_coupon_claims WHERE code=?', [code]);
+  return Math.max(0, seats - Number(r?.n || 0));
+}
+// Claims a seat for the user in one statement, so two people can never take the last seat.
+// Returns true if the user holds a seat (new or earlier claim).
+export async function claimCoupon(db: any, code: string, seats: number, userId: string): Promise<boolean> {
+  await run(db, `INSERT OR IGNORE INTO career_coupon_claims (code,user_id,created_at)
+    SELECT ?,?,? WHERE (SELECT COUNT(*) FROM career_coupon_claims WHERE code=?) < ?`, [code, userId, Date.now(), code, seats]);
+  return !!(await first(db, 'SELECT 1 AS y FROM career_coupon_claims WHERE code=? AND user_id=?', [code, userId]));
 }
 
 // ---- Crypto -------------------------------------------------------------

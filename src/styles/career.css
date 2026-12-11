@@ -297,3 +297,20 @@
 @media (max-width: 700px) { .cx-stats { width: 100%; } .cx-stats div { flex: 1; min-width: 0; } }
 .cx-num { top: 52px; bottom: auto; right: 18px; font-size: 46px; color: color-mix(in srgb, var(--c) 22%, transparent); }
 .cx-ccard h3 { padding-right: 58px; }
+
+/* Launch coupon */
+.cx-founding { margin: 18px 0 4px; padding: 14px 16px; border-radius: 12px; background: var(--brand-ink); color: #EAF7EF; font-family: var(--sans); font-size: 14px; line-height: 1.45; display: grid; gap: 4px; }
+.cx-founding strong { font-size: 16px; color: #fff; }
+.cx-founding span { color: #BFE3CF; }
+.cx-founding .cx-founding-tag { justify-self: start; background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.cx-founding-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 6px; }
+.cx-founding-bar i { display: block; height: 100%; background: linear-gradient(90deg, #00A86B, #7BE3B0); border-radius: 99px; }
+.cx-coupon { margin: 16px 0 6px; font-family: var(--sans); }
+.cx-coupon label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.cx-coupon .row { display: flex; gap: 8px; }
+.cx-coupon input { flex: 1; min-width: 0; font: inherit; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.cx-coupon input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.cx-coupon .cx-btn { white-space: nowrap; }
+.cx-coupon-ok { margin-top: 8px; color: var(--ok); font-weight: 600; font-size: 14px; }
+.cx-checkout > * { min-width: 0; }
+.cx-coupon input { width: 100%; }
