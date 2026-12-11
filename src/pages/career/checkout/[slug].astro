@@ -1,8 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CareerBar from '../../../components/CareerBar.astro';
-import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW } from '../../../config/career';
-import { careerContext, isEnrolled, razorpayConfig } from '../../../server/career/core';
+import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW, LAUNCH_COUPON } from '../../../config/career';
+import { careerContext, isEnrolled, razorpayConfig, couponSeatsLeft } from '../../../server/career/core';
 import '../../../styles/career.css';
 export const prerender = false;
 
@@ -16,6 +16,7 @@ if (await isEnrolled(db, user.id, slug)) return Astro.redirect(`/career/learn/${
 const p = priceOf(course);
 const rz = razorpayConfig(Astro.locals);
 const payReady = !!(rz.keyId && rz.keySecret);
+const seatsLeft = await couponSeatsLeft(db, LAUNCH_COUPON.code, LAUNCH_COUPON.seats);
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 ---
 <Base title={`Enrol · ${course.title}`} description={course.tagline} noindex>
@@ -37,12 +38,28 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
         <div class="line off"><span>{OFFER_LABEL} ({p.off}% off)</span><span>−{inr(p.listPrice - p.price)}</span></div>
         <div class="line total"><span>Total</span><span>{inr(p.price)}</span></div>
       </div>
+      {seatsLeft > 0 && (
+        <div class="cx-founding">
+          <span class="cx-founding-tag">{LAUNCH_COUPON.label}</span>
+          <strong>The first {LAUNCH_COUPON.seats} learners study free.</strong>
+          <span>{seatsLeft} of {LAUNCH_COUPON.seats} free spots left. Got the code? Apply it below.</span>
+          <div class="cx-founding-bar" aria-hidden="true"><i style={`width:${Math.round((seatsLeft / LAUNCH_COUPON.seats) * 100)}%`}></i></div>
+        </div>
+      )}
+      <form class="cx-coupon" id="coupon" novalidate>
+        <label for="code">Coupon code</label>
+        <div class="row">
+          <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" maxlength="40" />
+          <button class="cx-btn cx-btn--ghost" type="submit" id="apply">Apply</button>
+        </div>
+        <div class="cx-coupon-ok" id="cok" hidden></div>
+      </form>
       <div class="cx-err" id="err" role="alert"></div>
       <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
       <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
-      {(FREE_PREVIEW || !payReady) && (
+      {!payReady && (
         <div class="cx-note" id="note">
-          {FREE_PREVIEW ? 'Preview mode: payments are not switched on yet. You can enter the course without paying.' : <>Online payments are being switched on. Please check back shortly, or write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.</>}
+          Card and UPI payments open soon. Have a coupon? Apply it above to start right away.
           {(FREE_PREVIEW || !rz.isProd) && <div style="margin-top:10px"><button class="cx-btn cx-btn--ghost cx-btn--block" id="dev" type="button">Skip payment (preview)</button></div>}
         </div>
       )}
@@ -79,6 +96,20 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
           rzp.on('payment.failed', function (r) { reset((r && r.error && r.error.description) || 'Payment failed. No money was taken. Please try again.'); });
           rzp.open();
         }).catch(function (e) { reset(e.message); });
+      });
+      var form = document.getElementById('coupon'), code = document.getElementById('code'), apply = document.getElementById('apply'), cok = document.getElementById('cok');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        err.textContent = ''; cok.hidden = true;
+        if (!code.value.trim()) { err.textContent = 'Enter a coupon code'; code.focus(); return; }
+        apply.disabled = true; apply.textContent = 'Checking…';
+        post('/api/career/coupon', { course: slug, code: code.value }).then(function (d) {
+          cok.textContent = 'Coupon applied: 100% off. You pay ₹0. Opening your course…';
+          cok.hidden = false;
+          var t = document.querySelector('.cx-sum .total span:last-child'); if (t) t.textContent = '₹0';
+          btn.disabled = true;
+          setTimeout(function () { location.href = d.redirect; }, 1100);
+        }).catch(function (e) { apply.disabled = false; apply.textContent = 'Apply'; err.textContent = e.message; });
       });
       var dev = document.getElementById('dev');
       if (dev) dev.addEventListener('click', function () {
