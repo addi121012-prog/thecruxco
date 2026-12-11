@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CareerBar from '../../components/CareerBar.astro';
-import { COURSES, BUNDLES, OFFER_LABEL, CAREER, priceOf, getCourse, bundleValue } from '../../config/career';
+import { COURSES, BUNDLES, OFFER_LABEL, CAREER, CATEGORIES, COURSE_CATEGORY, priceOf, getCourse, bundleValue } from '../../config/career';
 import { PM_COURSE } from '../../courses/product-management';
 import '../../styles/career.css';
 
@@ -55,47 +55,51 @@ const faqs = [
       </div>
     </section>
 
-    <section class="cx-sec" id="courses">
-      <span class="cx-eyebrow">Courses</span>
-      <h2>Pick a course. Start today.</h2>
-      <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
+  </div>
+  <section class="cx-catalog" id="courses">
+    <div class="container-wide">
+      <div class="cx-catalog__head">
+        <div>
+          <span class="cx-eyebrow">The course catalogue</span>
+          <h2>{COURSES.length} courses. {live.length} open now, {soon.length} on the way.</h2>
+          <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
+        </div>
+        <div class="cx-stats">
+          <div><b>{COURSES.length}</b><span>courses</span></div>
+          <div><b>{CATEGORIES.length}</b><span>career tracks</span></div>
+          <div><b>50%</b><span>launch offer</span></div>
+        </div>
+      </div>
+      <div class="cx-filters" role="group" aria-label="Filter courses by track">
+        <button type="button" class="cx-filter on" data-cat="all">All <span>{COURSES.length}</span></button>
+        {CATEGORIES.map((k) => <button type="button" class="cx-filter" data-cat={k.id} style={`--c:${k.color}`}><i></i>{k.name} <span>{COURSES.filter((c) => COURSE_CATEGORY[c.slug] === k.id).length}</span></button>)}
+      </div>
       <div class="cx-courses">
-        {live.map((c) => {
+        {[...live, ...soon].map((c, i) => {
           const p = priceOf(c);
+          const k = CATEGORIES.find((x) => x.id === COURSE_CATEGORY[c.slug]) || CATEGORIES[2];
+          const isLive = c.status === 'live';
+          const Tag = isLive ? 'a' : 'div';
           return (
-            <a class="cx-card" href={`/career/checkout/${c.slug}/`} data-course={c.slug}>
-              <div class="cx-card__top">
-                <span class="cx-tag">{c.modules} modules</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
+            <Tag class={'cx-ccard' + (isLive ? ' cx-ccard--live' : '')} href={isLive ? `/career/checkout/${c.slug}/` : undefined} data-course={isLive ? c.slug : undefined} data-cat={k.id} style={`--c:${k.color}`}>
+              <div class="cx-ccard__top">
+                <div class="cx-ccard__row"><span class="cx-cat">{k.name}</span><span class={'cx-state' + (isLive ? ' cx-state--live' : '')}>{isLive ? 'Open now' : 'Coming soon'}</span></div>
+                <span class="cx-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{c.title}</h3>
                 <p>{c.tagline}</p>
               </div>
-              <div class="cx-card__meta"><span>{c.modules} modules</span><span>{c.lessons} lessons + exercises</span><span>{c.hours}</span><span>{c.level}</span></div>
-              <div class="cx-card__buy">
-                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{OFFER_LABEL}</em></div>
-                <span class="cx-btn" data-cta>Enrol now →</span>
+              <div class="cx-ccard__meta">{isLive ? <><span>{c.modules} modules</span><span>{c.lessons} lessons</span><span>{c.hours}</span></> : <><span>{c.level}</span><span>Exercises</span><span>Certificate</span></>}</div>
+              <div class="cx-ccard__buy">
+                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{p.off}% off</em></div>
+                {isLive ? <span class="cx-btn" data-cta>Enrol now →</span> : <span class="cx-btn cx-btn--ghost cx-btn--off" aria-disabled="true">Opening soon</span>}
               </div>
-            </a>
-          );
-        })}
-        {soon.map((c) => {
-          const p = priceOf(c);
-          return (
-            <div class="cx-card cx-card--next">
-              <div class="cx-card__top">
-                <span class="cx-tag">Coming soon</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
-                <h3>{c.title}</h3>
-                <p>{c.tagline}</p>
-              </div>
-              <div class="cx-card__meta"><span>{c.level}</span><span>Exercises in every lesson</span><span>Certificate</span></div>
-              <div class="cx-card__buy">
-                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{OFFER_LABEL}</em></div>
-                <span class="cx-btn cx-btn--ghost cx-btn--off" aria-disabled="true">Opening soon</span>
-              </div>
-            </div>
+            </Tag>
           );
         })}
       </div>
-    </section>
+    </div>
+  </section>
+  <div class="container-wide">
 
     <section class="cx-sec" id="bundles">
       <span class="cx-eyebrow">Bundles</span>
@@ -163,6 +167,13 @@ const faqs = [
         }
       });
     }
+    document.querySelectorAll('.cx-filter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cat = b.getAttribute('data-cat');
+        document.querySelectorAll('.cx-filter').forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.querySelectorAll('.cx-ccard').forEach(function (card) { card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat; });
+      });
+    });
     if (window.__cxMe) cxApply(window.__cxMe);
     document.addEventListener('cx:me', function (e) { cxApply(e.detail); });
   </script>

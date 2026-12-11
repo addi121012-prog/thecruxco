@@ -17,6 +17,21 @@ export const TIER_PRICING: Record<Tier, { price: number; listPrice: number; labe
 
 export const OFFER_LABEL = 'Launch offer';
 
+// Course categories: each has its own colour on the career page.
+export const CATEGORIES = [
+  { id: 'ai', name: 'AI', color: '#7B6FD0' },
+  { id: 'leadership', name: 'Leadership', color: '#E07A3F' },
+  { id: 'product', name: 'Product and Projects', color: '#00A86B' },
+  { id: 'data', name: 'Data', color: '#2F8FD0' },
+  { id: 'career', name: 'Career Skills', color: '#D45A84' },
+] as const;
+export const COURSE_CATEGORY: Record<string, string> = {
+  'product-management': 'product', 'project-management': 'product', 'growth-go-to-market': 'product',
+  'ai-for-professionals': 'ai', 'ai-engineering': 'ai', 'critical-thinking-ai': 'ai',
+  'people-management-leadership': 'leadership', 'stakeholder-communication': 'leadership',
+  'data-storytelling': 'data', 'soft-skills-career-growth': 'career',
+};
+
 // Preview switch: while true, checkout shows "Skip payment (preview)" on the live site,
 // so anyone can enrol without paying. Those enrolments are saved with source='preview'.
 // Set to false once Razorpay is live.
