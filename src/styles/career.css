@@ -236,3 +236,21 @@
 .cx-tile--open { background: var(--brand); color: var(--brand-ink); border: 2px solid var(--edge); }
 .cx-tile--open p { color: var(--brand-ink); opacity: .8; }
 .cx-pill--live { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
+
+/* coming-soon course cards and bundles */
+.cx-card--next { background: var(--paper); }
+.cx-card--next .cx-card__top { background: var(--card); color: var(--ink); }
+.cx-card--next .cx-card__top p { color: var(--muted); opacity: 1; }
+.cx-card--next .cx-tag:first-child { background: var(--pink); color: var(--pink-ink); }
+.cx-btn--off { opacity: .6; cursor: default; pointer-events: none; }
+.cx-bundles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.cx-bundle { border: 2px solid var(--edge); border-radius: 16px; padding: 22px; background: var(--pink); color: var(--pink-ink); display: flex; flex-direction: column; }
+.cx-bundle:nth-child(2) { background: var(--card); color: var(--ink); }
+.cx-bundle:nth-child(3) { background: var(--brand); color: var(--brand-ink); }
+.cx-bundle__head { display: flex; gap: 6px; flex-wrap: wrap; }
+.cx-bundle h3 { margin: 14px 0 6px; font-size: 24px; }
+.cx-bundle p { margin: 0 0 10px; opacity: .85; }
+.cx-bundle ul { margin: 0; padding-left: 18px; font: 500 14.5px/1.5 var(--sans); flex: 1; }
+.cx-bundle .cx-price s { color: inherit; opacity: .6; }
+.cx-bundle .cx-btn--ghost { border-color: currentColor; color: inherit; }
+.cx-bundle:nth-child(1) .cx-tag--hl { background: var(--brand); color: var(--brand-ink); }

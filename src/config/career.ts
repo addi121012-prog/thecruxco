@@ -61,7 +61,30 @@ export const COURSES: Course[] = [
       'Founders who need to decide what to build next',
     ],
   },
+  ...([
+    ['ai-made-simple', 'AI Made Simple: From ChatGPT to AI Agents', 'GenAI, LLMs, agents, agentic AI and RAG explained in plain words, then put to work so AI does the heavy lifting in your job.', 'major', 'Everyone, no coding'],
+    ['lead-your-first-team', 'Lead Your First Team: The New Manager\'s Playbook', 'One-on-ones, feedback, delegation and managing former peers: everything you need in your first two years as a manager.', 'major', 'New and aspiring managers'],
+    ['data-storytelling', 'Data Storytelling with Excel, SQL and AI', 'Turn raw data into a clear chart and a recommendation your boss acts on.', 'major', 'Beginner to intermediate'],
+    ['project-management', 'Project Management: Plan, Deliver, Succeed', 'Run any project from start to finish: scope, schedule, budget, risk, people, and when to use waterfall, agile or a mix of both.', 'major', 'Beginner to intermediate'],
+    ['build-ai-apps', 'Build AI Apps: LLMs, RAG and Agents for Developers', 'Ship real AI features: model APIs, retrieval, tool-using agents, evaluation and cost control.', 'major', 'Developers'],
+    ['negotiate-salary', 'Ask for More: Negotiate Your Salary, Offers and Deals', 'Prepare your numbers, handle pushback and close a better offer without burning the relationship.', 'minor', 'Everyone'],
+    ['stakeholder-communication', 'Stakeholder Management and Executive Communication', 'Map who matters, write updates leaders read, and get a yes in one meeting.', 'minor', 'Mid-level professionals'],
+    ['critical-thinking-ai', 'Critical Thinking with AI: Check, Decide, Explain', 'Catch AI\'s mistakes, weigh evidence and explain your decisions clearly.', 'minor', 'Everyone using AI at work'],
+  ] as const).map(([slug, title, tagline, tier, level]) => ({
+    slug, title, tagline, tier, status: 'soon' as const, level, hours: '', modules: 0, lessons: 0, outcomes: [], forWho: [],
+  })),
 ];
+
+// Bundles: shown on the career page. They open for purchase when every course in them is live.
+export interface Bundle { slug: string; title: string; tagline: string; courses: string[]; price: number }
+export const BUNDLES: Bundle[] = [
+  { slug: 'ai-ready-professional', title: 'AI-Ready Professional', tagline: 'Understand AI, use it well, and catch it when it is wrong.', courses: ['ai-made-simple', 'critical-thinking-ai'], price: 1299 },
+  { slug: 'new-manager-kit', title: 'New Manager Kit', tagline: 'Lead your team, manage up and negotiate with confidence.', courses: ['lead-your-first-team', 'stakeholder-communication', 'negotiate-salary'], price: 1699 },
+  { slug: 'pm-career-track', title: 'PM Career Track', tagline: 'Product, project and data skills for a product or project role.', courses: ['product-management', 'project-management', 'data-storytelling'], price: 2499 },
+];
+export function bundleValue(b: Bundle) {
+  return b.courses.reduce((sum, s) => { const c = getCourse(s); return sum + (c ? TIER_PRICING[c.tier].price : 0); }, 0);
+}
 
 export function getCourse(slug: string): Course | undefined {
   return COURSES.find((c) => c.slug === slug);
