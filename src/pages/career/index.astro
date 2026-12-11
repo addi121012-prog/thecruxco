@@ -57,14 +57,14 @@ const faqs = [
     <section class="cx-sec" id="courses">
       <span class="cx-eyebrow">Courses</span>
       <h2>Pick a course. Start today.</h2>
-      <p class="cx-sub">{OFFER_LABEL}: major courses {inr(TIER_PRICING.major.price)} instead of {inr(TIER_PRICING.major.listPrice)}, minor courses {inr(TIER_PRICING.minor.price)} instead of {inr(TIER_PRICING.minor.listPrice)}. One payment, lifetime access.</p>
+      <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
       <div class="cx-courses">
         {live.map((c) => {
           const p = priceOf(c);
           return (
             <a class="cx-card" href={`/career/checkout/${c.slug}/`} data-course={c.slug}>
               <div class="cx-card__top">
-                <span class="cx-tag">{p.label}</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
+                <span class="cx-tag">{c.modules} modules</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
                 <h3>{c.title}</h3>
                 <p>{c.tagline}</p>
               </div>
@@ -78,10 +78,7 @@ const faqs = [
         })}
         <div class="cx-card cx-card--soon">
           <span class="cx-eyebrow">More courses coming</span>
-          <ul class="cx-tiers">
-            <li><b>Major courses</b> (full career skill): {inr(TIER_PRICING.major.price)}</li>
-            <li><b>Minor courses</b> (one focused skill): {inr(TIER_PRICING.minor.price)}</li>
-          </ul>
+          <p style="margin:0">New courses in AI, management, data and careers are on the way. Create a free account and we will let you know when they open.</p>
         </div>
       </div>
     </section>
