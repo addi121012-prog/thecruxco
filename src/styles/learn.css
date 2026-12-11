@@ -151,3 +151,55 @@
 .lx-final a.on { background: var(--brand); color: var(--brand-ink); }
 .lx-banner { background: var(--pink); color: var(--pink-ink); border: 2px solid var(--edge); }
 .lx-result { border-width: 2px; }
+
+/* ===== Soothing lesson theme: one calm colour per module (--m, set by the player) ===== */
+.lx { --m: #2BB673; --m-soft: color-mix(in srgb, var(--m) 14%, var(--paper)); --m-mid: color-mix(in srgb, var(--m) 30%, var(--paper)); --m-deep: color-mix(in srgb, var(--m) 62%, #04140D); }
+.lx-main { background: linear-gradient(180deg, var(--m-soft) 0, var(--paper) 520px); transition: background .4s ease; }
+.lx-art { max-width: 760px; }
+.lx-hero { background: var(--m-mid); border: 1.5px solid color-mix(in srgb, var(--m) 55%, var(--paper)); border-radius: 22px; padding: clamp(20px, 3.5vw, 34px); margin-bottom: 30px; position: relative; overflow: hidden; }
+.lx-hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: color-mix(in srgb, var(--m) 35%, transparent); pointer-events: none; }
+.lx-hero::before { content: ""; position: absolute; right: 90px; bottom: -70px; width: 140px; height: 140px; border-radius: 50%; background: color-mix(in srgb, var(--m) 20%, transparent); pointer-events: none; }
+.lx-hero > * { position: relative; z-index: 1; }
+.lx-hero__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lx-chip { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--m-deep); color: #fff; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.lx-pips { display: flex; gap: 6px; }
+.lx-pips i { width: 26px; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--m) 30%, transparent); }
+.lx-pips i.ok { background: var(--m-deep); }
+.lx-pips i.on { outline: 2px solid var(--m-deep); outline-offset: 2px; }
+.lx-pips i.q { width: 10px; }
+.lx-hero .lx-crumb { color: var(--ink); opacity: .7; margin-bottom: 6px; font-weight: 600; }
+.lx-hero h1 { margin: 0 0 8px; color: var(--ink); }
+.lx-hero .lx-meta { margin: 0; color: var(--ink); opacity: .7; }
+
+.lx-content { font-size: 18px; line-height: 1.78; color: color-mix(in srgb, var(--ink) 86%, var(--m)); }
+.lx-content strong, .lx-content b { color: var(--ink); }
+.lx-content h3 { color: var(--ink); padding-left: 14px; border-left: 4px solid var(--m); font-size: 20px; }
+.lx-content ol li::marker, .lx-content ul li::marker { color: var(--m-deep); font-weight: 800; }
+:root[data-theme="dark"] .lx-content ol li::marker, :root[data-theme="dark"] .lx-content ul li::marker { color: var(--m); }
+.lx-content .note { background: color-mix(in srgb, #FFB3C7 26%, var(--paper)); color: var(--ink); border: 1.5px solid color-mix(in srgb, #FFB3C7 70%, var(--paper)); border-radius: 16px; }
+.lx-content .note b { color: color-mix(in srgb, #C2406A 80%, var(--ink)) !important; opacity: 1; }
+.lx-content .case { background: var(--m-soft); border: 1.5px solid color-mix(in srgb, var(--m) 50%, var(--paper)); border-radius: 16px; }
+.lx-content .case > b:first-child { color: var(--m-deep) !important; }
+:root[data-theme="dark"] .lx-content .case > b:first-child { color: var(--m) !important; }
+.lx-content .key { background: var(--m-mid); color: var(--ink); border: 0; border-radius: 16px; }
+.lx-content .key::before { color: var(--m-deep); }
+.lx-content .key li::before { color: var(--m-deep); }
+:root[data-theme="dark"] .lx-content .key::before, :root[data-theme="dark"] .lx-content .key li::before { color: var(--m); }
+.lx-content .tbl { border-radius: 14px; background: color-mix(in srgb, var(--m) 6%, var(--paper)); border: 1.5px solid color-mix(in srgb, var(--m) 35%, var(--paper)); }
+.lx-content .tbl th { background: var(--m-soft); color: var(--ink); border-bottom: 1.5px solid color-mix(in srgb, var(--m) 45%, var(--paper)); }
+.lx-content .tbl tr:nth-child(even) td { background: color-mix(in srgb, var(--m) 5%, transparent); }
+
+.ex { border: 1.5px solid color-mix(in srgb, var(--m) 55%, var(--paper)); border-radius: 18px; background: color-mix(in srgb, var(--m) 5%, var(--paper)); }
+.ex__head { background: var(--m-deep); }
+.ex__head .st { color: #fff; opacity: .85; }
+.ex-item, .ex-opt, .ex-rank { border-color: color-mix(in srgb, var(--m) 25%, var(--rule)); background: var(--paper); }
+.ex-chip { border-color: color-mix(in srgb, var(--m) 35%, var(--rule)); }
+.ex-chip.sel, :root[data-theme="dark"] .ex-chip.sel { background: var(--m-deep); border-color: var(--m-deep); color: #fff; }
+.ex-out div { background: var(--m-soft); }
+.lx-nav .cx-btn:not(.cx-btn--ghost) { background: var(--m-deep); border-color: var(--m-deep); color: #fff; }
+.lx-nav { border-top-color: color-mix(in srgb, var(--m) 30%, var(--rule)); }
+
+.lx-side { background: color-mix(in srgb, var(--m) 5%, var(--paper)); }
+.lx-mod li a.on { background: var(--m-mid); color: var(--ink); box-shadow: inset 3px 0 0 var(--m-deep); }
+.lx-mod li a.on.ok .t::before { color: var(--m-deep); }
+.lx-mod li a.ok .t::before { color: var(--m-deep); }

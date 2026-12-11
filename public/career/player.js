@@ -212,7 +212,19 @@
   }
 
   // ---------- views ----------
-  function crumb(x) { return '<div class="lx-crumb">Module ' + (x.mi + 1) + ' · ' + esc(x.m.title) + '</div>'; }
+  // A calm colour per module: mint, sky, lavender, peach, teal, rose, sand, periwinkle, sage.
+  var HUES = ['#2BB673', '#3B9DD8', '#8B7FD6', '#E0874F', '#1FA6A0', '#D9668A', '#C9952A', '#5C7FE0', '#6E9E5B'];
+  function setHue(mi) { document.body.style.setProperty('--m', HUES[(mi || 0) % HUES.length]); }
+  function hero(x, title, meta) {
+    setHue(x.mi);
+    var pips = x.m.lessons.map(function (l) { return '<i class="' + (P.done[l.id] ? 'ok' : '') + (x.l && x.l.id === l.id ? ' on' : '') + '"></i>'; }).join('') + '<i class="q' + (quizPassed(x.m) ? ' ok' : '') + (x.kind === 'check' ? ' on' : '') + '"></i>';
+    return '<header class="lx-hero"><div class="lx-hero__top"><span class="lx-chip">Module ' + (x.mi + 1) + '</span><span class="lx-pips" title="Lessons and checkpoint">' + pips + '</span></div>' +
+      '<div class="lx-crumb">' + esc(x.m.title) + '</div><h1>' + title + '</h1><p class="lx-meta">' + meta + '</p></header>';
+  }
+  function plainHero(kicker, title, meta, mi) {
+    setHue(mi);
+    return '<header class="lx-hero"><div class="lx-hero__top"><span class="lx-chip">' + kicker + '</span></div><h1>' + title + '</h1>' + (meta ? '<p class="lx-meta">' + meta + '</p>' : '') + '</header>';
+  }
   function navFor(x, nextLabel, nextEnabled) {
     var prev = flat[x.i - 1], next = flat[x.i + 1];
     return '<div class="lx-nav"><span>' + (prev ? '<a class="cx-btn cx-btn--ghost" href="#' + prev.id + '">← Previous</a>' : '') + '</span>' +
@@ -228,7 +240,7 @@
 
   function showHome() {
     var first = flat.find(function (x) { return x.kind === 'lesson' && !P.done[x.id]; }) || flat[0];
-    view.innerHTML = welcomeBanner() + '<div class="lx-crumb">Your course</div><h1>' + esc(D.title) + '</h1><p class="lx-meta">' + D.modules.length + ' modules · ' + flat.filter(function (x) { return x.kind === 'lesson'; }).length + ' lessons · ' + pct() + '% complete</p>' +
+    view.innerHTML = welcomeBanner() + plainHero('Your course', esc(D.title), D.modules.length + ' modules · ' + flat.filter(function (x) { return x.kind === 'lesson'; }).length + ' lessons · ' + pct() + '% complete', 0) +
       '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + '3 of 4 right) to finish the module. When all nine are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
       '<div class="lx-nav"><span></span><a class="cx-btn" href="#' + first.id + '">' + (pct() > 0 ? 'Continue where you left off →' : 'Start lesson 1 →') + '</a></div><p class="lx-credits">' + esc(D.credits) + '</p>';
     renderSide(null);
@@ -237,7 +249,7 @@
   function showLesson(x) {
     var l = x.l, ex = l.exercise, exId = l.id;
     var done = !!P.done[l.id];
-    view.innerHTML = welcomeBanner() + crumb(x) + '<h1>' + esc(l.title) + '</h1><p class="lx-meta">' + l.mins + ' min · Lesson ' + (x.li + 1) + ' of ' + x.m.lessons.length + (done ? ' · Completed ✓' : '') + '</p>' +
+    view.innerHTML = welcomeBanner() + hero(x, esc(l.title), l.mins + ' min read · Lesson ' + (x.li + 1) + ' of ' + x.m.lessons.length + (done ? ' · Completed ✓' : '')) +
       '<div class="lx-content">' + l.html + '</div><div id="lx-ex"></div>' +
       navFor(x, done ? 'Next →' : 'Mark complete and continue →', !ex || done || !!P.ex[exId]);
     if (ex) {
@@ -263,7 +275,7 @@
     var lessonsLeft = m.lessons.filter(function (l) { return !P.done[l.id]; });
     function draw() {
       var score = 0;
-      var h = crumb(x) + '<h1>Module checkpoint</h1><p class="lx-meta">' + m.checkpoint.length + ' questions · get ' + need + ' right to pass' + (quizPassed(m) ? ' · Passed ✓ (best ' + P.quiz[m.id] + '/' + m.checkpoint.length + ')' : '') + '</p>';
+      var h = hero(x, 'Module checkpoint', m.checkpoint.length + ' questions · get ' + need + ' right to pass' + (quizPassed(m) ? ' · Passed ✓ (best ' + P.quiz[m.id] + '/' + m.checkpoint.length + ')' : ''));
       if (lessonsLeft.length) h += '<div class="lx-banner" style="background:var(--card);color:var(--ink)"><b>Tip</b>You still have ' + lessonsLeft.length + ' lesson(s) to finish in this module. You can take the checkpoint now, but the module completes only when all lessons are done too.</div>';
       h += '<div class="ex"><div class="ex__body">';
       m.checkpoint.forEach(function (q, qi) {
@@ -302,18 +314,18 @@
     renderSide('exam');
     if (!allDone()) {
       var left = D.modules.filter(function (m) { return !modDone(m); });
-      view.innerHTML = '<div class="lx-crumb">Final exam</div><h1>Almost there</h1><div class="lx-lock"><p style="margin-top:0">The final exam unlocks when every module is complete: all lessons done and the checkpoint passed. Still to finish:</p><ul>' +
+      view.innerHTML = plainHero('Final exam', 'Almost there', '', 7) + '<div class="lx-lock"><p style="margin-top:0">The final exam unlocks when every module is complete: all lessons done and the checkpoint passed. Still to finish:</p><ul>' +
         left.map(function (m) { var f = flat.find(function (x) { return x.m.id === m.id && ((x.kind === 'lesson' && !P.done[x.id]) || (x.kind === 'check' && !quizPassed(m))); }); return '<li><a href="#' + (f ? f.id : m.lessons[0].id) + '">' + esc(m.title) + '</a></li>'; }).join('') + '</ul></div>';
       return;
     }
     var ans = {}, intro = !!D.cert;
     function draw() {
       if (intro) {
-        view.innerHTML = '<div class="lx-crumb">Final exam</div><h1>You passed. Congratulations!</h1><div class="lx-result pass"><h2>Your certificate is ready</h2><p style="margin:0 0 12px">Best score: ' + D.cert.score + '%. Share it on LinkedIn or add the link to your CV.</p><div class="ex-act"><a class="cx-btn" href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/">View certificate</a><button type="button" class="cx-btn cx-btn--ghost" id="lx-again">Retake for a higher score</button></div></div>';
+        view.innerHTML = plainHero('Final exam', 'You passed. Congratulations!', '', 0) + '<div class="lx-result pass"><h2>Your certificate is ready</h2><p style="margin:0 0 12px">Best score: ' + D.cert.score + '%. Share it on LinkedIn or add the link to your CV.</p><div class="ex-act"><a class="cx-btn" href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/">View certificate</a><button type="button" class="cx-btn cx-btn--ghost" id="lx-again">Retake for a higher score</button></div></div>';
         document.getElementById('lx-again').onclick = function () { intro = false; draw(); };
         return;
       }
-      var h = '<div class="lx-crumb">Final exam</div><h1>Final exam</h1><p class="lx-meta">' + D.exam.length + ' questions · pass mark ' + D.passMark + '% · graded instantly</p>' +
+      var h = plainHero('Final exam', 'Final exam', D.exam.length + ' questions · pass mark ' + D.passMark + '% · graded instantly', 7) +
         '<div class="cx-field" style="max-width:420px"><label for="lx-name" style="font-weight:600;font-size:13px">Name on your certificate</label><input class="cx-input" id="lx-name" maxlength="60" value="' + esc(D.user.name) + '"></div><div class="ex"><div class="ex__body">';
       D.exam.forEach(function (q, qi) {
         h += '<div class="ex-q"><p>' + (qi + 1) + '. ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) { return '<button type="button" class="ex-opt' + (ans[qi] === oi ? ' sel' : '') + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') + '</div>';
