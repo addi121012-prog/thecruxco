@@ -62,7 +62,7 @@ export const COURSES: Course[] = [
     ],
   },
   ...([
-    ['generative-ai-professionals', 'Generative AI for Professionals: From Fundamentals to AI Agents', 'GenAI, LLMs, RAG, AI agents and agentic AI explained in plain words, then put to work so AI does the heavy lifting in your job.', 'major', 'All professionals, no coding'],
+    ['ai-for-professionals', 'AI for Professionals: From Fundamentals to AI Agents', 'GenAI, LLMs, RAG, AI agents and agentic AI explained in plain words, then put to work so AI does the heavy lifting in your job.', 'major', 'All professionals, no coding'],
     ['people-management-leadership', 'People Management and Leadership Essentials', 'One-on-ones, feedback, delegation, motivation and managing former peers: the core skills of leading a team.', 'major', 'New and aspiring managers'],
     ['data-storytelling', 'Data Storytelling with Excel, SQL and AI', 'Turn raw data into a clear chart and a recommendation your boss acts on.', 'major', 'Beginner to intermediate'],
     ['project-management', 'Project Management: Plan, Deliver, Succeed', 'Run any project from start to finish: scope, schedule, budget, risk, people, and when to use waterfall, agile or a mix of both.', 'major', 'Beginner to intermediate'],
@@ -79,7 +79,7 @@ export const COURSES: Course[] = [
 // Bundles: shown on the career page. They open for purchase when every course in them is live.
 export interface Bundle { slug: string; title: string; tagline: string; courses: string[]; price: number }
 export const BUNDLES: Bundle[] = [
-  { slug: 'ai-ready-professional', title: 'AI-Ready Professional', tagline: 'Understand AI, use it well, and catch it when it is wrong.', courses: ['generative-ai-professionals', 'critical-thinking-ai'], price: 1299 },
+  { slug: 'ai-ready-professional', title: 'AI-Ready Professional', tagline: 'Understand AI, use it well, and catch it when it is wrong.', courses: ['ai-for-professionals', 'critical-thinking-ai'], price: 1299 },
   { slug: 'new-manager-kit', title: 'New Manager Kit', tagline: 'Lead your team, manage up and negotiate with confidence.', courses: ['people-management-leadership', 'stakeholder-communication', 'soft-skills-career-growth'], price: 1699 },
   { slug: 'pm-career-track', title: 'PM Career Track', tagline: 'Product, project and data skills for a product or project role.', courses: ['product-management', 'project-management', 'data-storytelling'], price: 2499 },
 ];
