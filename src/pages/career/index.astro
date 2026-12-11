@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CareerBar from '../../components/CareerBar.astro';
-import { COURSES, TIER_PRICING, OFFER_LABEL, CAREER, priceOf } from '../../config/career';
+import { COURSES, BUNDLES, OFFER_LABEL, CAREER, priceOf, getCourse, bundleValue } from '../../config/career';
 import { PM_COURSE } from '../../courses/product-management';
 import '../../styles/career.css';
 
 const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Start with Product Management.';
 const live = COURSES.filter((c) => c.status === 'live');
+const soon = COURSES.filter((c) => c.status === 'soon');
 const pm = live[0];
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 const faqs = [
@@ -76,10 +77,47 @@ const faqs = [
             </a>
           );
         })}
-        <div class="cx-card cx-card--soon">
-          <span class="cx-eyebrow">More courses coming</span>
-          <p style="margin:0">New courses in AI, management, data and careers are on the way. Create a free account and we will let you know when they open.</p>
-        </div>
+        {soon.map((c) => {
+          const p = priceOf(c);
+          return (
+            <div class="cx-card cx-card--next">
+              <div class="cx-card__top">
+                <span class="cx-tag">Coming soon</span><span class="cx-tag cx-tag--hl">{p.off}% off</span>
+                <h3>{c.title}</h3>
+                <p>{c.tagline}</p>
+              </div>
+              <div class="cx-card__meta"><span>{c.level}</span><span>Exercises in every lesson</span><span>Certificate</span></div>
+              <div class="cx-card__buy">
+                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{OFFER_LABEL}</em></div>
+                <span class="cx-btn cx-btn--ghost cx-btn--off" aria-disabled="true">Opening soon</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="cx-sec" id="bundles">
+      <span class="cx-eyebrow">Bundles</span>
+      <h2>Learn more, pay less.</h2>
+      <p class="cx-sub">Bundles group courses that work best together. Each opens when all of its courses are live.</p>
+      <div class="cx-bundles">
+        {BUNDLES.map((b) => {
+          const value = bundleValue(b);
+          const off = Math.round((1 - b.price / value) * 100);
+          return (
+            <div class="cx-bundle">
+              <div class="cx-bundle__head"><span class="cx-tag">{b.courses.length} courses</span><span class="cx-tag cx-tag--hl">Save {off}%</span></div>
+              <h3>{b.title}</h3>
+              <p>{b.tagline}</p>
+              <ul>{b.courses.map((s) => <li>{getCourse(s)?.title}</li>)}</ul>
+              <div class="cx-card__buy" style="padding:16px 0 0">
+                <div class="cx-price"><b>{inr(b.price)}</b><s>{inr(value)}</s></div>
+                <span class="cx-btn cx-btn--ghost cx-btn--off" aria-disabled="true">Opening soon</span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
 
