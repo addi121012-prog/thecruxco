@@ -7,7 +7,7 @@ import { rateLimit } from '../../../server/ratelimit';
 import { careerContext, isEnrolled, certCode } from '../../../server/career/core';
 import { EXAMS } from '../../../server/career/exams';
 import { CAREER } from '../../../config/career';
-import { COURSE_CONTENT } from '../../../courses/product-management';
+import { COURSE_CONTENT, CERT_PREFIX } from '../../../courses/index';
 export const prerender = false;
 // Grades the final exam on the server and issues a certificate on a pass.
 // Only the score and the modules to revise are returned, never the answer key.
@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
         code = existing.code;
         if (pct > existing.score) await run(db, 'UPDATE career_certificates SET score=? WHERE code=?', [pct, code]);
       } else {
-        code = certCode('CRUX-PM');
+        code = certCode(CERT_PREFIX[slug] || 'CRUX');
         await run(db, 'INSERT INTO career_certificates (code,user_id,course_slug,name,score,issued_at) VALUES (?,?,?,?,?,?)', [code, user.id, slug, name, pct, Date.now()]);
       }
     }

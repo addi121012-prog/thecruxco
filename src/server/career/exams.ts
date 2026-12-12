@@ -31,4 +31,31 @@ const PM: ExamQ[] = [
   { m: 'm9', q: 'ARPU ₹500/month, gross margin 80%, monthly churn 5%, CAC ₹3,000. LTV:CAC is about:', o: ['1:1', '2.7:1', '5:1', '10:1'], a: 1 },
 ];
 
-export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ) };
+const AI: ExamQ[] = [
+  { m: 'a1', q: 'A tool flags any invoice above ₹2 lakh for manual approval. This is:', o: ['Generative AI', 'Machine learning', 'Rule-based software', 'An AI agent'], a: 2 },
+  { m: 'a1', q: 'Which tool is generative AI?', o: ['A model scoring how likely a lead is to buy', 'A tool that writes product descriptions from a spec sheet', 'A fraud score on card payments', 'A demand forecast for next quarter'], a: 1 },
+  { m: 'a1', q: 'Why is a tool that predicts an applicant’s future job performance riskier than a tool that drafts job descriptions?', o: ['Drafting tools are more expensive', 'Predictions about people are hard to verify, and errors fall silently on real people', 'Prediction tools are always illegal', 'Drafting tools cannot make mistakes'], a: 1 },
+  { m: 'a2', q: 'In English, roughly how many tokens is a 750-word document?', o: ['About 75', 'About 1,000', 'About 7,500', 'About 75,000'], a: 1 },
+  { m: 'a2', q: 'A chatbot cites a court judgment that you cannot find anywhere. This is best described as:', o: ['A token error', 'A hallucination', 'A context window', 'Fine-tuning'], a: 1 },
+  { m: 'a2', q: 'A company must keep all customer data on its own servers but wants an AI model. The best fit is:', o: ['A free consumer chatbot', 'An open-weight model hosted on its own infrastructure', 'Any image generator', 'No model can ever run on company servers'], a: 1 },
+  { m: 'a3', q: 'Which prompt will most likely produce a usable result?', o: ['"Write something about our new policy."', '"Write a 120-word WhatsApp message telling existing customers about our new maternity cover, friendly tone, no jargon, ending with a link placeholder."', '"Be creative."', '"You are the best writer in the world. Write."'], a: 1 },
+  { m: 'a3', q: 'You paste two of your best past reports into a prompt so the AI copies their structure. This technique is:', o: ['Fine-tuning', 'Few-shot prompting', 'RAG', 'Embedding'], a: 1 },
+  { m: 'a3', q: 'An AI-written analysis for your director includes a growth figure from "a 2024 Nasscom report". You should:', o: ['Send it as is', 'Find the figure in the actual report, or remove it', 'Ask the AI to double-check itself', 'Add "approximately" before the number'], a: 1 },
+  { m: 'a4', q: 'Semantic search finds "my reimbursement hasn’t come" when you search for "claim delay" because:', o: ['Both contain the same keywords', 'Their embeddings sit close together because their meanings are similar', 'Someone tagged them manually', 'It searches the web'], a: 1 },
+  { m: 'a4', q: 'An internal assistant must answer from 5,000 HR documents updated monthly, citing the source. The right approach is:', o: ['Fine-tune a model each month', 'RAG over the document library', 'Ask staff to memorise them', 'A single long prompt with all 5,000 documents'], a: 1 },
+  { m: 'a4', q: 'A RAG assistant keeps quoting an outdated leave policy. The first thing to fix is:', o: ['Switch to a bigger model', 'Remove old versions from the document library', 'Make the prompt longer', 'Turn off citations'], a: 1 },
+  { m: 'a5', q: 'An AI is asked to "reconcile last month’s vendor invoices against purchase orders and flag mismatches". It opens files, compares them, re-checks odd cases and writes a list. This is:', o: ['A chatbot', 'An agent', 'An embedding', 'A knowledge cutoff'], a: 1 },
+  { m: 'a5', q: 'Anthropic’s guidance on building agents recommends:', o: ['Always using multi-agent systems', 'Starting with the simplest design that works, and adding autonomy only when needed', 'Avoiding tools', 'Removing human review to save time'], a: 1 },
+  { m: 'a5', q: 'Which safeguard best limits damage if an agent misbehaves?', o: ['A friendlier system prompt', 'Least access, plus human approval for irreversible actions like payments or sending', 'A faster model', 'Letting it run without step limits'], a: 1 },
+  { m: 'a6', q: 'Using hours saved per month (times a week × minutes saved × 4 ÷ 60), which task saves the most? A: 30 times a week, saves 10 minutes. B: 100 times a week, saves 2 minutes. C: once a week, saves 90 minutes.', o: ['A: 20 hours', 'B: about 13 hours', 'C: 6 hours', 'All the same'], a: 0 },
+  { m: 'a6', q: 'Consultants in the BCG study who used AI on a task outside its abilities:', o: ['Did better than those without AI', 'Were more likely to reach a wrong answer', 'Refused to use AI', 'Finished in half the time with no errors'], a: 1 },
+  { m: 'a6', q: 'An "agent boss" is someone who:', o: ['Manages the IT department', 'Builds, delegates to and manages AI agents while staying accountable for the results', 'Has replaced their team with AI', 'Sells AI tools'], a: 1 },
+  { m: 'a7', q: 'Which is safe to paste into a free personal chatbot account?', o: ['A customer list with phone numbers', 'An anonymised description of a complaint, to draft a reply', 'Your team’s salary sheet', 'A production API key'], a: 1 },
+  { m: 'a7', q: 'Under the DPDP Rules notified in November 2025, when do most core obligations for organisations take full effect?', o: ['They never apply', 'Immediately in November 2025', 'In May 2027, 18 months after notification', 'In 2030'], a: 2 },
+  { m: 'a7', q: 'An AI hiring tool was trained on ten years of past hires, most of them men. The main risk is:', o: ['It will be too slow', 'It may learn to favour men and mark down equally good women candidates', 'It will refuse to work', 'There is no risk if the model is large'], a: 1 },
+  { m: 'a8', q: 'A vendor claims their AI "predicts which customers will commit fraud with 99% accuracy" but will not run a pilot on your data. This is:', o: ['A strong buying signal', 'A red flag', 'Standard and fine', 'A legal requirement'], a: 1 },
+  { m: 'a8', q: 'A tool saves 40 net hours a month for staff costing ₹500 an hour, and costs ₹15,000 a month. Its return on cost is about:', o: ['33%', '-25%', '133%', '300%'], a: 0 },
+  { m: 'a8', q: 'Before piloting an AI tool, the most important thing to record is:', o: ['The vendor’s logo', 'A baseline of how long the task takes now and its error rate', 'The model’s parameter count', 'Nothing; just start'], a: 1 },
+];
+
+export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ), 'ai-for-professionals': AI.map(shuffleQ) };

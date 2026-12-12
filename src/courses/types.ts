@@ -4,7 +4,7 @@ export type Exercise =
   | { type: 'sort'; prompt: string; buckets: string[]; items: [string, number, string?][] }
   | { type: 'choice'; prompt: string; questions: Question[] }
   | { type: 'rank'; prompt: string; scoreLabel: string; formula: string; items: { label: string; meta: string; score: number }[] }
-  | { type: 'calc'; id: 'potential' | 'funnel' | 'ltv' | 'priority'; prompt: string };
+  | { type: 'calc'; id: 'potential' | 'funnel' | 'ltv' | 'priority' | 'roi'; prompt: string };
 
 export interface Question { q: string; o: string[]; a: number; w: string }
 

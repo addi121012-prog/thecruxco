@@ -189,6 +189,14 @@
           verdict: ratio >= 3 && pay <= 12 ? 'Healthy: LTV:CAC of 3 or more and payback within a year.' : 'Needs work: try lowering churn or CAC, or raising price, and watch the ratio move.' };
       },
     },
+    roi: {
+      fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
+      run: function (v) {
+        var perMonth = v.tasks * v.people * 4.3, net = (v.saved - v.check) * perMonth / 60, value = net * v.rate, cost = v.lic * v.people, gain = value - cost, roi = cost > 0 ? gain / cost * 100 : Infinity;
+        return { out: [['Net hours saved per month', net.toFixed(1) + ' hours'], ['Value of that time', inr(value)], ['Tool cost per month', inr(cost)], ['Net gain per month', (gain < 0 ? '−' : '') + inr(Math.abs(gain)), gain > 0], ['Return on cost', isFinite(roi) ? Math.round(roi) + '%' : '—']],
+          verdict: gain <= 0 ? 'It costs more than the time it saves. Cut checking time, pick a more frequent task, or skip this tool.' : (roi < 50 ? 'It pays back, but only just. Check your checking time honestly and make sure saved hours go into useful work.' : 'A clear return. Pilot it, measure the real numbers against a baseline, then scale.') };
+      },
+    },
   };
   function exCalc(ex, id, box) {
     var c = CALCS[ex.id], body = box.querySelector('.ex__body');
