@@ -25,6 +25,7 @@
     flat.push({ kind: 'check', id: m.id + '-check', m: m, mi: mi });
   });
   var byId = {}; flat.forEach(function (x, i) { x.i = i; byId[x.id] = x; });
+  var NUMW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function passNeed(m) { return Math.ceil(m.checkpoint.length * 0.75); }
   function quizPassed(m) { return (P.quiz[m.id] || 0) >= passNeed(m); }
   function modDone(m) { return m.lessons.every(function (l) { return P.done[l.id]; }) && quizPassed(m); }
@@ -249,7 +250,7 @@
   function showHome() {
     var first = flat.find(function (x) { return x.kind === 'lesson' && !P.done[x.id]; }) || flat[0];
     view.innerHTML = welcomeBanner() + plainHero('Your course', esc(D.title), D.modules.length + ' modules · ' + flat.filter(function (x) { return x.kind === 'lesson'; }).length + ' lessons · ' + pct() + '% complete', 0) +
-      '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + '3 of 4 right) to finish the module. When all nine are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
+      '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + passNeed(D.modules[0]) + ' of ' + D.modules[0].checkpoint.length + ' right) to finish the module. When all ' + (NUMW[D.modules.length] || D.modules.length) + ' modules are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
       '<div class="lx-nav"><span></span><a class="cx-btn" href="#' + first.id + '">' + (pct() > 0 ? 'Continue where you left off →' : 'Start lesson 1 →') + '</a></div><p class="lx-credits">' + esc(D.credits) + '</p>';
     renderSide(null);
   }
