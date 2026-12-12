@@ -1,0 +1,59 @@
+---
+import Base from './Base.astro';
+import '../styles/story.css';
+type Img = { src: string; alt: string; caption?: string; credit: string; license: string; licenseUrl?: string; sourceUrl?: string };
+type Src = { outlet: string; title: string; url: string };
+type Nav = { href: string; title: string; date: Date } | null;
+export interface Props {
+  kind: 'daily' | 'lifestyle';
+  title: string; dek: string; pubDate: Date; author: string;
+  hero: Img; issue?: number; category?: string; readingTime: number;
+  summary: string[]; summaryTitle: string; sources: Src[];
+  prev?: Nav; next?: Nav;
+}
+const { kind, title, dek, pubDate, author, hero, issue, category, readingTime, summary, summaryTitle, sources, prev, next } = Astro.props;
+const long = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(pubDate);
+const short = (d: Date) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d);
+const section = kind === 'daily' ? { name: 'The Crux Daily', href: '/articles/' } : { name: 'The Crux Lifestyle', href: '/lifestyle/' };
+const outlets = [...new Set(sources.map((s) => s.outlet))];
+---
+<Base title={`${title} · ${section.name}`} description={dek} ogType="article" pubDate={pubDate} author={author} ogImage={hero.src}>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" />
+  <article class={`st st--${kind}`}>
+    <header class="st-head">
+      <div class="st-mast">
+        <a href={section.href} class="st-mast__name">{section.name}</a>
+        <span class="st-mast__meta">{issue ? `Issue ${issue} · ` : ''}{category ? `${category} · ` : ''}<time datetime={pubDate.toISOString()}>{long}</time></span>
+      </div>
+      <h1 class="st-title">{title}</h1>
+      <p class="st-dek">{dek}</p>
+      <div class="st-by"><span>By {author}</span><span aria-hidden="true">·</span><span>{readingTime} min read</span>{outlets.length > 0 && <><span aria-hidden="true">·</span><span>{sources.length} sources</span></>}</div>
+    </header>
+    <figure class="st-hero">
+      <img src={hero.src} alt={hero.alt} width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>{hero.caption && <span>{hero.caption}</span>} <span class="st-credit">Photo: {hero.sourceUrl ? <a href={hero.sourceUrl} rel="noopener" target="_blank">{hero.credit}</a> : hero.credit}, {hero.licenseUrl ? <a href={hero.licenseUrl} rel="noopener license" target="_blank">{hero.license}</a> : hero.license}</span></figcaption>
+    </figure>
+    <div class="st-body">
+      {summary.length > 0 && (
+        <aside class="st-crux" aria-label={summaryTitle}>
+          <h2>{summaryTitle}</h2>
+          <ol>{summary.map((s) => <li>{s}</li>)}</ol>
+        </aside>
+      )}
+      <div class="st-prose"><slot /></div>
+      {sources.length > 0 && (
+        <section class="st-sources">
+          <h2>{kind === 'daily' ? 'Reporting this issue draws on' : 'Further reading'}</h2>
+          <ul>{sources.map((s) => <li><span class="st-sources__outlet">{s.outlet}</span><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul>
+        </section>
+      )}
+      <p class="st-note">{kind === 'daily'
+        ? 'The Crux Daily summarises reporting from established news organisations and links every source. Photos are freely licensed and credited. Spotted an error? Write to hello@thecruxco.com and we will correct it.'
+        : 'The Crux Lifestyle is general information, not medical, financial or professional advice. Photos are freely licensed and credited.'}</p>
+      <nav class="st-pn" aria-label="More issues">
+        {prev ? <a class="st-pn__a" href={prev.href}><span>← {short(prev.date)}</span><b>{prev.title}</b></a> : <span></span>}
+        {next ? <a class="st-pn__a st-pn__a--next" href={next.href}><span>{short(next.date)} →</span><b>{next.title}</b></a> : <span></span>}
+      </nav>
+    </div>
+  </article>
+</Base>

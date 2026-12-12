@@ -1,0 +1,17 @@
+---
+import Story from '../../layouts/Story.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const all = (await getCollection('articles', (e) => !e.data.draft)).sort((a, b) => +a.data.pubDate - +b.data.pubDate);
+  return all.map((entry, i) => ({ params: { slug: entry.slug }, props: { entry, prev: all[i - 1] || null, next: all[i + 1] || null } }));
+}
+const { entry, prev, next } = Astro.props;
+const { data } = entry;
+const { Content } = await entry.render();
+const mins = Math.max(2, Math.round(entry.body.split(/\s+/).length / 230));
+const nav = (e: any) => e && { href: `/articles/${e.slug}/`, title: e.data.title, date: e.data.pubDate };
+---
+<Story kind="daily" title={data.title} dek={data.dek} pubDate={data.pubDate} author={data.author} hero={data.hero} issue={data.issue}
+  readingTime={mins} summary={data.crux} summaryTitle="The 60-second crux" sources={data.sources} prev={nav(prev)} next={nav(next)}>
+  <Content />
+</Story>
