@@ -2,6 +2,7 @@
 import type { CourseContent } from './types';
 import { PM_COURSE } from './product-management';
 import { AI_COURSE } from './ai-for-professionals';
+import { GROWTH_COURSE } from './growth';
 import { AIENG_COURSE } from './aieng';
 import { PROJECT_COURSE } from './project';
 import { DATA_COURSE } from './data';
@@ -14,6 +15,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
   'data-storytelling': DATA_COURSE,
   'project-management': PROJECT_COURSE,
   'ai-engineering': AIENG_COURSE,
+  'growth-go-to-market': GROWTH_COURSE,
 };
 
 // Certificate ID prefix per course, e.g. CRUX-AI-7KQ2-M9PX.
@@ -24,4 +26,5 @@ export const CERT_PREFIX: Record<string, string> = {
   'data-storytelling': 'CRUX-DS',
   'project-management': 'CRUX-PJ',
   'ai-engineering': 'CRUX-AE',
+  'growth-go-to-market': 'CRUX-GT',
 };

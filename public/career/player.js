@@ -216,6 +216,14 @@
           verdict: 'Try three levers: a shorter prompt (input), a tighter answer length (output), and caching the fixed part of the prompt. Then try a cheaper model price.' };
       },
     },
+    unit: {
+      fields: [['spend', 'Marketing and sales spend this month (₹)', 300000], ['newc', 'New paying customers this month', 120], ['arpu', 'Revenue per customer per month (₹)', 799], ['gm', 'Gross margin (%)', 85], ['churn', 'Monthly churn (%)', 5]],
+      run: function (v) {
+        var cac = v.newc ? v.spend / v.newc : Infinity, mpc = v.arpu * v.gm / 100, life = v.churn > 0 ? 100 / v.churn : Infinity, ltv = mpc * life, ratio = isFinite(cac) && cac > 0 ? ltv / cac : Infinity, pay = mpc > 0 ? cac / mpc : Infinity;
+        return { out: [['CAC (cost to acquire a customer)', isFinite(cac) ? inr(cac) : '—'], ['Gross profit per customer per month', inr(mpc)], ['Average customer lifetime', isFinite(life) ? life.toFixed(0) + ' months' : '∞'], ['LTV (lifetime gross profit)', isFinite(ltv) ? inr(ltv) : '∞'], ['LTV : CAC', isFinite(ratio) ? ratio.toFixed(1) + ' : 1' : '∞', ratio >= 3], ['CAC payback', isFinite(pay) ? pay.toFixed(1) + ' months' : '—', pay <= 12]],
+          verdict: ratio >= 3 && pay <= 12 ? 'Healthy: each customer returns at least 3 times their acquisition cost, and pays it back within a year.' : 'Not yet healthy. Try lowering spend per customer, reducing churn, or raising price, and watch which lever moves LTV:CAC most.' };
+      },
+    },
     roi: {
       fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
       run: function (v) {
