@@ -119,3 +119,4 @@
   .bars .bar { grid-template-columns: 90px 1fr 56px; }
 }
 .ix-empty { font-family: var(--read); font-size: 19px; color: var(--muted); padding: 30px 0; } .ix-empty a { color: var(--accent); }
+.ix-life .ix-read, .ix-life .ix-empty a { color: var(--life); }
