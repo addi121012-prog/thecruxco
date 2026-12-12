@@ -224,8 +224,31 @@ export const COURSES: Course[] = [
       "Sales and business-development professionals",
     ],
   },
+  {
+    slug: 'soft-skills-career-growth',
+    title: "Soft Skills for Career Growth: Communication, Influence and Negotiation",
+    tagline: "The people skills that decide who gets promoted: communicate clearly, persuade, handle conflict and negotiate with confidence.",
+    tier: 'minor',
+    status: 'live',
+    level: "Freshers and early-career professionals",
+    hours: "2 to 3 hours",
+    modules: 6,
+    lessons: 18,
+    outcomes: [
+      "Write emails and speak in meetings with the point up front",
+      "Listen actively and manage your reactions under pressure",
+      "Influence colleagues you don’t manage, ethically",
+      "Handle conflict, difficult conversations and feedback",
+      "Negotiate with confidence, including a job offer in India",
+      "Prioritise your week, protect focus and build visibility",
+    ],
+    forWho: [
+      "Freshers and professionals in their first five years",
+      "Analysts, engineers and specialists preparing for their first promotion",
+      "Anyone who wants to be heard and trusted at work",
+    ],
+  },
   ...([
-    ['soft-skills-career-growth', 'Soft Skills for Career Growth: Communication, Influence and Negotiation', 'The people skills that decide who gets promoted: communicate clearly, persuade, handle conflict and negotiate with confidence.', 'minor', 'Freshers and early-career professionals'],
     ['stakeholder-communication', 'Stakeholder Management and Executive Communication', 'Map who matters, write updates leaders read, and get a yes in one meeting.', 'minor', 'Mid-level professionals'],
     ['critical-thinking-ai', 'Critical Thinking with AI: Check, Decide, Explain', 'Catch AI\'s mistakes, weigh evidence and explain your decisions clearly.', 'minor', 'Everyone using AI at work'],
   ] as const).map(([slug, title, tagline, tier, level]) => ({

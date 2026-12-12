@@ -1,0 +1,21 @@
+import type { ExamQ } from '../exams';
+export const SOFT: ExamQ[] = [
+  { m: 's1', q: 'Which email opening follows bottom line up front?', o: ['"Hope you are well. I wanted to give some background…"', '"Can you approve ₹20,000 for the survey tool by Friday? It saves us a week of manual work."', '"Please see below."', '"Quick one."'], a: 1 },
+  { m: 's1', q: 'A disagreement has gone back and forth in chat for an hour. The best next step is:', o: ['Write a longer message', 'A short call, then a written summary of what was agreed', 'Stop replying', 'Forward it to your manager'], a: 1 },
+  { m: 's1', q: 'Which contribution in a meeting is clearest?', o: ['"So basically I was kind of thinking…"', '"I recommend X. The data shows Y. We could test it for four weeks."', '"I agree with everything."', '"Let me share all my thoughts from the start."'], a: 1 },
+  { m: 's2', q: '"So the real problem is that the brief keeps changing?" is an example of:', o: ['Labelling', 'Paraphrasing', 'Calibrated questioning', 'Contrasting'], a: 1 },
+  { m: 's2', q: 'Waiting an hour before replying to a provocative email shows:', o: ['Self-regulation', 'Empathy', 'Motivation', 'Avoidance'], a: 0 },
+  { m: 's2', q: 'When you feel triggered in a meeting, the best first step is to:', o: ['Respond immediately', 'Notice and name the feeling, breathe, then choose your response', 'Leave the room', 'Raise your voice'], a: 1 },
+  { m: 's3', q: 'Getting a manager to agree to a small two-week trial before a full rollout uses which principle?', o: ['Scarcity', 'Commitment and consistency', 'Authority', 'Liking'], a: 1 },
+  { m: 's3', q: 'Which use of persuasion is unethical?', o: ['Citing real data', 'Inventing a deadline to pressure someone', 'Pointing out a real deadline', 'Helping a colleague first'], a: 1 },
+  { m: 's3', q: 'In Cohen and Bradford’s model, offering a colleague the chance to present to leadership is trading in:', o: ['Information', 'Visibility', 'Task help', 'Money'], a: 1 },
+  { m: 's4', q: 'Refusing to send a report that contains a compliance error is an appropriate use of:', o: ['Accommodating', 'Avoiding', 'Competing', 'Compromising'], a: 2 },
+  { m: 's4', q: 'A colleague goes quiet and says "fine, whatever" during a hard conversation. You should:', o: ['Push your point harder', 'Step back and restore safety, such as restating your shared purpose', 'End the relationship', 'Assume agreement'], a: 1 },
+  { m: 's4', q: 'Dismissing feedback because "they joined after me" is a:', o: ['Truth trigger', 'Relationship trigger', 'Identity trigger', 'Time trigger'], a: 1 },
+  { m: 's5', q: 'Your best alternative if this negotiation fails is your:', o: ['Anchor', 'BATNA', 'Position', 'Mirror'], a: 1 },
+  { m: 's5', q: '"How am I supposed to accept that when it’s below market for this role?" is a:', o: ['Threat', 'Calibrated question', 'Mirror', 'Position'], a: 1 },
+  { m: 's5', q: 'Offer A: ₹20 lakh CTC with ₹13 lakh fixed. Offer B: ₹18 lakh CTC with ₹16 lakh fixed. On reliable monthly pay:', o: ['Offer A is better', 'Offer B is better', 'They are equal', 'Cannot tell at all'], a: 1 },
+  { m: 's6', q: 'A course that builds skills for your next role, with no deadline, belongs in which quadrant?', o: ['Do now', 'Schedule', 'Delegate', 'Drop'], a: 1 },
+  { m: 's6', q: 'Which response protects your priorities and the relationship?', o: ['"No."', '"I can’t this week because of the client deadline, but I could help Monday."', 'Saying yes to everything', 'Ignoring the request'], a: 1 },
+  { m: 's6', q: 'Which LinkedIn headline is strongest?', o: ['"Hard worker | Team player"', '"Data analyst helping FMCG brands grow through better pricing decisions"', '"Open to work"', '"Learner"'], a: 1 },
+];
