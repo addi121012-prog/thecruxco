@@ -190,6 +190,15 @@
           verdict: ratio >= 3 && pay <= 12 ? 'Healthy: LTV:CAC of 3 or more and payback within a year.' : 'Needs work: try lowering churn or CAC, or raising price, and watch the ratio move.' };
       },
     },
+    growth: {
+      fields: [['a', 'Starting value', 4200000], ['b', 'Ending value', 6100000], ['y', 'Number of years between them', 2], ['ra', 'Starting rate (%), e.g. return rate', 8], ['rb', 'Ending rate (%)', 10]],
+      run: function (v) {
+        var ch = v.a ? (v.b - v.a) / v.a * 100 : Infinity, cagr = v.a > 0 && v.y > 0 ? (Math.pow(v.b / v.a, 1 / v.y) - 1) * 100 : Infinity, pp = v.rb - v.ra, rel = v.ra ? (v.rb - v.ra) / v.ra * 100 : Infinity;
+        var f = function (x, d) { return isFinite(x) ? (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d) : '—'; };
+        return { out: [['Total change', f(ch, 1) + '%'], ['Average yearly growth (CAGR)', f(cagr, 1) + '%'], ['Rate change in percentage points', f(pp, 1) + ' pp'], ['Rate change in per cent', f(rel, 1) + '%']],
+          verdict: 'Total change and yearly growth tell different stories, and so do percentage points and per cent. Say which one you mean in every headline.' };
+      },
+    },
     roi: {
       fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
       run: function (v) {

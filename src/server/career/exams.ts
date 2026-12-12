@@ -1,5 +1,6 @@
 // Final exams. SERVER ONLY: answers never reach the browser.
 import { shuffleQ } from '../../courses/shuffle';
+import { DATA } from './exams/data';
 import { PEOPLE } from './exams/people';
 // m = module id, used to tell learners which modules to revise.
 export interface ExamQ { q: string; o: string[]; a: number; m: string }
@@ -59,4 +60,4 @@ export const AI: ExamQ[] = [
   { m: 'a8', q: 'Before piloting an AI tool, the most important thing to record is:', o: ['The vendor’s logo', 'A baseline of how long the task takes now and its error rate', 'The model’s parameter count', 'Nothing; just start'], a: 1 },
 ];
 
-export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ), 'ai-for-professionals': AI.map(shuffleQ), 'people-management-leadership': PEOPLE.map(shuffleQ) };
+export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ), 'ai-for-professionals': AI.map(shuffleQ), 'people-management-leadership': PEOPLE.map(shuffleQ), 'data-storytelling': DATA.map(shuffleQ) };
