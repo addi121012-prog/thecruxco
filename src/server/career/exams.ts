@@ -1,5 +1,6 @@
 // Final exams. SERVER ONLY: answers never reach the browser.
 import { shuffleQ } from '../../courses/shuffle';
+import { PEOPLE } from './exams/people';
 // m = module id, used to tell learners which modules to revise.
 export interface ExamQ { q: string; o: string[]; a: number; m: string }
 
@@ -31,7 +32,7 @@ const PM: ExamQ[] = [
   { m: 'm9', q: 'ARPU ₹500/month, gross margin 80%, monthly churn 5%, CAC ₹3,000. LTV:CAC is about:', o: ['1:1', '2.7:1', '5:1', '10:1'], a: 1 },
 ];
 
-const AI: ExamQ[] = [
+export const AI: ExamQ[] = [
   { m: 'a1', q: 'A tool flags any invoice above ₹2 lakh for manual approval. This is:', o: ['Generative AI', 'Machine learning', 'Rule-based software', 'An AI agent'], a: 2 },
   { m: 'a1', q: 'Which tool is generative AI?', o: ['A model scoring how likely a lead is to buy', 'A tool that writes product descriptions from a spec sheet', 'A fraud score on card payments', 'A demand forecast for next quarter'], a: 1 },
   { m: 'a1', q: 'Why is a tool that predicts an applicant’s future job performance riskier than a tool that drafts job descriptions?', o: ['Drafting tools are more expensive', 'Predictions about people are hard to verify, and errors fall silently on real people', 'Prediction tools are always illegal', 'Drafting tools cannot make mistakes'], a: 1 },
@@ -58,4 +59,4 @@ const AI: ExamQ[] = [
   { m: 'a8', q: 'Before piloting an AI tool, the most important thing to record is:', o: ['The vendor’s logo', 'A baseline of how long the task takes now and its error rate', 'The model’s parameter count', 'Nothing; just start'], a: 1 },
 ];
 
-export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ), 'ai-for-professionals': AI.map(shuffleQ) };
+export const EXAMS: Record<string, ExamQ[]> = { 'product-management': PM.map(shuffleQ), 'ai-for-professionals': AI.map(shuffleQ), 'people-management-leadership': PEOPLE.map(shuffleQ) };

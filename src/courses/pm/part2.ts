@@ -95,6 +95,7 @@ export const PART2: Module[] = [
 <li><b>Engineers</b> understand the conditions their solution must work in (busy, interrupted, on a phone).</li>
 <li><b>QA</b> can test against it directly: is Priya's problem solved in this exact situation? That is why QA should join the team early.</li>
 </ul>
+<div class="apply"><b>Try it at work</b><ol><li>Write one problem statement with the persona, how often the problem occurs and what it costs.</li><li>Draft a one-paragraph persona from your interview notes, keeping only details that affect the product.</li><li>Write one use scenario: when and where the persona hits the problem.</li></ol></div>
 <ul class="key"><li>Persona + problem + scenario is the complete story.</li><li>Scenarios describe the problem. Use cases describe product use.</li><li>Scenarios double as test cases.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -197,6 +198,7 @@ export const PART2: Module[] = [
 <li><b>Risks and how you will reduce them</b></li>
 </ol>
 <p>Many companies approve products in stages, called gates: idea → business case → build → launch. Each gate asks "do we still believe this?" Treat the business case as a living document. Update it as new market facts arrive instead of writing it once and filing it.</p>
+<div class="apply"><b>Try it at work</b><ol><li>Estimate your market bottom-up: buyers with the problem × share you can reach × price per year.</li><li>Do a one-page SWOT for your product, then combine one strength with one opportunity into a strategy.</li><li>Write a one-line positioning statement that leads with the buyer's problem.</li></ol></div>
 <ul class="key"><li>Positioning is problem + persona + difference, in the buyer's language.</li><li>A business case ends in a clear decision request.</li><li>Keep it alive. Update it as facts change.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -303,6 +305,7 @@ export const PART2: Module[] = [
 <p>Only announce a solution to the market when its package is 100% done. Unfinished packages go back into the pool and compete with new problems in the next cycle.</p>
 <h3>Roadmaps</h3>
 <p>A roadmap shows which problems you plan to solve, in what order. Use horizons rather than promised dates far out: <b>Now</b> (committed), <b>Next</b> (likely), <b>Later</b> (exploring). Show problems and outcomes ("clinics stop losing slots to no-shows"), not just feature names. Then sales can speak to the value and you keep room to change the solution.</p>
+<div class="apply"><b>Try it at work</b><ol><li>Rewrite three vague requirements from your work into measurable ones.</li><li>Score five backlog items with reports × customer-type weight and compare the order with your current plan.</li><li>Group the top items into one work package that fully solves a problem.</li></ol></div>
 <ul class="key"><li>Rank packages, not loose features.</li><li>Each package fully solves one problem.</li><li>Roadmaps show problems in Now, Next, Later, not firm far-off dates.</li></ul>`,
         exercise: {
           type: 'choice',

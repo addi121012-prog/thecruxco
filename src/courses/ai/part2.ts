@@ -90,6 +90,7 @@ export const PART2: Module[] = [
 <h3>The rule of thumb</h3>
 <p><strong>Facts and knowledge → RAG. Behaviour and style → fine-tuning.</strong> Fine-tuning is a poor way to teach facts: it is expensive, the facts go stale, and the model can still blend them up. It is good at making a model reliably follow a format or tone across thousands of uses. Many teams never need it: a good prompt with examples gets them most of the way.</p>
 <div class="note"><b>Long context changes the maths</b>Some models can now read hundreds of pages in one prompt. For a few long documents, simply attaching them can beat building a RAG system. RAG still wins when the library is large, changes often, or needs per-person access rules.</div>
+<div class="apply"><b>Try it at work</b><ol><li>List the documents your team searches most often. Are they current, or full of old versions?</li><li>Set up a project, custom GPT or Gem with your team's tone guide and three model answers, if your company allows it.</li><li>Ask it five real questions and check each answer against the source.</li></ol></div>
 <ul class="key"><li>Start with a prompt, then a project or custom GPT, then RAG.</li><li>RAG for knowledge; fine-tuning for behaviour.</li><li>"Train it on our data" is usually a RAG or project request.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -206,6 +207,7 @@ export const PART2: Module[] = [
 <li><b>Start small:</b> run it on low-risk work, compare with a person's results, then widen its scope.</li>
 </ol>
 <div class="note"><b>Treat outside content as untrusted</b>Anything an agent reads from the web, an email or an uploaded file could contain instructions planted by someone else. A well-built agent treats that content as information, never as orders.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Map one process in your team step by step. Mark each step as a person, a rule or AI.</li><li>Decide whether it suits a workflow or an agent, and why.</li><li>For any AI step that touches customers or money, write who approves it.</li></ol></div>
 <ul class="key"><li>Errors compound across steps; check outputs, not just the final "done".</li><li>Least access, human approval for irreversible actions, limits and logs.</li><li>Prompt injection is real: outside content must never steer the agent.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -317,6 +319,7 @@ export const PART2: Module[] = [
 <li><b>Owning the result:</b> the agent does the work; you are still accountable.</li>
 </ul>
 <div class="case"><b>Kavya</b>Kavya automates the complaint intake flow above. In the first month, the team checks every draft and logs errors. When drafts need only light edits 9 times out of 10, she lets routine "where is my claim" replies go out after a quick skim, and keeps full review for anything involving money or a dispute.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Do the task audit on last week: frequency, time, type of work and cost of a mistake.</li><li>Choose one task to move to "AI drafts, you decide" and use it for two weeks.</li><li>Start a frontier log: note every time AI surprises you, good or bad.</li></ol></div>
 <ul class="key"><li>No-code tools chain triggers, AI steps, actions and human checks.</li><li>Put a person in front of every point where an error reaches a customer.</li><li>An agent boss delegates, reviews and stays accountable.</li></ul>`,
         exercise: {
           type: 'rank',

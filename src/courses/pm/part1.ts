@@ -85,6 +85,7 @@ export const PART1: Module[] = [
 <tr><td>Leadership (CEO or business head)</td><td>Neutral, full view, own budget</td><td>Must earn acceptance from other teams</td></tr></tbody></table>
 <p>Reporting to leadership usually works best, because PM needs to stay neutral between departments.</p>
 <div class="note"><b>Fire prevention, not firefighting</b>Many PMs feel like a fire brigade. Real fire services spend most of their time on prevention. For a PM, prevention means strategic work: interviews, analysis, clear priorities. Do more of it and fewer fires start.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Pick a product you use or work on. Write one sentence on who it is for and what problem it solves.</li><li>List last week's product work under strategic, technical and go-to-market. Which column is nearly empty?</li><li>Block two hours next week for the neglected area.</li></ol><em>No product at work? Use an app you use daily, such as a food-delivery or payments app.</em></div>
 <ul class="key"><li>Lead through virtual teams, not reporting lines.</li><li>Information is your authority. Share it widely.</li><li>A neutral position, ideally under leadership, protects good decisions.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -175,6 +176,7 @@ export const PART1: Module[] = [
 <p>"Patients complain about waiting" is a complaint. "The receptionist spends about 2 hours a day on confirmation calls, and 1 in 5 booked patients still does not show up" is a problem you can price. If a clinic sees 40 patients a day at ₹500 a visit, eight no-shows lose ₹4,000 a day. A ₹1,500-a-month tool suddenly looks cheap.</p>
 <div class="note"><b>Ask what bothers people, not what they want</b>People are good at describing their pain and bad at designing solutions. The often-quoted line "if I had asked people what they wanted, they would have said faster horses" makes the point: listen for the problem and leave the solution to your team.</div>
 <div class="case"><b>ClinicEase</b>Three candidate problems surfaced: no-shows, long waiting-room queues, and slow GST billing. No-shows came up in 9 of 10 interviews, cost real money every day, and clinics already pay staff to make reminder calls. That is your lead problem.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Name one existing, one evaluating and one potential customer for your product, real people if you can.</li><li>Write down three problems you believe they have, and mark which ones you have evidence for.</li><li>Find one workaround a customer already pays for in time or money.</li></ol></div>
 <ul class="key"><li>Pursue problems that are widespread, urgent and worth paying for.</li><li>Workarounds prove a problem exists.</li><li>Put a time or money cost on every problem.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -279,6 +281,7 @@ export const PART1: Module[] = [
 <tr><td>Phone survey</td><td>Many people, some follow-up</td><td>More setup, limited depth</td></tr>
 <tr><td>Online poll</td><td>Many people, cheap</td><td>Rarely tells you why. You only learn what you thought to ask.</td></tr></tbody></table>
 <div class="note"><b>Before any survey</b>Write down what you will do with each answer. If an answer would not change a decision, drop the question. Test the survey on two or three colleagues first.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Write five open, past-focused interview questions about the problem you chose.</li><li>Run one 20-minute interview this week with a real user or someone who fits the customer profile.</li><li>Write the three most surprising things you heard, in their words.</li></ol><em>Friends and family count only if they truly have the problem. Avoid asking whether they would buy.</em></div>
 <ul class="key"><li>Fill a structured note after every interview.</li><li>Count how often each problem appears.</li><li>Use interviews to discover and surveys to quantify.</li></ul>`,
         exercise: {
           type: 'sort',

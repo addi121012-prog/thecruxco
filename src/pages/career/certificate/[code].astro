@@ -35,7 +35,7 @@ if (c) {
 ---
 <Base title={c ? `Certificate · ${c.name}` : 'Certificate not found'} description={c && course ? `${c.name} completed ${course.title} on The Crux Career.` : 'Certificate verification'} noindex={!c}>
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
   </Fragment>
   <div class="container-wide cx-cert-wrap">
     {c && course ? (
@@ -58,11 +58,10 @@ if (c) {
               </div>
 
               <footer class="cert__foot">
-                <div class="cert__sign">
-                  <span class="cert__sig">Aditya Raj</span>
-                  <span class="cert__line"></span>
-                  <b>Aditya Raj</b>
-                  <span>Founder, The Crux Co</span>
+                <div class="cert__issuer">
+                  <span>Issued by</span>
+                  <b>The Crux Co</b>
+                  <span>thecruxco.com</span>
                 </div>
                 <div class="cert__verify">
                   <div class="cert__qr" set:html={qrSvg} />

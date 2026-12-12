@@ -2,14 +2,17 @@
 import type { CourseContent } from './types';
 import { PM_COURSE } from './product-management';
 import { AI_COURSE } from './ai-for-professionals';
+import { PEOPLE_COURSE } from './people';
 
 export const COURSE_CONTENT: Record<string, CourseContent> = {
   'product-management': PM_COURSE,
   'ai-for-professionals': AI_COURSE,
+  'people-management-leadership': PEOPLE_COURSE,
 };
 
 // Certificate ID prefix per course, e.g. CRUX-AI-7KQ2-M9PX.
 export const CERT_PREFIX: Record<string, string> = {
   'product-management': 'CRUX-PM',
   'ai-for-professionals': 'CRUX-AI',
+  'people-management-leadership': 'CRUX-PL',
 };

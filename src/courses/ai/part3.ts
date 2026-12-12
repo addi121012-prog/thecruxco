@@ -98,6 +98,7 @@ export const PART3: Module[] = [
 <li>Who do I ask when I am unsure, and how do I report a problem?</li>
 </ol>
 <div class="case"><b>Kavya</b>Kavya writes a one-page AI rulebook for her team: approved tools, a red list of data, "a person reviews anything that mentions money, a deadline or a regulation", and a shared frontier log. Her head of compliance adopts it for two other teams.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Find your company's AI policy. If there isn't one, list the five questions from this lesson and ask your manager.</li><li>Check which AI tools you use on personal accounts for work. Move confidential work to approved tools only.</li><li>Rewrite one prompt you used recently so it contains no personal or confidential data.</li></ol></div>
 <ul class="key"><li>AI can repeat past bias. Take extra care with decisions about people.</li><li>Copyright law on AI is unsettled; do not publish copies of others' work.</li><li>Know your company's policy, or help write one.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -216,6 +217,7 @@ export const PART3: Module[] = [
 <li><b>Count what time saved is used for.</b> Saved hours only become value if they go into more cases handled, faster responses or higher-value work.</li>
 </ul>
 <div class="note"><b>Non-money value counts too</b>Faster replies, fewer weekend backlogs and less tedious work for your team are real benefits. Name them, and measure them where you can (response time, overtime hours, team survey), but keep the money case honest.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Record a baseline for the task you chose in Module 6: time per task and rework rate.</li><li>After two weeks with AI, measure again, including checking time.</li><li>Put your real numbers into the ROI calculator and write a one-paragraph recommendation for your manager.</li></ol></div>
 <ul class="key"><li>ROI = (value of net time saved − cost) ÷ cost.</li><li>Subtract checking time. Set a baseline before you start.</li><li>Track quality and what saved time is used for, not just speed.</li></ul>`,
         exercise: {
           type: 'calc',

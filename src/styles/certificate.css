@@ -28,10 +28,8 @@
 .cert__detail { margin: 0; max-width: 58cqw; font-size: 1.22cqw; line-height: 1.6; color: var(--muted); }
 
 .cert__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqw; padding-top: 2cqw; border-top: .1cqw solid var(--rule); }
-.cert__sign { display: flex; flex-direction: column; font-size: 1.1cqw; color: var(--muted); }
-.cert__sig { font: 4cqw/1 "Mrs Saint Delafield", "Snell Roundhand", cursive; color: var(--ink); margin: 0 0 -.4cqw .4cqw; }
-.cert__line { width: 20cqw; height: .1cqw; background: var(--ink); opacity: .5; margin-bottom: .8cqw; }
-.cert__sign b { font-size: 1.3cqw; color: var(--ink); font-weight: 700; }
+.cert__issuer { display: flex; flex-direction: column; gap: .25cqw; font-size: 1cqw; color: var(--muted); }
+.cert__issuer b { font-size: 1.6cqw; color: var(--em); font-weight: 800; letter-spacing: -.01em; }
 .cert__verify { display: flex; align-items: center; gap: 1.4cqw; text-align: right; }
 .cert__verify > div:last-child { display: flex; flex-direction: column; gap: .25cqw; font-size: 1cqw; color: var(--muted); }
 .cert__verify b { font-size: 1.35cqw; color: var(--ink); font-weight: 700; letter-spacing: .04em; }

@@ -88,6 +88,7 @@ export const PART1: Module[] = [
 <tr><td><b>Agent</b></td><td>Takes a goal and works through several steps, using tools, with some independence</td><td>"Collect this week's open complaints, group them by cause and draft a report" (Module 5)</td></tr></tbody></table>
 <p>Most professionals today are at the first level. The fastest gains usually come from using the first two levels well, long before anyone needs an agent.</p>
 <div class="note"><b>A useful habit</b>For one week, note each time a tool you use does something "smart". Ask which kind it is and what would happen if it were wrong. You will start seeing both the opportunities and the risks.</div>
+<div class="apply"><b>Try it at work</b><ol><li>For one week, note every time a tool you use does something smart. Label each: rules, prediction or generation.</li><li>For each, write what would happen if it were wrong.</li><li>Pick one predictive tool your company uses and find out how it was tested.</li></ol></div>
 <ul class="key"><li>AI is already in email, phones, maps, payments and meetings.</li><li>Three levels of help: assistant, built-in feature, agent.</li><li>Most value today comes from using assistants and built-in features well.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -203,6 +204,7 @@ export const PART1: Module[] = [
 <tr><td><b>Trade-offs</b></td><td>Your data goes to the provider (check the contract); you depend on their pricing and changes</td><td>You need technical skill and hardware; you own the security and updates</td></tr></tbody></table>
 <p>"Open-weight" means the trained model is published so anyone can run it. It is not always fully "open source": the training data and code are often not released, and licences can set conditions on use.</p>
 <div class="note"><b>Which should your company use?</b>Most teams start with a closed model through an enterprise plan that promises not to train on company data. Open-weight models make sense when data must not leave your servers, or when you run very high volumes and the hosting cost beats per-token fees.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Check which AI tools you use, whether each can search the web, and roughly what its knowledge cutoff is.</li><li>Ask one tool a factual question about your industry and verify every fact against a real source. Note what was wrong.</li><li>Find out whether your company's AI tools use a closed model through a business plan, an open-weight model, or both.</li></ol></div>
 <ul class="key"><li>Multimodal models read and produce images, audio and video as well as text.</li><li>Closed models: most convenient. Open-weight models: most control.</li><li>"Open-weight" is not automatically "open source". Read the licence.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -304,6 +306,7 @@ export const PART1: Module[] = [
 <tr><td>Advice on law, tax, medicine or regulation</td><td>The official source or a qualified person</td></tr>
 <tr><td>Anything with a customer's name on it</td><td>Reading it fully, as if you wrote it, because you are responsible for it</td></tr></tbody></table>
 <div class="note"><b>You own what you send</b>"The AI wrote it" is not a defence with a customer, a regulator or your manager. If your name is on it, you checked it.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Pick a task you do at least weekly. Write a full prompt with task, context, constraints, format and one example.</li><li>Run it, then use two of the five follow-ups to improve the answer.</li><li>Save the final prompt as custom instructions or in a project so you can reuse it.</li></ol></div>
 <ul class="key"><li>Treat the first answer as a draft and push back.</li><li>Ask for assumptions, objections and weak spots.</li><li>Verify facts, links and numbers at the source. You own the output.</li></ul>`,
         exercise: {
           type: 'sort',
