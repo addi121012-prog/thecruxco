@@ -1,0 +1,309 @@
+import type { Module } from '../types';
+
+// Critical Thinking with AI: Check, Decide, Explain. Modules 4 to 6.
+export const PART2: Module[] = [
+  {
+    id: 'c4',
+    title: 'Biases in your own thinking',
+    summary: 'Fast and slow thinking, the biases that most affect work decisions, automation bias with AI, and simple debiasing habits.',
+    lessons: [
+      {
+        id: 'c4l1',
+        title: 'Fast and slow thinking',
+        mins: 7,
+        html: `
+<p>Psychologist Daniel Kahneman, in <i>Thinking, Fast and Slow</i> (2011), describes two modes of thinking:</p>
+<ul>
+<li><b>System 1:</b> fast, automatic, effortless. It recognises faces, reads a familiar dashboard, and jumps to conclusions.</li>
+<li><b>System 2:</b> slow, deliberate, effortful. It works through the base-rate table or checks an argument step by step.</li>
+</ul>
+<p>System 1 is right most of the time and makes everyday life possible. But it is prone to predictable errors, especially when a question is unfamiliar, the stakes are high, or you are tired or rushed. Critical thinking is largely knowing when to switch on System 2.</p>
+<h3>Signals to slow down</h3>
+<ul>
+<li>The decision is costly or hard to reverse.</li>
+<li>You feel very sure very quickly.</li>
+<li>The answer is exactly what you hoped for.</li>
+<li>You are under time pressure or emotionally involved.</li>
+</ul>
+<ul class="key"><li>System 1 is fast and intuitive; System 2 is slow and deliberate.</li><li>Intuition is useful but predictably biased.</li><li>Slow down for costly, unfamiliar or emotionally charged decisions.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'Trust a quick judgement, or slow down?',
+          buckets: ['Quick judgement is fine', 'Slow down'],
+          items: [
+            ['Choosing which of two meeting rooms to book', 0, 'Low stakes, easily reversed.'],
+            ['Recommending a ₹3 crore, three-year fraud-tool contract', 1, 'Costly and hard to reverse.'],
+            ['An AI answer that perfectly confirms what you already believed', 1, 'Feeling sure and pleased is a warning sign.'],
+            ['Replying "thanks" to a routine update', 0, 'No real decision.'],
+          ],
+        },
+      },
+      {
+        id: 'c4l2',
+        title: 'The biases that matter most at work',
+        mins: 8,
+        html: `
+<table class="tbl"><thead><tr><th>Bias</th><th>What happens</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Confirmation bias</b></td><td>We seek and favour information that supports what we already believe</td><td>Meera likes the vendor, so she reads its successes closely and skims the complaints</td></tr>
+<tr><td><b>Anchoring</b></td><td>The first number we hear pulls our estimates towards it</td><td>The vendor opens at ₹5 crore, so ₹3 crore feels cheap</td></tr>
+<tr><td><b>Availability</b></td><td>Vivid or recent events feel more common than they are</td><td>One dramatic fraud case in the news makes fraud seem far more frequent</td></tr>
+<tr><td><b>Overconfidence</b></td><td>We are more certain of our estimates than accuracy justifies</td><td>"Rollout will take three months", without considering past rollouts that took eight</td></tr>
+<tr><td><b>Groupthink</b></td><td>Groups converge and suppress doubts to keep harmony</td><td>Nobody questions the director's favourite option</td></tr>
+<tr><td><b>Automation bias</b></td><td>We over-trust answers from automated systems, including AI</td><td>Accepting an AI-generated figure without checking because it "came from the system"</td></tr></tbody></table>
+<h3>Automation bias and AI</h3>
+<p>Automation bias is well documented in aviation and healthcare: people miss errors when a system usually works. AI assistants are fluent and confident even when wrong, which makes this bias especially dangerous. Fluency is not accuracy.</p>
+<ul class="key"><li>Watch for confirmation, anchoring, availability, overconfidence and groupthink.</li><li>Automation bias makes us over-trust AI and systems.</li><li>A confident, fluent answer is not evidence that it is correct.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'Name the bias.',
+          buckets: ['Confirmation', 'Anchoring', 'Availability', 'Automation bias'],
+          items: [
+            ['Meera searches only for "benefits of AI fraud detection"', 0, 'Looking only for support.'],
+            ['After a vendor’s ₹5 crore opening, a ₹3.5 crore offer feels like a bargain', 1, 'The first number sets the reference.'],
+            ['A recent viral fraud story makes the team overestimate fraud rates', 2, 'Vivid and recent feels common.'],
+            ['A colleague pastes an AI-calculated loss figure into a board deck without checking it', 3, 'Over-trusting the system.'],
+          ],
+        },
+      },
+      {
+        id: 'c4l3',
+        title: 'Habits that reduce bias',
+        mins: 7,
+        html: `
+<p>Knowing about biases doesn't stop them; Kahneman himself said so. What helps is building habits and processes that catch them.</p>
+<h3>Practical debiasing</h3>
+<ul>
+<li><b>Consider the opposite:</b> write down the strongest case against your preferred option.</li>
+<li><b>Seek disconfirming evidence:</b> search for "problems with", "complaints about" and "failed".</li>
+<li><b>Use the outside view:</b> how long did similar projects really take? What happened to others who bought similar tools?</li>
+<li><b>Set your own anchor first:</b> estimate the fair price before you see the vendor's number.</li>
+<li><b>Collect views independently:</b> ask people to write their view before discussion, so the loudest or most senior voice doesn't anchor everyone.</li>
+<li><b>Run a premortem:</b> Gary Klein's technique (Harvard Business Review, 2007). Imagine it is a year later and the decision failed. Each person writes why. This makes it safe to raise doubts.</li>
+</ul>
+<div class="case"><b>Meera</b>Meera runs a 20-minute premortem with claims, IT and legal. Reasons for imagined failure include: investigators overwhelmed by false alarms, customer complaints from wrongly flagged claims, and data-privacy issues with sending claim data to the vendor's cloud. All three become questions for the trial.</div>
+<div class="apply"><b>Try it at work</b><ol><li>For your next significant decision, write the strongest case against your preferred option.</li><li>Look up how similar decisions turned out (the outside view).</li><li>Run a 15-minute premortem with two colleagues.</li></ol></div>
+<ul class="key"><li>Build habits: consider the opposite, seek disconfirming evidence, use the outside view.</li><li>Set your own anchor and collect views independently.</li><li>Run a premortem before big decisions.</li></ul>`,
+        exercise: {
+          type: 'choice',
+          prompt: 'Pick the debiasing habit.',
+          questions: [
+            { q: 'Meera wants to counter her confirmation bias about the vendor. Best step?', o: ['Read more of the vendor’s case studies', 'Search for complaints and failed implementations, and write the strongest case against', 'Ask the vendor if the tool is good', 'Decide quickly'], a: 1, w: 'Seek out disconfirming evidence.' },
+            { q: 'In a premortem, the team:', o: ['Reviews a project after it ends', 'Imagines the decision has failed and lists why', 'Celebrates in advance', 'Writes the contract'], a: 1, w: 'Gary Klein’s technique makes doubts safe to raise.' },
+          ],
+        },
+      },
+    ],
+    checkpoint: [
+      { q: 'In Kahneman’s model, System 2 is:', o: ['Fast and automatic', 'Slow and deliberate', 'Emotional only', 'A computer'], a: 1, w: 'Switch it on for important decisions.' },
+      { q: 'Over-trusting an AI’s answer because it came from a system is:', o: ['Availability bias', 'Automation bias', 'Survivorship bias', 'Anchoring'], a: 1, w: 'Fluency is not accuracy.' },
+      { q: 'To avoid being anchored by a vendor’s opening price, you should:', o: ['Accept it', 'Estimate a fair price yourself before seeing theirs', 'Halve it', 'Ignore price'], a: 1, w: 'Set your own anchor first.' },
+      { q: 'Collecting views in writing before discussion helps reduce:', o: ['Groupthink and anchoring on senior voices', 'Costs', 'Base rates', 'Precision'], a: 0, w: 'Independent views first.' },
+    ],
+  },
+  {
+    id: 'c5',
+    title: 'Check AI’s answers',
+    summary: 'Why AI gets things wrong, a verification routine, prompting for scrutiny, and deciding how much checking an answer needs.',
+    lessons: [
+      {
+        id: 'c5l1',
+        title: 'How AI gets things wrong',
+        mins: 7,
+        html: `
+<p>AI language models generate text by predicting likely next words based on patterns in their training data. That makes them very good at fluent, plausible text, and it also explains their typical errors.</p>
+<h3>Common failure modes</h3>
+<ul>
+<li><b>Fabrication ("hallucination"):</b> invented facts, statistics, quotes, court cases or references that look real.</li>
+<li><b>Out-of-date information:</b> models have a training cut-off; rules, prices and people change.</li>
+<li><b>Calculation slips:</b> arithmetic and multi-step maths can go wrong unless the tool runs code.</li>
+<li><b>Misread context:</b> answering a slightly different question, or missing a detail in a long document.</li>
+<li><b>Agreeing too readily:</b> going along with a false premise in your question.</li>
+<li><b>Bias from training data:</b> reflecting stereotypes or over-representing some regions, often the US and Europe.</li>
+</ul>
+<div class="note"><b>Real consequences</b>In 2023 a US court sanctioned lawyers who filed a brief citing cases that an AI chatbot had invented (Mata v. Avianca). The cases looked convincing; nobody checked them.</div>
+<ul class="key"><li>AI predicts plausible text, so errors are fluent and convincing.</li><li>Watch for fabrication, stale facts, maths slips, misread context and false premises.</li><li>You are responsible for anything you pass on.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'Which failure mode is this?',
+          buckets: ['Fabrication', 'Out of date', 'Calculation slip', 'Accepts false premise'],
+          items: [
+            ['The AI cites a "2022 IRDAI study" with a title that doesn’t exist', 0, 'Invented reference.'],
+            ['It states an old regulatory limit that was revised last year', 1, 'Training cut-off.'],
+            ['It says 18% of ₹4.5 crore is ₹72 lakh', 2, 'Should be ₹81 lakh.'],
+            ['Asked "Why did fraud double last year?", it explains why, though fraud actually fell', 3, 'Went along with the premise.'],
+          ],
+        },
+      },
+      {
+        id: 'c5l2',
+        title: 'A verification routine',
+        mins: 8,
+        html: `
+<p>Not every AI answer needs the same checking. Match the effort to the stakes.</p>
+<table class="tbl"><thead><tr><th>Stakes</th><th>Examples</th><th>Check</th></tr></thead><tbody>
+<tr><td><b>Low</b></td><td>Brainstorming names, rewording an internal note</td><td>Read it; use your judgement</td></tr>
+<tr><td><b>Medium</b></td><td>A summary of a report for your team</td><td>Spot-check key points against the source</td></tr>
+<tr><td><b>High</b></td><td>Numbers for leaders, legal or regulatory statements, customer-facing facts, medical or financial advice</td><td>Verify every fact and figure against an original source; recalculate numbers</td></tr></tbody></table>
+<h3>The routine for high-stakes answers</h3>
+<ol>
+<li><b>List the factual claims</b> in the answer: names, numbers, dates, rules, quotes.</li>
+<li><b>Verify each against an original source,</b> using SIFT. Open every reference; check it exists and says what is claimed.</li>
+<li><b>Recalculate</b> numbers yourself, in a spreadsheet or calculator.</li>
+<li><b>Check it answered your actual question,</b> with your context.</li>
+<li><b>Note what you couldn't verify</b> and either remove it or label it.</li>
+</ol>
+<h3>Test it on what you know</h3>
+<p>Before trusting a tool on a new task, give it a few questions where you already know the answer. Its accuracy there is a rough guide to how carefully you must check the rest.</p>
+<ul class="key"><li>Match checking effort to stakes.</li><li>High stakes: list claims, verify each at the source, recalculate, check fit, label the unverified.</li><li>Test tools on questions you already know.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'How much checking does this AI output need?',
+          buckets: ['Low: read and judge', 'Medium: spot-check', 'High: verify everything'],
+          items: [
+            ['Ten title ideas for an internal newsletter', 0, 'Low stakes.'],
+            ['A summary of a 40-page vendor contract for the team to discuss', 1, 'Spot-check key terms against the contract.'],
+            ['Fraud-loss figures going into a board paper', 2, 'Leaders will act on them.'],
+            ['A customer letter explaining why a claim was rejected under a policy clause', 2, 'Customer-facing and regulatory.'],
+          ],
+        },
+      },
+      {
+        id: 'c5l3',
+        title: 'Prompt for scrutiny',
+        mins: 7,
+        html: `
+<p>How you ask affects how reliable the answer is, and you can use AI to help check its own work, as long as you still verify.</p>
+<h3>Prompts that improve reliability</h3>
+<ul>
+<li><b>Give context and sources:</b> paste the actual report and ask it to answer only from that text.</li>
+<li><b>Ask it to show its working:</b> "List the figures you used and the calculation."</li>
+<li><b>Ask for uncertainty:</b> "Which parts of this are you least sure of?"</li>
+<li><b>Ask for the other side:</b> "What are the strongest arguments against this recommendation?"</li>
+<li><b>Avoid loaded premises:</b> ask "Did fraud rise or fall last year?" rather than "Why did fraud rise?"</li>
+<li><b>Ask for quotes:</b> "Quote the exact sentence from the document that supports each point", then check the quotes exist.</li>
+</ul>
+<h3>Cross-checking</h3>
+<p>Asking a second AI tool, or the same tool in a fresh chat, can surface disagreements worth investigating. Agreement between AI tools is not proof, though: they can share the same mistakes.</p>
+<div class="note"><b>Confidentiality</b>Only paste company or customer data into AI tools your organisation has approved for that kind of data.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Take one AI answer you used this week and classify its stakes.</li><li>For a high-stakes answer, list every factual claim and verify each at an original source.</li><li>Give your AI tool three questions you already know the answer to and note its accuracy.</li></ol></div>
+<ul class="key"><li>Ground answers in provided sources; ask for working, uncertainty and counterarguments.</li><li>Avoid loaded questions.</li><li>Cross-check, but treat AI agreement as a hint, not proof.</li></ul>`,
+        exercise: {
+          type: 'choice',
+          prompt: 'Prompt for scrutiny.',
+          questions: [
+            { q: 'Which prompt is least likely to produce a misleading answer?', o: ['"Why did our fraud losses double last year?"', '"Using only the attached annual report, did fraud losses rise or fall last year, and by how much? Quote the supporting lines."', '"Tell me about fraud."', '"Confirm that fraud doubled."'], a: 1, w: 'Grounded in a source, neutral and asks for quotes.' },
+            { q: 'Two different AI tools give the same statistic. What should Meera conclude?', o: ['It must be true', 'It is a useful hint, but she still needs to verify it at an original source', 'Both tools are wrong', 'Use the average'], a: 1, w: 'AI tools can share the same errors.' },
+          ],
+        },
+      },
+    ],
+    checkpoint: [
+      { q: 'Why are AI errors hard to spot?', o: ['They are written in capitals', 'AI produces fluent, confident text even when wrong', 'They only occur in maths', 'They are always obvious'], a: 1, w: 'Fluency hides errors.' },
+      { q: 'Which AI output needs the most verification?', o: ['Brainstormed slogans', 'Figures in a board paper', 'A rewording of a casual note', 'A list of meeting snacks'], a: 1, w: 'High stakes, high checking.' },
+      { q: 'The first step in verifying a high-stakes AI answer is:', o: ['Share it', 'List its factual claims: names, numbers, dates, rules, quotes', 'Ask the AI if it’s sure', 'Format it'], a: 1, w: 'Then check each one.' },
+      { q: '"Why did sales fall?" when sales actually rose is a:', o: ['Neutral question', 'Loaded premise that AI may go along with', 'Calibrated question', 'Good prompt'], a: 1, w: 'Ask neutrally.' },
+    ],
+  },
+  {
+    id: 'c6',
+    title: 'Decide and explain',
+    summary: 'Weighted decision matrices, expected value, stating confidence honestly, and explaining your reasoning so others can check it.',
+    lessons: [
+      {
+        id: 'c6l1',
+        title: 'The weighted decision matrix',
+        mins: 8,
+        html: `
+<p>When options differ on several criteria, a weighted decision matrix makes your reasoning explicit and harder to bias.</p>
+<h3>Steps</h3>
+<ol>
+<li>List the options, including "do nothing" or "improve what we have".</li>
+<li>Choose the criteria <b>before</b> scoring, and give each a weight that adds up to 100%.</li>
+<li>Score each option on each criterion (for example, 1 to 5), ideally with evidence for each score.</li>
+<li>Multiply scores by weights and add them up.</li>
+<li>Sense-check: does the result feel wrong? If so, find out why; maybe a criterion is missing.</li>
+</ol>
+<h3>Meera's matrix</h3>
+<table class="tbl"><thead><tr><th>Criterion (weight)</th><th>Vendor A</th><th>Vendor B</th><th>Improve in-house rules</th></tr></thead><tbody>
+<tr><td>Real fraud caught (35%)</td><td>4</td><td>3</td><td>2</td></tr>
+<tr><td>False-alarm workload (25%)</td><td>2</td><td>4</td><td>3</td></tr>
+<tr><td>Cost over 3 years (20%)</td><td>2</td><td>3</td><td>5</td></tr>
+<tr><td>Data privacy and compliance (20%)</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td><b>Weighted score</b></td><td><b>2.90</b></td><td><b>3.45</b></td><td><b>3.45</b></td></tr></tbody></table>
+<p>Vendor A: 4×0.35 + 2×0.25 + 2×0.20 + 3×0.20 = 1.40 + 0.50 + 0.40 + 0.60 = 2.90. Vendor B and in-house tie at 3.45. A tie is useful information: it tells Meera which assumptions to test next, such as running Vendor B on real claims.</p>
+<ul class="key"><li>Fix criteria and weights before scoring.</li><li>Include “do nothing” or “improve what we have”.</li><li>Use the result to structure thinking, not to replace judgement.</li></ul>`,
+        exercise: {
+          type: 'rank',
+          prompt: 'Weights: impact 50%, cost 30%, speed 20%. Scores (1 to 5): Option P: 5, 2, 3. Option Q: 3, 4, 4. Option R: 2, 4, 5. Option S: 4, 3, 2. Rank by weighted score.',
+          scoreLabel: 'Weighted score',
+          formula: 'impact × 0.5 + cost × 0.3 + speed × 0.2',
+          items: [
+            { label: 'Option P', meta: '5, 2, 3', score: 3.7 },
+            { label: 'Option Q', meta: '3, 4, 4', score: 3.5 },
+            { label: 'Option R', meta: '2, 4, 5', score: 3.2 },
+            { label: 'Option S', meta: '4, 3, 2', score: 3.3 },
+          ],
+        },
+      },
+      {
+        id: 'c6l2',
+        title: 'Expected value and honest confidence',
+        mins: 7,
+        html: `
+<h3>Expected value</h3>
+<p>When outcomes are uncertain, weigh each by its probability. Expected value = sum of (probability × outcome).</p>
+<p>Meera estimates Vendor B will either save ₹1.2 crore a year (60% likely) or ₹20 lakh a year (40% likely, if false alarms swamp investigators). Expected annual saving = 0.6 × 1.2 crore + 0.4 × 0.2 crore = 0.72 + 0.08 = <b>₹80 lakh</b>. If the annual cost is ₹60 lakh, the expected net benefit is ₹20 lakh, positive but with a real chance of losing money in a bad year. That argues for a pilot before a long contract.</p>
+<p>The estimates are uncertain too, so test what happens if the probabilities change. If the good outcome is only 40% likely, expected saving falls to ₹60 lakh, which merely breaks even.</p>
+<h3>Say how confident you are</h3>
+<p>Words like "likely" mean very different things to different people. Where it matters, give a rough number or range: "I'm about 70% confident the pilot will meet its target" or "between ₹60 lakh and ₹1 crore a year". Philip Tetlock and Dan Gardner's <i>Superforecasting</i> (2015) shows that people who express calibrated probabilities, and update them as evidence arrives, make better forecasts.</p>
+<ul class="key"><li>Expected value weighs outcomes by probability.</li><li>Test how the answer changes if your estimates are wrong.</li><li>Give numbers or ranges for confidence, and update them.</li></ul>`,
+        exercise: {
+          type: 'choice',
+          prompt: 'Work the numbers.',
+          questions: [
+            { q: 'A project has a 30% chance of earning ₹50 lakh and a 70% chance of earning ₹10 lakh. What is its expected value?', o: ['₹22 lakh', '₹30 lakh', '₹50 lakh', '₹10 lakh'], a: 0, w: '0.3 × 50 + 0.7 × 10 = 15 + 7 = ₹22 lakh.' },
+            { q: 'Which statement communicates confidence most usefully?', o: ['"It will probably work."', '"I’m about 70% confident it meets the target, based on the pilot at the other insurer."', '"Definitely."', '"Who knows?"'], a: 1, w: 'A number plus its basis.' },
+          ],
+        },
+      },
+      {
+        id: 'c6l3',
+        title: 'Explain your reasoning',
+        mins: 7,
+        html: `
+<p>A good decision is only half the job. Others need to understand and trust it, and to be able to spot where you might be wrong.</p>
+<h3>A structure for explaining a decision</h3>
+<ol>
+<li><b>Recommendation:</b> what you propose.</li>
+<li><b>Key evidence:</b> the two or three facts that matter most, with sources.</li>
+<li><b>Reasoning:</b> how the evidence leads to the recommendation.</li>
+<li><b>Options considered:</b> what else you looked at and why it lost.</li>
+<li><b>Uncertainty and risks:</b> what you are unsure of and what would change your mind.</li>
+<li><b>How AI was used:</b> what it did and how its output was checked.</li>
+</ol>
+<div class="case"><b>Meera's recommendation</b>"I recommend a 3-month pilot of Vendor B on 20% of motor claims, at ₹15 lakh, rather than a 3-year contract now. Vendor B and improving our own rules scored equally (3.45 of 5); the pilot tells us which is better on our real claims. The main uncertainty is false alarms: with fraud at about 1% of claims, even a 5% false-alarm rate would mean most flags are wrong. We will stop if fewer than 1 in 5 flags are confirmed fraud. I used an AI assistant to summarise vendor documents; every figure here was checked against the original documents and regulator data."</div>
+<h3>Invite challenge</h3>
+<p>End by asking what others see that you've missed. Good critical thinkers want their reasoning tested; it is the fastest way to find errors before they become expensive.</p>
+<div class="apply"><b>Try it at work</b><ol><li>Pick a decision with at least three options, including improving what you have.</li><li>Build a weighted matrix, setting criteria and weights before scoring.</li><li>Write a six-part explanation and ask one colleague to challenge it.</li></ol></div>
+<ul class="key"><li>Recommendation, evidence, reasoning, options, uncertainty, AI use.</li><li>State what would change your mind.</li><li>Invite challenge.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'Which part of Meera’s explanation is this?',
+          buckets: ['Recommendation', 'Evidence', 'Uncertainty', 'How AI was used'],
+          items: [
+            ['"A 3-month pilot of Vendor B on 20% of motor claims"', 0, 'What she proposes.'],
+            ['"Regulator data and our own records show fraud at about 1% of claims"', 1, 'A sourced fact.'],
+            ['"We will stop if fewer than 1 in 5 flags are confirmed fraud"', 2, 'What would change her mind.'],
+            ['"AI summarised vendor documents; every figure was checked against originals"', 3, 'Transparent AI use.'],
+          ],
+        },
+      },
+    ],
+    checkpoint: [
+      { q: 'In a weighted decision matrix, criteria and weights should be set:', o: ['After scoring', 'Before scoring', 'By the vendor', 'Never'], a: 1, w: 'Otherwise you can tune them to a favourite.' },
+      { q: 'Weights 60% and 40%; an option scores 4 and 2. Its weighted score is:', o: ['3.0', '3.2', '2.8', '6.0'], a: 1, w: '4 × 0.6 + 2 × 0.4 = 2.4 + 0.8 = 3.2.' },
+      { q: 'A 50% chance of ₹40 lakh and a 50% chance of a ₹10 lakh loss has an expected value of:', o: ['₹15 lakh', '₹25 lakh', '₹30 lakh', '₹50 lakh'], a: 0, w: '0.5 × 40 + 0.5 × (−10) = 20 − 5 = ₹15 lakh.' },
+      { q: 'A good decision explanation includes:', o: ['Only the recommendation', 'Recommendation, evidence, reasoning, options, uncertainty and AI use', 'Only the data', 'Only the AI output'], a: 1, w: 'So others can check it.' },
+    ],
+  },
+];

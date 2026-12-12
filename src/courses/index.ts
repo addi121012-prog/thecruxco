@@ -2,6 +2,7 @@
 import type { CourseContent } from './types';
 import { PM_COURSE } from './product-management';
 import { AI_COURSE } from './ai-for-professionals';
+import { CRITICAL_COURSE } from './critical';
 import { STAKE_COURSE } from './stake';
 import { SOFT_COURSE } from './soft';
 import { GROWTH_COURSE } from './growth';
@@ -20,6 +21,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
   'growth-go-to-market': GROWTH_COURSE,
   'soft-skills-career-growth': SOFT_COURSE,
   'stakeholder-communication': STAKE_COURSE,
+  'critical-thinking-ai': CRITICAL_COURSE,
 };
 
 // Certificate ID prefix per course, e.g. CRUX-AI-7KQ2-M9PX.
@@ -33,4 +35,5 @@ export const CERT_PREFIX: Record<string, string> = {
   'growth-go-to-market': 'CRUX-GT',
   'soft-skills-career-growth': 'CRUX-SS',
   'stakeholder-communication': 'CRUX-SM',
+  'critical-thinking-ai': 'CRUX-CT',
 };

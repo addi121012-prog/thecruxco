@@ -272,11 +272,30 @@ export const COURSES: Course[] = [
       "New managers who now report to leadership",
     ],
   },
-  ...([
-    ['critical-thinking-ai', 'Critical Thinking with AI: Check, Decide, Explain', 'Catch AI\'s mistakes, weigh evidence and explain your decisions clearly.', 'minor', 'Everyone using AI at work'],
-  ] as const).map(([slug, title, tagline, tier, level]) => ({
-    slug, title, tagline, tier, status: 'soon' as const, level, hours: '', modules: 0, lessons: 0, outcomes: [], forWho: [],
-  })),
+  {
+    slug: 'critical-thinking-ai',
+    title: "Critical Thinking with AI: Check, Decide, Explain",
+    tagline: "Catch AI's mistakes, weigh evidence and explain your decisions clearly.",
+    tier: 'minor',
+    status: 'live',
+    level: "Everyone using AI at work",
+    hours: "2 to 3 hours",
+    modules: 6,
+    lessons: 18,
+    outcomes: [
+      "Separate claims from evidence and spot common reasoning errors",
+      "Check any source in minutes with SIFT and lateral reading",
+      "Avoid number traps: base rates, causation, relative change and small samples",
+      "Recognise your own biases, including automation bias, and counter them",
+      "Verify AI output with a routine matched to the stakes",
+      "Make decisions with weighted matrices and expected value, and explain them clearly",
+    ],
+    forWho: [
+      "Professionals who use AI tools for research, analysis or drafting",
+      "Analysts, managers and consultants who make or recommend decisions",
+      "Anyone who wants to be the person who catches the error",
+    ],
+  },
 ];
 
 // Bundles: shown on the career page. They open for purchase when every course in them is live.

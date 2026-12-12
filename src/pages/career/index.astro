@@ -5,7 +5,7 @@ import { COURSES, BUNDLES, OFFER_LABEL, CAREER, CATEGORIES, COURSE_CATEGORY, pri
 import { COURSE_CONTENT } from '../../courses/index';
 import '../../styles/career.css';
 
-const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Open now: Product Management, and AI for Professionals.';
+const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Ten courses open now across product, AI, leadership, data, projects, growth and career skills.';
 const live = COURSES.filter((c) => c.status === 'live');
 const soon = COURSES.filter((c) => c.status === 'soon');
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
@@ -18,7 +18,7 @@ const faqs = [
   ['Can I get a refund?', 'Yes. You get a full refund if you ask within 7 days of purchase, no questions asked.'],
 ];
 ---
-<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'AI course for professionals', 'generative AI course India', 'AI agents course', 'The Crux Career']}>
+<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'AI course for professionals', 'project management course', 'data storytelling course', 'people management course', 'stakeholder management course', 'critical thinking course', 'AI engineering course', 'growth marketing course', 'The Crux Career']}>
   <CareerBar />
   <div class="cx-band"><div class="container-wide">
     <section class="cx-hero cx-hero--solo">
@@ -50,7 +50,7 @@ const faqs = [
       <div class="cx-catalog__head">
         <div>
           <span class="cx-eyebrow">The course catalogue</span>
-          <h2>{COURSES.length} courses. {live.length} open now, {soon.length} on the way.</h2>
+          <h2>{soon.length ? `${COURSES.length} courses. ${live.length} open now, ${soon.length} on the way.` : `${COURSES.length} courses, all open now.`}</h2>
           <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
         </div>
         <div class="cx-stats">
@@ -93,7 +93,7 @@ const faqs = [
     <section class="cx-sec" id="bundles">
       <span class="cx-eyebrow">Bundles</span>
       <h2>Learn more, pay less.</h2>
-      <p class="cx-sub">Bundles group courses that work best together. Each opens when all of its courses are live.</p>
+      <p class="cx-sub">Bundles group courses that work best together. Bundle checkout opens soon; until then each course can be bought on its own.</p>
       <div class="cx-bundles">
         {BUNDLES.map((b) => {
           const value = bundleValue(b);
