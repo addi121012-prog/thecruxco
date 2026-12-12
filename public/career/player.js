@@ -208,6 +208,14 @@
           verdict: (spi >= 1 ? 'On or ahead of schedule' : 'Behind schedule') + ' and ' + (cpi >= 1 ? 'on or under budget.' : 'over budget: every ₹1 spent has earned only ' + (isFinite(cpi) ? '₹' + cpi.toFixed(2) : '—') + ' of planned work.') };
       },
     },
+    tokens: {
+      fields: [['req', 'Requests per day', 5000], ['tin', 'Input tokens per request', 1500], ['tout', 'Output tokens per request', 300], ['pin', 'Price per million input tokens (₹)', 250], ['pout', 'Price per million output tokens (₹)', 1250], ['cache', 'Share of input served from cache (%)', 0], ['cdisc', 'Discount on cached input (%)', 90]],
+      run: function (v) {
+        var inCost = v.tin * v.pin / 1e6 * (1 - (v.cache / 100) * (v.cdisc / 100)), outCost = v.tout * v.pout / 1e6, per = inCost + outCost, day = per * v.req, share = per ? outCost / per * 100 : 0;
+        return { out: [['Cost per request', '₹' + per.toFixed(3)], ['Cost per day', inr(day)], ['Cost per month (30 days)', inr(day * 30)], ['Share of cost from output', share.toFixed(0) + '%']],
+          verdict: 'Try three levers: a shorter prompt (input), a tighter answer length (output), and caching the fixed part of the prompt. Then try a cheaper model price.' };
+      },
+    },
     roi: {
       fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
       run: function (v) {
