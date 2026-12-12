@@ -7,21 +7,9 @@ export const SITE = {
   url: 'https://thecruxco.com',
   tagline: 'Cut through the noise.',
   description:
-    'The Crux is a growing family of things worth your time. The Crux Career is open: hands-on professional courses with a verifiable certificate.',
+    'The Crux: hands-on professional courses with a verifiable certificate, a daily read on India and the world, and a Sunday lifestyle essay.',
   email: 'hello@thecruxco.com',
   location: 'India',
-  // The daily-takes section. Rename here to change it everywhere (route stays /essays).
-  briefName: 'The Brief',
-} as const;
-
-// Affiliate disclosure — single source of truth. Required by the FTC,
-// by Amazon/most affiliate networks, and shown on every review.
-export const AFFILIATE = {
-  disclosureShort:
-    'Some links on this page are affiliate links. If you buy through one, we may earn a commission — at no extra cost to you. It never decides the verdict.',
-  disclosurePage: '/disclosure/',
-  disclosureLong:
-    'The Crux earns affiliate commissions on some outbound links. We only recommend something after judging it on its merits, and the commission never changes the pick.',
 } as const;
 
 // Brand colours referenced in non-CSS contexts.
