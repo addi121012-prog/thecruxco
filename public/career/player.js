@@ -199,6 +199,15 @@
           verdict: 'Total change and yearly growth tell different stories, and so do percentage points and per cent. Say which one you mean in every headline.' };
       },
     },
+    evm: {
+      fields: [['bac', 'Total budget (BAC, ₹)', 4000000], ['plan', 'Work planned to be done by today (%)', 50], ['done', 'Work actually done by today (%)', 40], ['ac', 'Money actually spent so far (AC, ₹)', 2200000]],
+      run: function (v) {
+        var pv = v.bac * v.plan / 100, ev = v.bac * v.done / 100, sv = ev - pv, cv = ev - v.ac, spi = pv ? ev / pv : Infinity, cpi = v.ac ? ev / v.ac : Infinity, eac = isFinite(cpi) && cpi > 0 ? v.bac / cpi : Infinity;
+        var sg = function (x) { return (x < 0 ? '−' : '+') + inr(Math.abs(x)); };
+        return { out: [['Planned value (PV)', inr(pv)], ['Earned value (EV)', inr(ev)], ['Schedule variance (EV − PV)', sg(sv)], ['Cost variance (EV − AC)', sg(cv)], ['SPI (EV ÷ PV)', isFinite(spi) ? spi.toFixed(2) : '—', spi >= 1], ['CPI (EV ÷ AC)', isFinite(cpi) ? cpi.toFixed(2) : '—', cpi >= 1], ['Forecast total cost (BAC ÷ CPI)', isFinite(eac) ? inr(eac) : '—']],
+          verdict: (spi >= 1 ? 'On or ahead of schedule' : 'Behind schedule') + ' and ' + (cpi >= 1 ? 'on or under budget.' : 'over budget: every ₹1 spent has earned only ' + (isFinite(cpi) ? '₹' + cpi.toFixed(2) : '—') + ' of planned work.') };
+      },
+    },
     roi: {
       fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
       run: function (v) {
