@@ -248,8 +248,31 @@ export const COURSES: Course[] = [
       "Anyone who wants to be heard and trusted at work",
     ],
   },
+  {
+    slug: 'stakeholder-communication',
+    title: "Stakeholder Management and Executive Communication",
+    tagline: "Map who matters, write updates leaders read, and get a yes in one meeting.",
+    tier: 'minor',
+    status: 'live',
+    level: "Mid-level professionals",
+    hours: "2 to 3 hours",
+    modules: 6,
+    lessons: 18,
+    outcomes: [
+      "Map stakeholders by power, interest and attitude, including the informal network",
+      "Understand what each stakeholder needs and shape proposals around it",
+      "Write answer-first messages and executive summaries using SCQA",
+      "Send one-page updates with honest RAG status and numbers in context",
+      "Pre-wire decisions, run decision meetings and handle tough questions",
+      "Escalate well, handle conflicting stakeholders and say no upwards",
+    ],
+    forWho: [
+      "Programme, project and product leads who need approvals",
+      "Specialists moving into roles with senior visibility",
+      "New managers who now report to leadership",
+    ],
+  },
   ...([
-    ['stakeholder-communication', 'Stakeholder Management and Executive Communication', 'Map who matters, write updates leaders read, and get a yes in one meeting.', 'minor', 'Mid-level professionals'],
     ['critical-thinking-ai', 'Critical Thinking with AI: Check, Decide, Explain', 'Catch AI\'s mistakes, weigh evidence and explain your decisions clearly.', 'minor', 'Everyone using AI at work'],
   ] as const).map(([slug, title, tagline, tier, level]) => ({
     slug, title, tagline, tier, status: 'soon' as const, level, hours: '', modules: 0, lessons: 0, outcomes: [], forWho: [],
