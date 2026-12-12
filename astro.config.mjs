@@ -11,6 +11,9 @@ export default defineConfig({
   redirects: {
     '/crm': '/',
     '/pricing': '/',
+    '/essays': '/articles/',
+    '/reviews': '/articles/',
+    '/disclosure': '/privacy/',
   },
   adapter: cloudflare({
     platformProxy: { enabled: true }, // exposes D1/R2 bindings to `astro dev`
