@@ -16,6 +16,7 @@ if (await isEnrolled(db, user.id, slug)) return Astro.redirect(`/career/learn/${
 const p = priceOf(course);
 const rz = razorpayConfig(Astro.locals);
 const payReady = !!(rz.keyId && rz.keySecret);
+const testMode = rz.keyId.startsWith('rzp_test_');
 const seatsLeft = await couponSeatsLeft(db, LAUNCH_COUPON.code, LAUNCH_COUPON.seats);
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 ---
@@ -57,6 +58,9 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
       <div class="cx-err" id="err" role="alert"></div>
       <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
       <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
+      {payReady && testMode && (
+        <div class="cx-note">Test mode: no real money moves. Pay with UPI ID <strong>success@razorpay</strong> to simulate a successful payment.</div>
+      )}
       {!payReady && (
         <div class="cx-note" id="note">
           Card and UPI payments open soon. Have a coupon? Apply it above to start right away.

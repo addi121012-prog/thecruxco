@@ -11,7 +11,7 @@ const first = COURSES.find((c) => c.status === 'live');
   <div class="cx-band"><section class="container-wide cx-hero cx-hero--solo">
     <span class="cx-eyebrow">The Crux</span>
     <h1>Cut <span class="cx-mark">through</span> the noise.</h1>
-    <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a store, articles and a lifestyle section. <strong>One is open today, The Crux Career.</strong> The rest are on the way.</p>
+    <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a daily read on India and the world, and a Sunday lifestyle section. <strong>All three are open.</strong></p>
     <div class="cx-actions">
       <a class="btn-solid" href="/career/">Open The Crux Career →</a>
       {first && <a class="cx-count" href="/career/#courses">New: <b>{first.title}</b> · ₹{TIER_PRICING[first.tier].price}</a>}
@@ -19,9 +19,9 @@ const first = COURSES.find((c) => c.status === 'live');
   </section></div>
 
   <section class="container-wide cx-sec">
-    <span class="cx-eyebrow">What is coming</span>
-    <h2>One thing at a time.</h2>
-    <p class="cx-sub">We open each section only when it is ready.</p>
+    <span class="cx-eyebrow">The Crux family</span>
+    <h2>Three ways in.</h2>
+    <p class="cx-sub">Learn a skill, understand the day, live a little better.</p>
     <div class="cx-family">
       <a class="cx-tile cx-tile--open" href="/career/">
         <span class="cx-pill cx-pill--live">OPEN NOW</span>
@@ -29,21 +29,18 @@ const first = COURSES.find((c) => c.status === 'live');
         <p>Hands-on professional courses with a certificate. First up: Product Management.</p>
         <span class="cx-go">Enter →</span>
       </a>
-      <div class="cx-tile cx-tile--soon">
-        <span class="cx-pill">COMING SOON</span>
-        <h3>The Crux Store</h3>
-        <p>A small shelf of things we would actually use.</p>
-      </div>
-      <div class="cx-tile cx-tile--soon">
-        <span class="cx-pill">COMING SOON</span>
-        <h3>The Crux Articles</h3>
-        <p>Short, sharp explainers that get to the point.</p>
-      </div>
-      <div class="cx-tile cx-tile--soon">
-        <span class="cx-pill">COMING SOON</span>
+      <a class="cx-tile cx-tile--open" href="/articles/">
+        <span class="cx-pill cx-pill--live">DAILY</span>
+        <h3>The Crux Daily</h3>
+        <p>India and the world in one read, every morning, with every source linked.</p>
+        <span class="cx-go">Read today's issue →</span>
+      </a>
+      <a class="cx-tile cx-tile--open" href="/lifestyle/">
+        <span class="cx-pill cx-pill--live">SUNDAYS</span>
         <h3>The Crux Lifestyle</h3>
-        <p>Habits, routines and ideas for a better day.</p>
-      </div>
+        <p>One unhurried weekend read on food, health, money and travel.</p>
+        <span class="cx-go">Read →</span>
+      </a>
     </div>
   </section>
 

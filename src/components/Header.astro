@@ -2,6 +2,8 @@
 import ThemeToggle from './ThemeToggle.astro';
 const path = Astro.url.pathname;
 const onCareer = path.startsWith('/career');
+const onArticles = path.startsWith('/articles');
+const onLife = path.startsWith('/lifestyle');
 ---
 <header class="site-header">
   <div class="container-wide row">
@@ -9,9 +11,8 @@ const onCareer = path.startsWith('/career');
     <div class="header-right">
       <nav class="nav" aria-label="Primary">
         <a href="/career/" class={`nav-career ${onCareer ? 'active' : ''}`} aria-current={onCareer ? 'page' : undefined}>Career</a>
-        <a class="nav-soon" aria-disabled="true" tabindex="-1">Store</a>
-        <a class="nav-soon" aria-disabled="true" tabindex="-1">Articles</a>
-        <a class="nav-soon" aria-disabled="true" tabindex="-1">Lifestyle</a>
+        <a href="/articles/" class={onArticles ? 'active' : ''} aria-current={onArticles ? 'page' : undefined}>Articles</a>
+        <a href="/lifestyle/" class={onLife ? 'active' : ''} aria-current={onLife ? 'page' : undefined}>Lifestyle</a>
       </nav>
       <ThemeToggle />
     </div>
