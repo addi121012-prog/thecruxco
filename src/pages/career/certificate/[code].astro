@@ -32,17 +32,10 @@ if (c) {
   qr.make();
   qrSvg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 }
-// Rosette edge for the seal: 48 small bumps around a circle.
-const bumps = Array.from({ length: 48 }, (_, i) => {
-  const a = (i / 48) * Math.PI * 2;
-  return `<circle cx="${(100 + 88 * Math.cos(a)).toFixed(2)}" cy="${(100 + 88 * Math.sin(a)).toFixed(2)}" r="7"/>`;
-}).join('');
-// Guilloche watermark: rotated ellipses.
-const guilloche = Array.from({ length: 36 }, (_, i) => `<ellipse cx="300" cy="300" rx="280" ry="110" transform="rotate(${i * 5} 300 300)"/>`).join('');
 ---
 <Base title={c ? `Certificate · ${c.name}` : 'Certificate not found'} description={c && course ? `${c.name} completed ${course.title} on The Crux Career.` : 'Certificate verification'} noindex={!c}>
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
   </Fragment>
   <div class="container-wide cx-cert-wrap">
     {c && course ? (
@@ -50,60 +43,50 @@ const guilloche = Array.from({ length: 36 }, (_, i) => `<ellipse cx="300" cy="30
         <div class="cx-verified">✓ Verified certificate · ID {code}</div>
         <div class="cert-stage">
           <article class="cert" aria-label={`Certificate of completion for ${c.name}`}>
-            <div class="cert__frame">
-              <svg class="cert__wm" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="0.6" set:html={guilloche} /></svg>
-              <span class="cert__corner tl" aria-hidden="true"></span><span class="cert__corner tr" aria-hidden="true"></span>
-              <span class="cert__corner bl" aria-hidden="true"></span><span class="cert__corner br" aria-hidden="true"></span>
-
+            <div class="cert__main">
               <header class="cert__head">
-                <div class="cert__brand"><span class="cert__mono">C</span><span>The Crux<i>.</i> Career</span></div>
-                <div class="cert__id">Certificate ID<b>{code}</b></div>
+                <div class="cert__brand"><span class="cert__logo">C</span><span class="cert__word">The Crux<i>.</i> <b>Career</b></span></div>
+                <div class="cert__date">{issued}</div>
               </header>
 
               <div class="cert__body">
                 <p class="cert__kicker">Certificate of Completion</p>
-                <div class="cert__rule" aria-hidden="true"><i></i><span>◆</span><i></i></div>
-                <p class="cert__lead">This is to certify that</p>
                 <h1 class={`cert__name ${nameSize}`}>{c.name}</h1>
                 <p class="cert__lead">has successfully completed</p>
                 <h2 class="cert__course">{main}{sub && <span>{sub}</span>}</h2>
-                <p class="cert__detail">{article(course.modules)} {course.modules}-module, {course.lessons}-lesson professional course with hands-on exercises in every lesson, and passed the graded final examination with a score of <b>{c.score}%</b>.</p>
+                <p class="cert__detail">{article(course.modules) === 'an' ? 'An' : 'A'} {course.modules}-module, {course.lessons}-lesson online professional course by The Crux Career, with a practical exercise in every lesson and a graded final assessment, passed with a score of {c.score}%.</p>
               </div>
 
               <footer class="cert__foot">
-                <div class="cert__col">
-                  <span class="cert__val">{issued}</span>
-                  <span class="cert__line"></span>
-                  <span class="cert__lab">Date of issue</span>
-                </div>
-                <div class="cert__seal" aria-hidden="true">
-                  <svg viewBox="0 0 200 200">
-                    <defs>
-                      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DE9A"/><stop offset=".45" stop-color="#C9A24B"/><stop offset=".7" stop-color="#E9CF83"/><stop offset="1" stop-color="#9C7628"/></linearGradient>
-                      <path id="ring" d="M100,100 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/>
-                    </defs>
-                    <g fill="url(#gold)" set:html={bumps} />
-                    <circle cx="100" cy="100" r="88" fill="url(#gold)"/>
-                    <circle cx="100" cy="100" r="78" fill="#0B3D2E"/>
-                    <circle cx="100" cy="100" r="74" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
-                    <circle cx="100" cy="100" r="48" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
-                    <text font-family="Schibsted Grotesk, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#E9CF83"><textPath href="#ring" startOffset="0">THE CRUX CAREER · CERTIFIED · VERIFIED ·</textPath></text>
-                    <text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" font-weight="700" fill="#F3DE9A">TC</text>
-                    <text x="100" y="118" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#E9CF83">{new Date(c.issued_at).getFullYear()}</text>
-                  </svg>
-                </div>
-                <div class="cert__col">
+                <div class="cert__sign">
                   <span class="cert__sig">Aditya Raj</span>
                   <span class="cert__line"></span>
-                  <span class="cert__lab">Aditya Raj · Founder, The Crux Co</span>
+                  <b>Aditya Raj</b>
+                  <span>Founder, The Crux Co</span>
+                </div>
+                <div class="cert__verify">
+                  <div class="cert__qr" set:html={qrSvg} />
+                  <div>
+                    <span>Credential ID</span>
+                    <b>{code}</b>
+                    <span>Verify at {shortUrl.replace(/\/$/, '')}</span>
+                  </div>
                 </div>
               </footer>
-
-              <div class="cert__verify">
-                <div class="cert__qr" set:html={qrSvg} />
-                <p>Scan or visit <b>{shortUrl}</b> to verify this certificate.</p>
-              </div>
             </div>
+            <aside class="cert__band" aria-hidden="true">
+              <div class="cert__badge">
+                <svg viewBox="0 0 120 120">
+                  <defs><path id="bring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                  <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+                  <circle cx="60" cy="60" r="52" fill="#fff"/>
+                  <circle cx="60" cy="60" r="34" fill="none" stroke="#0B3D2E" stroke-width="1.2"/>
+                  <text font-family="Schibsted Grotesk, sans-serif" font-size="8.6" font-weight="700" letter-spacing="2.1" fill="#0B3D2E"><textPath href="#bring">THE CRUX CAREER · VERIFIED CREDENTIAL ·</textPath></text>
+                  <text x="60" y="68" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="26" font-weight="800" fill="#0B3D2E">C<tspan fill="#00A86B">.</tspan></text>
+                </svg>
+              </div>
+              <span class="cert__vert">Course Certificate</span>
+            </aside>
           </article>
         </div>
         <div class="cx-cert-actions">
