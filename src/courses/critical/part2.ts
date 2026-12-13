@@ -70,7 +70,7 @@ export const PART2: Module[] = [
         title: 'Habits that reduce bias',
         mins: 7,
         html: `
-<p>Knowing about biases doesn't stop them; Kahneman himself said so. What helps is building habits and processes that catch them.</p>
+<p>Knowing about biases doesn't stop them; Kahneman admitted that decades of studying them had done little for his own intuition. What helps is building habits and processes that catch them.</p>
 <h3>Practical debiasing</h3>
 <ul>
 <li><b>Consider the opposite:</b> write down the strongest case against your preferred option.</li>
@@ -120,7 +120,7 @@ export const PART2: Module[] = [
 <li><b>Agreeing too readily:</b> going along with a false premise in your question.</li>
 <li><b>Bias from training data:</b> reflecting stereotypes or over-representing some regions, often the US and Europe.</li>
 </ul>
-<div class="note"><b>Real consequences</b>In 2023 a US court sanctioned lawyers who filed a brief citing cases that an AI chatbot had invented (Mata v. Avianca). The cases looked convincing; nobody checked them.</div>
+<div class="note"><b>Real consequences</b>In 2023 a US federal court in New York fined two lawyers and their firm for filing a brief that cited court cases ChatGPT had invented (Mata v. Avianca). The cases looked convincing; the lawyers never checked them in a legal database.</div>
 <ul class="key"><li>AI predicts plausible text, so errors are fluent and convincing.</li><li>Watch for fabrication, stale facts, maths slips, misread context and false premises.</li><li>You are responsible for anything you pass on.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -219,7 +219,7 @@ export const PART2: Module[] = [
 <ol>
 <li>List the options, including "do nothing" or "improve what we have".</li>
 <li>Choose the criteria <b>before</b> scoring, and give each a weight that adds up to 100%.</li>
-<li>Score each option on each criterion (for example, 1 to 5), ideally with evidence for each score.</li>
+<li>Score each option on each criterion (for example, 1 to 5, where 5 is always best, so for cost 5 means cheapest), ideally with evidence for each score.</li>
 <li>Multiply scores by weights and add them up.</li>
 <li>Sense-check: does the result feel wrong? If so, find out why; maybe a criterion is missing.</li>
 </ol>
@@ -252,7 +252,7 @@ export const PART2: Module[] = [
         html: `
 <h3>Expected value</h3>
 <p>When outcomes are uncertain, weigh each by its probability. Expected value = sum of (probability × outcome).</p>
-<p>Meera estimates Vendor B will either save ₹1.2 crore a year (60% likely) or ₹20 lakh a year (40% likely, if false alarms swamp investigators). Expected annual saving = 0.6 × 1.2 crore + 0.4 × 0.2 crore = 0.72 + 0.08 = <b>₹80 lakh</b>. If the annual cost is ₹60 lakh, the expected net benefit is ₹20 lakh, positive but with a real chance of losing money in a bad year. That argues for a pilot before a long contract.</p>
+<p>Meera estimates Vendor B will either save ₹1.2 crore a year (60% likely) or ₹20 lakh a year (40% likely, if false alarms swamp investigators). Expected annual saving = 0.6 × 1.2 crore + 0.4 × 0.2 crore = 0.72 + 0.08 = <b>₹80 lakh</b>. If Vendor B's annual cost is ₹60 lakh, the expected net benefit is ₹20 lakh, positive but with a real chance of losing money in a bad year. That argues for a pilot before a long contract.</p>
 <p>The estimates are uncertain too, so test what happens if the probabilities change. If the good outcome is only 40% likely, expected saving falls to ₹60 lakh, which merely breaks even.</p>
 <h3>Say how confident you are</h3>
 <p>Words like "likely" mean very different things to different people. Where it matters, give a rough number or range: "I'm about 70% confident the pilot will meet its target" or "between ₹60 lakh and ₹1 crore a year". Philip Tetlock and Dan Gardner's <i>Superforecasting</i> (2015) shows that people who express calibrated probabilities, and update them as evidence arrives, make better forecasts.</p>
@@ -281,7 +281,7 @@ export const PART2: Module[] = [
 <li><b>Uncertainty and risks:</b> what you are unsure of and what would change your mind.</li>
 <li><b>How AI was used:</b> what it did and how its output was checked.</li>
 </ol>
-<div class="case"><b>Meera's recommendation</b>"I recommend a 3-month pilot of Vendor B on 20% of motor claims, at ₹15 lakh, rather than a 3-year contract now. Vendor B and improving our own rules scored equally (3.45 of 5); the pilot tells us which is better on our real claims. The main uncertainty is false alarms: with fraud at about 1% of claims, even a 5% false-alarm rate would mean most flags are wrong. We will stop if fewer than 1 in 5 flags are confirmed fraud. I used an AI assistant to summarise vendor documents; every figure here was checked against the original documents and regulator data."</div>
+<div class="case"><b>Meera's recommendation</b>"I recommend a 3-month pilot of Vendor B on 20% of motor claims, at ₹15 lakh, rather than a 3-year contract now. Vendor B and improving our own rules scored equally (3.45 of 5); the pilot tells us which is better on our real claims. The main uncertainty is false alarms: with fraud at about 1% of claims, a tool that wrongly flags 5% of genuine claims would see only about 15% of its flags confirmed. We will stop if fewer than 1 in 5 flags are confirmed fraud. I used an AI assistant to summarise vendor documents; every figure here was checked against the original documents and regulator data."</div>
 <h3>Invite challenge</h3>
 <p>End by asking what others see that you've missed. Good critical thinkers want their reasoning tested; it is the fastest way to find errors before they become expensive.</p>
 <div class="apply"><b>Try it at work</b><ol><li>Pick a decision with at least three options, including improving what you have.</li><li>Build a weighted matrix, setting criteria and weights before scoring.</li><li>Write a six-part explanation and ask one colleague to challenge it.</li></ol></div>

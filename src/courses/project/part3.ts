@@ -23,7 +23,7 @@ export const PART3: Module[] = [
 <li><b>Sprint:</b> a fixed period of one month or less in which the work happens. All other events sit inside it.</li>
 <li><b>Sprint Planning:</b> what can be delivered this Sprint, and how; it sets the Sprint Goal.</li>
 <li><b>Daily Scrum:</b> 15 minutes for the Developers to inspect progress towards the Sprint Goal and adapt the plan.</li>
-<li><b>Sprint Review:</b> show the result to stakeholders and adapt what comes next.</li>
+<li><b>Sprint Review:</b> a working session where the team and stakeholders inspect the result and decide what to adapt next (not a one-way demo).</li>
 <li><b>Sprint Retrospective:</b> the team looks at how it worked and picks improvements.</li>
 </ul>
 <h3>The artefacts and their commitments</h3>
@@ -80,7 +80,7 @@ export const PART3: Module[] = [
         mins: 7,
         html: `
 <p>Kanban is a method for managing flow. It suits teams with a steady stream of incoming work, such as support, operations or maintenance, where fixed Sprints feel artificial.</p>
-<h3>Three core practices</h3>
+<h3>Three basics</h3>
 <ol>
 <li><b>Visualise the work:</b> a board with columns such as To do, In progress, Review, Done.</li>
 <li><b>Limit work in progress (WIP):</b> for example, no more than 3 cards in "In progress" at once.</li>

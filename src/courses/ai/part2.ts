@@ -251,7 +251,7 @@ export const PART2: Module[] = [
 <tr><td><b>AI drafts, you decide</b></td><td>AI does the first 70%, you check and finish</td><td>Weekly report, customer replies, meeting summaries</td></tr>
 <tr><td><b>Hand it over</b></td><td>Low risk, easy to spot errors, repetitive</td><td>Reformatting data, tagging emails, transcribing notes</td></tr></tbody></table>
 <p>Ethan Mollick's first rule in <i>Co-Intelligence</i> (2024) is "always invite AI to the table": try it on everything legal and ethical, because you only find out where it helps by testing it on your real work.</p>
-<div class="case"><b>Kavya</b>Kavya's audit finds her team spends about 9 hours a week on call summaries, 6 on complaint replies and 4 on the weekly report. Summaries and replies move to "AI drafts, person decides". The report becomes a two-step chain she checks herself.</div>
+<div class="case"><b>Kavya</b>Kavya's audit finds her team spends about 12 hours a week on call summaries (60 calls), 15 on complaint replies (about 90) and 4 on the weekly report. Summaries and replies move to "AI drafts, person decides". The report becomes a two-step chain she checks herself.</div>
 <ul class="key"><li>Audit tasks by frequency, time, type of work and cost of a mistake.</li><li>Three modes: keep it, AI drafts and you decide, hand it over.</li><li>Test AI on your real work. That is how you find where it helps.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -282,7 +282,7 @@ export const PART2: Module[] = [
 <li>The frontier moves as models improve, so retest tasks every few months.</li>
 </ul>
 <h3>Centaurs and cyborgs</h3>
-<p>The same research described two good ways of working. <b>Centaurs</b> divide the work: the person does some tasks, AI does others, with a clear line between them. <b>Cyborgs</b> blend the two, going back and forth with AI within a single task. Both beat both blind trust and refusing to use AI.</p>
+<p>The same research described two good ways of working. <b>Centaurs</b> divide the work: the person does some tasks, AI does others, with a clear line between them. <b>Cyborgs</b> blend the two, going back and forth with AI within a single task. Both keep a person's judgement in charge, instead of copying whatever the AI returns, and that is the habit to build.</p>
 <div class="note"><b>Keep a "frontier log"</b>When AI surprises you, good or bad, note the task and what happened. Within a month your team will have a practical map of where it can and cannot be trusted.</div>
 <ul class="key"><li>AI's abilities are jagged: great and poor results sit side by side.</li><li>The real risk is trusting smooth, wrong output.</li><li>Test tasks yourself, log the surprises, retest as models improve.</li></ul>`,
         exercise: {
@@ -328,7 +328,7 @@ export const PART2: Module[] = [
           formula: 'times a week × minutes saved each time × 4 ÷ 60',
           items: [
             { label: 'Call summaries', meta: '60 a week, saves 9 minutes each', score: 36 },
-            { label: 'Routine complaint replies', meta: '45 a week, saves 8 minutes each', score: 24 },
+            { label: 'Routine complaint replies', meta: '45 a week (the routine half), saves 8 minutes each', score: 24 },
             { label: 'Weekly team report', meta: 'once a week, saves 150 minutes', score: 10 },
             { label: 'Tagging the shared inbox', meta: '200 a week, saves 1 minute each', score: 13 },
           ],

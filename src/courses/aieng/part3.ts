@@ -45,7 +45,7 @@ export const PART3: Module[] = [
         mins: 7,
         html: `
 <h3>Prompt caching</h3>
-<p>Several providers offer <b>prompt caching</b>: if the start of your prompt (system instructions, tool definitions, a long reference document) is identical across requests, they can reuse their processing of it and charge much less for those cached tokens, while also responding faster. To benefit, put the stable parts first and the changing parts (the user's question) last.</p>
+<p>Several providers offer <b>prompt caching</b>: if the start of your prompt (system instructions, tool definitions, a long reference document) is identical across requests, they can reuse their processing of it and charge much less for those cached tokens (typically 50% to 95% off the input price for cache reads, depending on provider and model, though writing to the cache can cost a little extra), while also responding faster. Caches expire after a few minutes of disuse by default, and very short prefixes are not cached at all. To benefit, put the stable parts first and the changing parts (the user's question) last.</p>
 <h3>Response caching</h3>
 <p>For questions asked again and again ("What is a waiting period?"), you can cache your own final answers for a period, keyed on the normalised question. Be careful: never share cached answers that depend on a specific user's data.</p>
 <h3>Model routing</h3>
@@ -80,10 +80,11 @@ def call_with_retries(fn, attempts=4):
     for i in range(attempts):
         try:
             return fn()
-        except RetryableError:
+        except RetryableError:   # your wrapper for 429, 5xx and timeouts
             if i == attempts - 1:
                 raise
             time.sleep((2 ** i) + random.random())   # 1s, 2s, 4s… plus jitter</code></pre>
+<p>The official Anthropic and OpenAI SDKs already retry rate-limit and server errors a couple of times with backoff (set with <code>max_retries</code>, plus a <code>timeout</code>), so use those settings first and add your own loop only around whole operations. If the response carries a <code>retry-after</code> header, wait at least that long.</p>
 <h3>Fallbacks</h3>
 <ul>
 <li>A secondary model or provider for critical paths, tested in advance.</li>

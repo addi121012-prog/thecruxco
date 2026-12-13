@@ -56,7 +56,7 @@ export const PART1: Module[] = [
 <tr><td>A metric</td><td>Performance</td><td>Profit per order after returns</td></tr>
 <tr><td>A comparison</td><td>How are we doing?</td><td>Instagram vs Google customers</td></tr>
 <tr><td>A time frame</td><td>Recently</td><td>April to September this year</td></tr></tbody></table>
-<div class="case"><b>Sana</b>After a 15-minute chat, "look into sales" becomes: "For orders from April to September, is profit per order after returns higher for customers from Instagram ads or Google ads, and should we shift next quarter's ₹20 lakh budget?" Sana now knows exactly what data she needs.</div>
+<div class="case"><b>Sana</b>After a 15-minute chat, "look into sales" becomes: "For orders from April to September, is profit per order after returns higher for customers from Instagram ads or Google ads, and should we shift part of next quarter's ₹20 lakh Instagram budget to Google?" Sana now knows exactly what data she needs.</div>
 <ul class="key"><li>Ask what decision the analysis serves before you start.</li><li>A sharp question has a decision, a metric, a comparison and a time frame.</li><li>Find out what would change their mind.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -157,7 +157,7 @@ export const PART1: Module[] = [
 <tr><td><b>Inconsistent text</b></td><td>"jaipur", "JAIPUR", "Jaipur"</td><td><code>=PROPER(TRIM(A2))</code>, then check with a pivot of unique values</td></tr>
 <tr><td><b>Duplicates</b></td><td>The same order exported twice</td><td>Data → Remove Duplicates on the ID column (on a copy), or <code>=COUNTIF(A:A,A2)&gt;1</code> to flag them first</td></tr>
 <tr><td><b>Numbers stored as text</b></td><td>Totals that ignore some rows</td><td><code>=VALUE(A2)</code> or Data → Text to Columns</td></tr>
-<tr><td><b>Text dates</b></td><td>"12/10/2026": 12 October or December 10?</td><td>Convert with <code>DATE(year, month, day)</code> pieces; agree the source format first</td></tr>
+<tr><td><b>Text dates</b></td><td>"12/10/2026": 12 October or December 10?</td><td>Agree the source format first. For text in dd/mm/yyyy form: <code>=DATE(RIGHT(A2,4), MID(A2,4,2), LEFT(A2,2))</code></td></tr>
 <tr><td><b>Blanks</b></td><td>Missing channel for some orders</td><td>Decide: fill from another source, label "Unknown", or exclude, and say which</td></tr></tbody></table>
 <h3>Joining two tables: XLOOKUP</h3>
 <p>To bring the product category from a product list into your orders sheet:</p>

@@ -52,7 +52,7 @@ export const PART3: Module[] = [
         html: `
 <p>You do not need to be a lawyer, but you do need to know which rules your AI use touches. Here is the picture in India, as of late 2026.</p>
 <h3>The Digital Personal Data Protection Act, 2023 (DPDP Act)</h3>
-<p>India's main privacy law covers digital personal data: any information about an identifiable person. Its rules were notified in November 2025 and apply in phases. The core duties for organisations, such as clear notices, security safeguards, breach reporting and data-retention limits, take full effect 18 months after notification, in May 2027. Key ideas for AI use:</p>
+<p>India's main privacy law covers digital personal data: any information about an identifiable person. Its rules were notified in November 2025 and apply in phases. The core duties for organisations, such as clear notices, security safeguards, breach reporting and data-retention limits, take full effect 18 months after notification, on 13 May 2027. Penalties can reach ₹250 crore for failing to protect data. Key ideas for AI use:</p>
 <ul>
 <li><b>Purpose:</b> personal data collected for one purpose (settling a claim) should not be reused for unrelated purposes without a valid basis.</li>
 <li><b>Consent and notice:</b> people should know what their data is used for.</li>
@@ -60,10 +60,10 @@ export const PART3: Module[] = [
 <li><b>Accountability:</b> your company, as the "data fiduciary", is responsible for what its vendors and tools do with the data.</li>
 </ul>
 <h3>Deepfakes and AI-generated content</h3>
-<p>Amendments to India's IT Rules, notified on 10 February 2026, define "synthetically generated information" (AI-made or AI-altered audio, images and video that look real) and require online platforms to label it prominently and act on unlawful synthetic content quickly. If your team makes AI images or voice-overs for marketing, expect platforms to require labels.</p>
+<p>Amendments to India's IT Rules, notified on 10 February 2026 and in force from 20 February, define "synthetically generated information" (AI-made or AI-altered audio, images and video that look real) and require platforms and AI tools that create or share it to label it prominently. Platforms must also take down unlawful content within three hours of a lawful order, down from 36. If your team makes AI images or voice-overs for marketing, expect platforms to require labels.</p>
 <h3>India's AI Governance Guidelines</h3>
 <p>In November 2025 the Ministry of Electronics and IT published the India AI Governance Guidelines. They are principle-based guidance, with "do no harm" at the core, rather than a separate AI law. Existing laws, from IT and data protection to consumer and criminal law, still apply to AI, and sector regulators such as the RBI, SEBI and IRDAI set rules for their industries.</p>
-<div class="note"><b>Abroad too</b>If your company serves customers in the European Union, the EU AI Act applies in phases and is stricter on "high-risk" uses such as hiring and credit decisions. Your legal team will know which rules bite.</div>
+<div class="note"><b>Abroad too</b>If your company serves customers in the European Union, the EU AI Act applies in phases. Bans on practices such as social scoring already apply. A 2026 amendment pushed the stricter duties for "high-risk" uses, such as hiring and credit decisions, to December 2027. Your legal team will know which rules bite.</div>
 <ul class="key"><li>The DPDP Act governs personal data, including when you use it with AI.</li><li>AI-made realistic media must be labelled on platforms under the 2026 IT Rules amendments.</li><li>India uses guidelines plus existing laws and sector regulators, not one AI law.</li></ul>`,
         exercise: {
           type: 'choice',

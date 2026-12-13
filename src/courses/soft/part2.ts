@@ -158,7 +158,7 @@ export const PART2: Module[] = [
           items: [
             ['"The band is fixed?"', 0, 'Repeats their key words as a question.'],
             ['"It sounds like you want to keep things fair across the team."', 1, 'Names their concern.'],
-            ['"What would need to be true for this offer to reach ₹16 lakh?"', 2, 'Open, makes them think about how.'],
+            ['"What would need to be true for this offer to reach ₹14 lakh fixed?"', 2, 'Open, makes them think about how.'],
             ['"How can we make this work for both of us?"', 2, 'A collaborative "how" question.'],
           ],
         },
@@ -171,21 +171,22 @@ export const PART2: Module[] = [
 <h3>Understand the offer</h3>
 <p>Indian offers are often quoted as <b>CTC</b> (cost to company), which can include much more than take-home pay:</p>
 <table class="tbl"><thead><tr><th>Component</th><th>Note</th></tr></thead><tbody>
-<tr><td>Fixed pay</td><td>Basic, HRA and allowances: the part you reliably receive</td></tr>
+<tr><td>Fixed pay</td><td>Basic, HRA and allowances: the part you reliably receive. Monthly take-home is lower: your own PF contribution (usually 12% of basic), professional tax and income tax (TDS) come out of it</td></tr>
 <tr><td>Variable pay / bonus</td><td>Depends on performance; ask how much was actually paid out last year</td></tr>
-<tr><td>Employer PF and gratuity</td><td>Real benefits, but not monthly cash</td></tr>
+<tr><td>Employer PF and gratuity</td><td>Real benefits, but not monthly cash. Gratuity is paid only after five years' service (one year for fixed-term contracts under the labour codes in force since November 2025)</td></tr>
 <tr><td>Joining bonus</td><td>One-time; often has a clawback if you leave within a year</td></tr>
-<tr><td>Stock options (ESOPs)</td><td>Check vesting schedule and how much they might realistically be worth</td></tr></tbody></table>
+<tr><td>Stock options (ESOPs)</td><td>Check vesting schedule and how much they might realistically be worth</td></tr>
+<tr><td>Notice period</td><td>Not pay, but part of the deal: Indian notice periods commonly run 30 to 90 days. Agree a realistic joining date, and ask whether the new employer will buy out part of your notice</td></tr></tbody></table>
 <p>Compare offers on fixed pay and realistic total, not headline CTC.</p>
 <h3>A respectful negotiation, step by step</h3>
 <ol>
 <li><b>Research the range</b> for the role, level and city from several sources: salary platforms, recruiters, people in similar roles.</li>
 <li><b>Express enthusiasm first:</b> "I'm excited about this role and want to make it work."</li>
-<li><b>Ask with data:</b> "Based on the role's scope and market data for similar positions in Gurugram, I was expecting fixed pay around ₹16 to 17 lakh. Is there flexibility?"</li>
+<li><b>Ask with data:</b> "Based on the role's scope and market data for similar positions in Gurugram, I was expecting fixed pay around ₹14 lakh. Is there flexibility?" If asked about your current pay, answer truthfully (many employers check payslips), then steer back to the value of the new role.</li>
 <li><b>Trade across terms</b> if fixed pay is capped: joining bonus, notice-period buyout, an early review, learning budget, remote days.</li>
 <li><b>Get it in writing</b> before you resign from your current job.</li>
 </ol>
-<div class="case"><b>Ishaan</b>Ishaan receives an offer of ₹15 lakh CTC, ₹12 lakh fixed. With market data, he asks for ₹14 lakh fixed. The company offers ₹13.2 lakh fixed, a ₹75,000 joining bonus and a formal review at six months. He accepts, in writing.</div>
+<div class="case"><b>Ishaan</b>Ishaan receives an offer of ₹15 lakh CTC, ₹12 lakh fixed. With market data, he asks for ₹14 lakh fixed. The company offers ₹13.2 lakh fixed, a ₹75,000 joining bonus and a formal review at six months. They agree a joining date that fits his 60-day notice period. He accepts in writing, then resigns.</div>
 <div class="apply"><b>Try it at work</b><ol><li>For your current or next role, research the market range from at least three sources.</li><li>Write your BATNA and walk-away point.</li><li>Draft your ask using enthusiasm, data, and two alternative terms you could trade.</li></ol><em>Not job-hunting? Use the same steps for a vendor quote or a deadline you need to renegotiate.</em></div>
 <ul class="key"><li>Compare fixed pay and realistic totals, not headline CTC.</li><li>Research, show enthusiasm, ask with data, trade across terms.</li><li>Get the final offer in writing before resigning.</li></ul>`,
         exercise: {
@@ -236,7 +237,7 @@ export const PART2: Module[] = [
           items: [
             ['The client presentation due at 5 pm today', 0, 'Important and urgent.'],
             ['A course to build the modelling skills your next role needs', 1, 'Important, not urgent: schedule it.'],
-            ['Formatting a routine internal report someone else can do', 2, 'Urgent to someone, not important for you.'],
+            ['A colleague’s request, due today, to format a routine internal report someone else could do', 2, 'Urgent to someone, not important for you.'],
             ['Re-reading old group chat threads', 3, 'Neither important nor urgent.'],
           ],
         },
@@ -288,7 +289,7 @@ export const PART2: Module[] = [
 <li><b>Share what you learn:</b> a short post on a project lesson (without confidential details) does more than reshares.</li>
 <li><b>Be consistent:</b> the person in your posts should match the person colleagues work with.</li>
 </ul>
-<div class="case"><b>Ishaan, a year later</b>Ishaan's emails now open with the ask, he speaks early in client meetings, handled a tough piece of feedback well, negotiated a fair offer when he was approached by another firm, and sends his manager a monthly wins note. He chose to stay after a counter-offer and a promotion to consultant.</div>
+<div class="case"><b>Ishaan, a year later</b>Ishaan's emails open with the ask, he speaks early in client meetings, he has handled tough feedback well, and his monthly wins notes made his work visible. When another firm approached him, he negotiated a fair offer, accepted it in writing, served his notice professionally and left on good terms. He starts there as a consultant, with the same habits.</div>
 <div class="apply"><b>Try it at work</b><ol><li>On Monday, write your top three outcomes for the week and block time for them.</li><li>Protect one 90-minute deep-work block with notifications off.</li><li>Send your manager a short monthly wins note, and update your LinkedIn headline to say what you do and for whom.</li></ol></div>
 <ul class="key"><li>Make your work visible with short, regular updates and shared credit.</li><li>Seek visible, valuable work and relationships across teams.</li><li>Keep a clear, consistent LinkedIn presence.</li></ul>`,
         exercise: {

@@ -83,7 +83,7 @@ export const PART2: Module[] = [
 <p>Build a small test set: 50 to 200 real questions, each labelled with the chunk(s) that contain the answer. Then measure:</p>
 <ul>
 <li><b>Recall@k:</b> the share of questions where a correct chunk appears in the top k results. If recall@5 is 60%, four in ten questions never had a chance.</li>
-<li><b>Precision / MRR:</b> how high the right chunk ranks (MRR, mean reciprocal rank, rewards ranking it first).</li>
+<li><b>MRR (mean reciprocal rank):</b> how high the first correct chunk ranks. Score 1 if it is first, ½ if second, ⅓ if third, and average over all questions. (<b>Precision@k</b> is different: the share of the top k results that are relevant.)</li>
 </ul>
 <h3>Diagnose by layer</h3>
 <table class="tbl"><thead><tr><th>Symptom</th><th>Likely layer</th><th>Typical fix</th></tr></thead><tbody>
@@ -130,7 +130,7 @@ export const PART2: Module[] = [
     "properties": {"claim_id": {"type": "string", "description": "Claim ID like CLM-2026-00123"}},
     "required": ["claim_id"]
   }
-}]</code></pre>
+}]   # Anthropic's format; OpenAI's is similar but names the schema "parameters"</code></pre>
 <h3>The round trip</h3>
 <ol>
 <li>You send the user's message plus tool definitions.</li>
@@ -162,15 +162,23 @@ export const PART2: Module[] = [
         mins: 8,
         html: `
 <p>An <strong>agent</strong> is the tool round trip in a loop: the model keeps calling tools and reading results until it decides the task is done.</p>
-<pre><code>messages = [user_message]
-for step in range(MAX_STEPS):                    # always cap the loop
-    reply = call_model(SYSTEM, messages, tools=tools)
-    if reply.stop_reason != "tool_use":
-        return reply.text                        # finished
-    for call in reply.tool_calls:
-        result = run_tool_safely(call, user)     # validate, authorise, execute, catch errors
-        messages += [reply.as_message(), tool_result(call.id, result)]
-return "Sorry, I couldn't finish that. An agent will follow up."</code></pre>
+<pre><code># Sketch with the Anthropic SDK; helpers such as run_tool_safely are yours to write.
+def run_agent(client, user, question, MAX_STEPS=8):
+    messages = [{"role": "user", "content": question}]
+    for step in range(MAX_STEPS):                             # always cap the loop
+        reply = client.messages.create(model=MODEL_NAME, max_tokens=2048,
+                                       system=SYSTEM, tools=tools, messages=messages)
+        if reply.stop_reason != "tool_use":
+            return "".join(b.text for b in reply.content if b.type == "text")   # finished
+        messages.append({"role": "assistant", "content": reply.content})        # once per turn
+        results = []
+        for block in reply.content:
+            if block.type == "tool_use":
+                output = run_tool_safely(block.name, block.input, user)  # validate, authorise, run, catch errors
+                results.append({"type": "tool_result", "tool_use_id": block.id, "content": output})
+        messages.append({"role": "user", "content": results})          # all results in one message
+    return "Sorry, I couldn't finish that. An agent will follow up."</code></pre>
+<p>Two details trip people up: send the model's whole turn back once, then return <em>every</em> tool result together in the next message, each matched to its call's id.</p>
 <h3>Workflows before agents</h3>
 <p>Anthropic's guide <i>Building Effective Agents</i> (December 2024) recommends finding the simplest solution that works and adding agentic complexity only when needed. It describes workflow patterns where <b>your code</b> controls the path:</p>
 <table class="tbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody>
@@ -205,10 +213,11 @@ return "Sorry, I couldn't finish that. An agent will follow up."</code></pre>
 <li><b>MCP client:</b> lives inside the AI application and connects to servers.</li>
 <li><b>Transport:</b> local (standard input/output) or remote (over HTTP).</li>
 </ul>
-<pre><code># A tiny MCP server using the official Python SDK (FastMCP)
-from mcp.server.fastmcp import FastMCP
+<pre><code># A tiny MCP server using the official Python SDK, version 2
+# (in v1 this class was FastMCP, imported from mcp.server.fastmcp)
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("policypal")
+mcp = MCPServer("policypal")
 
 @mcp.tool()
 def hospital_in_network(hospital_name: str, city: str) -&gt; bool:

@@ -24,7 +24,7 @@ const PM: ExamQ[] = [
   { m: 'm4', q: 'Which element does NOT belong in a problem statement?', o: ['How often the problem occurs', 'The persona affected', 'The proposed feature design', 'The cost of the problem'], a: 2 },
   { m: 'm4', q: 'In B2B, the person who uses the product daily and the person who signs the purchase are usually:', o: ['The same person', 'User persona and buyer persona respectively', 'Both buyer personas', 'Competitors'], a: 1 },
   { m: 'm4', q: 'A use scenario primarily describes:', o: ['The steps of using the product', 'When and where the persona runs into the problem', 'The price', 'The release date'], a: 1 },
-  { m: 'm5', q: '20,000 target clinics, you can realistically reach 10%, annual price ₹12,000. Market potential per year is:', o: ['₹2.4 crore', '₹24 crore', '₹24 lakh', '₹2.4 lakh'], a: 0 },
+  { m: 'm5', q: '20,000 clinics have the problem, you can realistically win 10% of them, annual price ₹12,000. Market potential per year is:', o: ['₹2.4 crore', '₹24 crore', '₹24 lakh', '₹2.4 lakh'], a: 0 },
   { m: 'm5', q: 'Combining a strength with an external opportunity in a SWOT produces:', o: ['A risk', 'An offensive strategy', 'A weakness', 'A threat'], a: 1 },
   { m: 'm5', q: 'A business case for leadership should open with:', o: ['Company history', 'The decision needed and what it costs', 'Interview transcripts', 'Architecture diagrams'], a: 1 },
   { m: 'm6', q: 'Best rewrite of "search must be fast":', o: ['Search must be very fast', 'Search must be optimal', 'Search results appear within 1 second for up to 10,000 records', 'Search must be scalable'], a: 2 },

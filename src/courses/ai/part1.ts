@@ -35,7 +35,7 @@ export const PART1: Module[] = [
             ['A tool that drafts a reply to a customer complaint', 2, 'It creates new text, so it is generative AI.'],
             ['Email that learns which messages you mark as spam', 1, 'It learns from your examples and predicts spam or not.'],
             ['A tool that turns a meeting recording into written minutes', 2, 'It produces new text from the recording.'],
-            ['A payroll system that deducts 12% of basic pay for provident fund', 0, 'A fixed formula set by a person.'],
+            ['A payroll system that deducts 12% of basic pay and DA for provident fund', 0, 'A fixed formula set by a person.'],
           ],
         },
       },
@@ -54,7 +54,7 @@ export const PART1: Module[] = [
 <h3>Why the difference matters</h3>
 <p>Princeton researchers Arvind Narayanan and Sayash Kapoor make a sharp point in their book <i>AI Snake Oil</i> (2024): generative AI is a real, useful technology that is over-hyped, while many predictive AI products, especially ones that claim to predict human behaviour such as job performance or crime, do not work nearly as well as their sellers claim. Predicting the future of a person is hard, and the errors fall on real people.</p>
 <p>So treat the two differently. With generative AI, the risk sits in front of you: you can read the draft and fix it. With predictive AI, the risk is hidden in a score, so you must ask how it was tested.</p>
-<div class="note"><b>Most workplace "AI" today is generative</b>When your company buys Copilot, Gemini for Workspace or ChatGPT Enterprise, it is buying generative AI. Fraud scores, demand forecasts and lead scoring are predictive AI, and they have been around far longer.</div>
+<div class="note"><b>Most workplace "AI" today is generative</b>When your company buys Microsoft 365 Copilot, Gemini in Google Workspace or ChatGPT Enterprise, it is buying generative AI. Fraud scores, demand forecasts and lead scoring are predictive AI, and they have been around far longer.</div>
 <div class="case"><b>Kavya</b>A vendor pitches Kavya two tools in one week. One "predicts which claims are fraudulent". The other "drafts replies to customer emails". She now knows the first needs proof of tested accuracy on data like hers, and the second needs a person to check every draft until it earns trust.</div>
 <ul class="key"><li>Predictive AI outputs a score or label. Generative AI outputs content.</li><li>Predictive errors hide inside numbers; generative errors hide inside fluent text.</li><li>Be most sceptical of tools that claim to predict what people will do.</li></ul>`,
         exercise: {
@@ -87,7 +87,7 @@ export const PART1: Module[] = [
 <tr><td><b>Built-in feature</b></td><td>AI inside a tool you already use</td><td>A CRM that summarises a customer's history</td></tr>
 <tr><td><b>Agent</b></td><td>Takes a goal and works through several steps, using tools, with some independence</td><td>"Collect this week's open complaints, group them by cause and draft a report" (Module 5)</td></tr></tbody></table>
 <p>Most professionals today are at the first level. The fastest gains usually come from using the first two levels well, long before anyone needs an agent.</p>
-<div class="note"><b>A useful habit</b>For one week, note each time a tool you use does something "smart". Ask which kind it is and what would happen if it were wrong. You will start seeing both the opportunities and the risks.</div>
+<div class="note"><b>Built-in AI sees what you can see</b>Assistants built into office suites, such as Copilot in Microsoft 365, work with the files, emails and chats your account can open. If a salary sheet is shared with "everyone in the company", the assistant can surface it to anyone who asks. Tidy up sharing permissions before switching these tools on.</div>
 <div class="apply"><b>Try it at work</b><ol><li>For one week, note every time a tool you use does something smart. Label each: rules, prediction or generation.</li><li>For each, write what would happen if it were wrong.</li><li>Pick one predictive tool your company uses and find out how it was tested.</li></ol></div>
 <ul class="key"><li>AI is already in email, phones, maps, payments and meetings.</li><li>Three levels of help: assistant, built-in feature, agent.</li><li>Most value today comes from using assistants and built-in features well.</li></ul>`,
         exercise: {
@@ -158,7 +158,7 @@ export const PART1: Module[] = [
 <h3>Tokens</h3>
 <p>Models do not read words; they read <strong>tokens</strong>, small chunks of text. In English a token is roughly three-quarters of a word, so 1,000 words is about 1,300 tokens. Hindi, Marathi, Tamil and other Indian languages often take more tokens for the same meaning. Tokens matter because AI pricing for businesses is per token, and limits are set in tokens.</p>
 <h3>Context window</h3>
-<p>The <strong>context window</strong> is how much text the model can consider at once: your instructions, any documents you pasted, the conversation so far and its own reply. Current models range from tens of thousands of tokens to over a million. When a long chat goes past the limit, older parts drop out or get summarised, which is why a tool can "forget" what you said at the start.</p>
+<p>The <strong>context window</strong> is how much text the model can consider at once: your instructions, any documents you pasted, the conversation so far and its own reply. Current models range from tens of thousands of tokens to a million or more. Even within the window, models tend to pay less attention to details buried in the middle of a very long input. When a long chat goes past the limit, older parts drop out or get summarised, which is why a tool can "forget" what you said at the start.</p>
 <h3>Hallucinations</h3>
 <p>A <strong>hallucination</strong> is when the model states something false with full confidence: a made-up statistic, a court case that never happened, a book chapter that does not exist. It is not lying; it is producing plausible text, and plausible is not the same as true.</p>
 <table class="tbl"><thead><tr><th>Hallucination risk is higher when…</th><th>Lower when…</th></tr></thead><tbody>
@@ -198,7 +198,7 @@ export const PART1: Module[] = [
 <p>The same caution applies: a model can misread a number in a blurry photo or describe a chart wrongly. Check what matters.</p>
 <h3>Open versus closed models</h3>
 <table class="tbl"><thead><tr><th></th><th>Closed models</th><th>Open-weight models</th></tr></thead><tbody>
-<tr><td><b>Examples</b></td><td>OpenAI's GPT models, Google's Gemini, Anthropic's Claude</td><td>Meta's Llama, Mistral, DeepSeek, Alibaba's Qwen, Google's Gemma</td></tr>
+<tr><td><b>Examples</b></td><td>OpenAI's flagship GPT models, Google's Gemini, Anthropic's Claude</td><td>Meta's Llama, DeepSeek, Alibaba's Qwen, Google's Gemma, Mistral's open models, OpenAI's gpt-oss</td></tr>
 <tr><td><b>How you use it</b></td><td>Through the company's app or paid API</td><td>Download it and run it on your own servers or laptop, or use a hosted version</td></tr>
 <tr><td><b>Strengths</b></td><td>Usually the most capable; nothing to set up</td><td>Data can stay inside your company; can be customised; no per-use fee if you host it</td></tr>
 <tr><td><b>Trade-offs</b></td><td>Your data goes to the provider (check the contract); you depend on their pricing and changes</td><td>You need technical skill and hardware; you own the security and updates</td></tr></tbody></table>
@@ -245,7 +245,7 @@ export const PART1: Module[] = [
 <h3>Show, don't just tell</h3>
 <p>Giving examples is called <strong>few-shot prompting</strong> ("shots" are examples). It is the quickest way to get your company's tone, a specific format or a particular style of analysis. One good example often beats a paragraph of description.</p>
 <div class="note"><b>Ask it to ask you</b>For bigger tasks, end the prompt with: "Before you start, ask me up to three questions about anything that is unclear." You will often realise what you forgot to say.</div>
-<div class="case"><b>Kavya</b>Kavya's team writes around 60 complaint replies a week. She builds one reusable prompt with their tone rules, three excellent past replies and a checklist of must-haves. Drafts now need light edits instead of rewrites.</div>
+<div class="case"><b>Kavya</b>Kavya's team writes around 90 complaint replies a week. She builds one reusable prompt with their tone rules, three excellent past replies and a checklist of must-haves. Drafts now need light edits instead of rewrites.</div>
 <ul class="key"><li>Brief AI like a smart new joiner: task, context, constraints, format, examples.</li><li>Examples (few-shot) are the fastest route to your tone and format.</li><li>Ask the AI to ask you questions before big tasks.</li></ul>`,
         exercise: {
           type: 'choice',

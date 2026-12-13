@@ -87,7 +87,7 @@ export const PART3: Module[] = [
 <li><b>Regular reviews</b> with written notes.</li>
 <li><b>Clear consequences,</b> stated honestly and in line with company policy.</li>
 </ul>
-<p>Always involve HR before starting a formal plan. Company policy, your employment contracts and applicable labour laws set out what process must be followed.</p>
+<p>Always involve HR before starting a formal plan. In India, no law requires a PIP, but the process that must be followed comes from company policy, the person's appointment letter (which usually sets the notice period) and labour law. The four labour codes have applied since 21 November 2025, and staff classed as "workers" have extra protections against dismissal. Never decide an exit on your own; HR and, where needed, legal advice come first.</p>
 <h3>Fair performance reviews</h3>
 <p>Reviews feel unfair when they are based on memory and impressions. Common biases to guard against:</p>
 <table class="tbl"><thead><tr><th>Bias</th><th>What happens</th><th>Fix</th></tr></thead><tbody>
@@ -144,7 +144,7 @@ export const PART3: Module[] = [
 <li><b>"Culture fit" as "like me":</b> it quietly filters out different backgrounds. Look for "values fit" and what they would add.</li>
 <li><b>Brainteasers</b> ("how many golf balls fit in a plane?"): Google's own people-analytics team found they did not predict performance.</li>
 <li><b>Deciding in the first five minutes</b> and spending the rest confirming it.</li>
-<li><b>Illegal or inappropriate questions</b> about marriage plans, pregnancy, religion or caste. They are irrelevant to the job and expose the company to risk.</li>
+<li><b>Inappropriate questions</b> about marriage plans, pregnancy, religion or caste. They are irrelevant to the job, invite discrimination, and expose the company to legal and reputational risk.</li>
 </ul>
 <ul class="key"><li>Structured interviews predict performance far better than chats.</li><li>Same job-linked questions, scored on a scale, plus a work sample.</li><li>Avoid "like me" fit, brainteasers and personal questions.</li></ul>`,
         exercise: {

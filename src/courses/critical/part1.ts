@@ -138,7 +138,7 @@ export const PART1: Module[] = [
         title: 'Read laterally, like a fact-checker',
         mins: 7,
         html: `
-<p>Researchers at the Stanford History Education Group (Sam Wineburg and Sarah McGrew) compared how professional fact-checkers, historians and university students judged unfamiliar websites. The fact-checkers were faster and more accurate. Their secret: they barely read the site itself. They opened new tabs to see what <i>others</i> said about the source. This is <b>lateral reading</b>.</p>
+<p>Researchers at the Stanford History Education Group (Sam Wineburg and Sarah McGrew; the group is now the independent Digital Inquiry Group) compared how professional fact-checkers, historians and university students judged unfamiliar websites. The fact-checkers were faster and more accurate. Their secret: they barely read the site itself. They opened new tabs to see what <i>others</i> said about the source. This is <b>lateral reading</b>.</p>
 <h3>Vertical versus lateral</h3>
 <table class="tbl"><thead><tr><th>Vertical (weak)</th><th>Lateral (strong)</th></tr></thead><tbody>
 <tr><td>Read the "About us" page and judge the design</td><td>Search the organisation's name with words like "funding", "review" or "criticism"</td></tr>
@@ -223,7 +223,7 @@ export const PART1: Module[] = [
           buckets: ['Third factor', 'Reverse causation', 'Coincidence'],
           items: [
             ['Cities with more ice-cream sales have more drowning incidents', 0, 'Hot weather drives both.'],
-            ['Employees who attend more training get promoted more; HR concludes training causes promotion', 1, 'Ambitious, already-strong staff may seek out training.'],
+            ['Newly promoted managers are sent on leadership courses; HR sees that trained staff hold senior roles and concludes training causes promotion', 1, 'Promotion leads to the training, not the other way round.'],
             ['Fraud claims spiked in the month the office changed its logo', 2, 'No plausible mechanism.'],
           ],
         },

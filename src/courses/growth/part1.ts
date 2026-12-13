@@ -22,7 +22,7 @@ export const PART1: Module[] = [
 <tr><td>Where they gather</td><td>Designer communities on Instagram and LinkedIn, Behance</td><td>Instagram, YouTube reviews, beauty marketplaces</td></tr></tbody></table>
 <h3>Beachhead first</h3>
 <p>Geoffrey Moore's <i>Crossing the Chasm</i> (1991) argues that new products should win one narrow segment completely (a "beachhead") before expanding. A dominant position with 2,000 freelance designers beats a weak position spread thinly across all small businesses.</p>
-<div class="case"><b>Running case: Neha</b>Throughout this course you will follow Neha, who is launching TaxTidy, a GST invoicing and compliance app for Indian freelancers and small agencies (a made-up start-up, built from real situations). She has ₹25 lakh for the first year's growth and a working product. Her first instinct is to target "all small businesses in India".</div>
+<div class="case"><b>Running case: Neha</b>Throughout this course you will follow Neha, who is launching TaxTidy, a GST invoicing and compliance app for Indian freelancers and small agencies (a made-up start-up, built from real situations). She has ₹40 lakh for the first year's growth and a working product. Her first instinct is to target "all small businesses in India".</div>
 <ul class="key"><li>Define an ideal customer profile from your best customers.</li><li>Include who, situation, buying trigger and where they gather.</li><li>Win one narrow beachhead before expanding.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -38,7 +38,7 @@ export const PART1: Module[] = [
         title: 'Jobs to be done',
         mins: 7,
         html: `
-<p>Clayton Christensen and colleagues popularised a simple question: what <em>job</em> is the customer hiring your product to do? People do not want a quarter-inch drill; they want a quarter-inch hole, as marketing professor Theodore Levitt put it, and really they want the shelf on the wall.</p>
+<p>Clayton Christensen and colleagues popularised a simple question: what <em>job</em> is the customer hiring your product to do? People do not want a quarter-inch drill; they want a quarter-inch hole, in a line marketing professor Theodore Levitt made famous (and really they want the shelf on the wall).</p>
 <h3>Three layers of a job</h3>
 <table class="tbl"><thead><tr><th>Layer</th><th>TaxTidy example</th></tr></thead><tbody>
 <tr><td><b>Functional</b></td><td>Send GST-compliant invoices and file returns on time</td></tr>
@@ -144,6 +144,7 @@ export const PART1: Module[] = [
         html: `
 <p>A value proposition says, in one breath, who it is for, what it does and why it is better than the alternative.</p>
 <h3>A simple template</h3>
+<p>This is a version of the positioning statement from Moore's <i>Crossing the Chasm</i>:</p>
 <p><b>For</b> [target customer] <b>who</b> [need or trigger], <b>[product]</b> is a [category] <b>that</b> [key benefit]. <b>Unlike</b> [main alternative], it [key difference].</p>
 <p><i>For freelance designers who bill foreign clients, TaxTidy is a GST invoicing app that creates compliant invoices in one tap and reminds you before every filing. Unlike Excel templates, it never misses a required field.</i></p>
 <p>This is an internal statement. On your website it becomes a short headline and subheading.</p>
@@ -195,7 +196,7 @@ export const PART1: Module[] = [
           prompt: 'Messaging choices.',
           questions: [
             { q: 'Reviews repeatedly say "my CA kept asking me for the same documents every quarter". How should Neha use this?', o: ['Ignore it; it’s about CAs', 'Turn it into a message pillar, e.g. "Everything your CA needs, in one shareable folder"', 'Criticise CAs publicly', 'Use it only internally'], a: 1, w: 'Real pain, in the customer’s words, makes strong messaging.' },
-            { q: 'An AI tool writes the claim "trusted by 50,000 businesses". TaxTidy has 3,000 users. What now?', o: ['Publish it; AI wrote it', 'Remove or correct it: every claim must match real proof', 'Round it to 10,000', 'Add "approximately"'], a: 1, w: 'False claims damage trust and can breach consumer protection rules.' },
+            { q: 'An AI tool writes the claim "trusted by 50,000 businesses". TaxTidy has 300 users. What now?', o: ['Publish it; AI wrote it', 'Remove or correct it: every claim must match real proof', 'Round it to 10,000', 'Add "approximately"'], a: 1, w: 'False claims damage trust and can breach consumer protection rules.' },
           ],
         },
       },
@@ -224,7 +225,7 @@ export const PART1: Module[] = [
 <tr><td><b>Marketing-led</b></td><td>Content, ads and brand drive demand; buying is simple</td><td>Consumer brands, e-commerce</td><td>D2C skincare, food brands</td></tr></tbody></table>
 <p>Wes Bush's <i>Product-Led Growth</i> (2019) describes PLG: the product itself does much of the selling. The time it takes a new user to reach a first meaningful success, often called "time to value", becomes a core growth metric.</p>
 <h3>Match motion to price</h3>
-<p>A ₹799-a-month app cannot afford a salesperson visiting every customer: the cost of sale would exceed years of revenue. A ₹50-lakh hospital system cannot rely on self-serve sign-ups. Many companies blend: product-led for small customers, with a sales team for larger accounts ("product-led sales").</p>
+<p>A ₹799-a-month app (under ₹10,000 a year) cannot afford a salesperson visiting every customer: a few visits plus follow-up can swallow most of the first year's revenue. A ₹50-lakh hospital system cannot rely on self-serve sign-ups. Many companies blend: product-led for small customers, with a sales team for larger accounts ("product-led sales").</p>
 <ul class="key"><li>PLG: try, see value, upgrade; sales-led: high price, complex decisions; marketing-led: brand and content drive simple purchases.</li><li>Deal size decides what selling cost you can afford.</li><li>Blends are common: self-serve plus sales for big accounts.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -275,7 +276,7 @@ export const PART1: Module[] = [
         title: 'Launching to early adopters',
         mins: 7,
         html: `
-<p>Moore's technology adoption life cycle divides buyers into innovators, early adopters, early majority, late majority and laggards. The "chasm" is the gap between early adopters, who love new things, and the pragmatic early majority, who want proof, references and a complete solution.</p>
+<p>Moore's technology adoption life cycle, built on Everett Rogers's diffusion of innovations research, divides buyers into innovators, early adopters, early majority, late majority and laggards. The "chasm" is the gap between early adopters, who love new things, and the pragmatic early majority, who want proof, references and a complete solution.</p>
 <h3>Early adopters need</h3>
 <ul>
 <li>A real problem solved in a new way, and access to the founders.</li>

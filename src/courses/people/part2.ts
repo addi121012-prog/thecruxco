@@ -79,7 +79,7 @@ export const PART2: Module[] = [
         html: `
 <p>"Improve customer satisfaction" is a hope, not a goal. A goal people can act on tells them what to achieve, how it will be measured and by when.</p>
 <h3>SMART, used sensibly</h3>
-<p>The SMART test (popularised by George Doran in 1981) still works: <b>S</b>pecific, <b>M</b>easurable, <b>A</b>chievable, <b>R</b>elevant, <b>T</b>ime-bound.</p>
+<p>The SMART test still works. George Doran first set it out in 1981 (his letters stood for slightly different words); the version most used today is <b>S</b>pecific, <b>M</b>easurable, <b>A</b>chievable, <b>R</b>elevant, <b>T</b>ime-bound.</p>
 <table class="tbl"><thead><tr><th>Vague</th><th>Actionable</th></tr></thead><tbody>
 <tr><td>Improve customer satisfaction</td><td>Raise the average post-ticket rating from 4.1 to 4.4 by 31 March</td></tr>
 <tr><td>Be faster on tickets</td><td>Reply to 90% of priority tickets within 2 working hours this quarter</td></tr>
@@ -202,7 +202,7 @@ export const PART2: Module[] = [
 <li><b>Model it:</b> take your own leave, and do not send late-night messages that imply instant replies are expected.</li>
 <li><b>Point to support:</b> your company's employee assistance programme or HR, if available. You are a manager, not a counsellor.</li>
 </ol>
-<div class="note"><b>Know your limits</b>If someone mentions thoughts of self-harm or is in crisis, do not try to handle it alone. Involve HR and professional support immediately, and in an emergency, call local emergency services.</div>
+<div class="note"><b>Know your limits</b>If someone mentions thoughts of self-harm or is in crisis, do not try to handle it alone. Involve HR and professional support immediately. In India, the government's free Tele-MANAS mental health helpline is 14416; in an emergency, call 112.</div>
 <div class="apply"><b>Try it at work</b><ol><li>For each person, write down one thing you know motivates them. If you are not sure, ask in your next one-on-one: "What part of your work gives you the most energy?"</li><li>Give one specific, timely piece of recognition this week, in the form that person prefers.</li><li>Check your team's leave records: has anyone not taken leave for months? Talk to them.</li></ol></div>
 <ul class="key"><li>Burnout: exhaustion, cynicism, reduced effectiveness.</li><li>Watch for change from someone's normal.</li><li>Fix workload and priorities; point to professional support when needed.</li></ul>`,
         exercise: {
@@ -315,7 +315,7 @@ export const PART2: Module[] = [
 <li><b>Find the shared goal</b> (usually the customer or the team's target) and agree specific changes on both sides.</li>
 <li><b>Follow up</b> after a week or two to check it is holding.</li>
 </ol>
-<div class="note"><b>Know when it is not just conflict</b>Harassment, discrimination or bullying are not "personality clashes". In India, the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, known as the POSH Act, requires employers with 10 or more employees to set up an Internal Committee to handle complaints. As a manager, take any such complaint seriously, keep it confidential, and route it to the right channel straight away.</div>
+<div class="note"><b>Know when it is not just conflict</b>Harassment, discrimination or bullying are not "personality clashes". In India, the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, known as the POSH Act, requires every workplace with 10 or more employees to set up an Internal Committee (often called the ICC) to handle complaints; smaller workplaces are covered by a district-level Local Committee. As a manager, take any such complaint seriously, keep it confidential, and route it to the right channel straight away.</div>
 <div class="apply"><b>Try it at work</b><ol><li>At your next team meeting, ask "What am I missing?" before deciding anything, and go round the room so the quietest people speak.</li><li>Look at your recurring meetings: cut one, shorten one, or turn one into a written update.</li><li>If two people on your team are in quiet conflict, meet each separately this week.</li></ol></div>
 <ul class="key"><li>Encourage task conflict; resolve relationship conflict early.</li><li>Separately first, then together, with ground rules and a shared goal.</li><li>Harassment complaints go to the formal channel, such as the POSH Internal Committee.</li></ul>`,
         exercise: {

@@ -14,7 +14,7 @@ export const PART1: Module[] = [
 <p>Ask ten companies what a product manager does and you will get ten answers. Some PMs write specs all day, some run sprint meetings, some make sales decks. That confusion is the first thing to clear up, because a PM who does not know their job ends up doing everyone else's.</p>
 <p>Here is the one sentence to remember: <strong>a product manager makes sure the company builds something people want to buy, and that it reaches them.</strong> Everything else is detail.</p>
 <h3>Where the role came from</h3>
-<p>The role took shape at Procter &amp; Gamble in the 1930s. A product launch had missed its targets, and the post-mortem found the usual mess: nobody owned the customer's needs, priorities kept shifting, and each department pulled in its own direction. P&amp;G's fix was to make one person responsible for gathering what the market needed and coordinating everything the product required. It worked so well that every product got such an owner.</p>
+<p>The role took shape at Procter &amp; Gamble. In 1931 a young manager, Neil McElroy, was frustrated that P&amp;G's Camay soap was losing out, partly to P&amp;G's own Ivory, because nobody owned it end to end. His famous memo proposed one "brand man" per product, responsible for understanding the market and coordinating everything the product needed. It worked so well that every P&amp;G brand got such an owner, and the idea spread to the tech industry decades later.</p>
 <h3>The four core responsibilities</h3>
 <ol>
 <li><strong>Be the company's market expert.</strong> Know the customers, their problems, the competitors and the numbers better than anyone else in the building.</li>
@@ -24,9 +24,20 @@ export const PART1: Module[] = [
 </ol>
 <div class="note"><b>The real goal</b>Know the customer so well that the product fits them and almost sells itself. When a product fits, sales cycles get shorter, support tickets drop and marketing spends less to get the same result.</div>
 <h3>Why it matters to the business</h3>
-<p>Research on market-oriented companies (George S. Day's work is the best-known) found they are noticeably more profitable and faster than companies driven by internal opinion. The speed comes from fewer arguments: when decisions rest on customer evidence, meetings end sooner.</p>
+<p>Research on market orientation, notably by John Narver and Stanley Slater (1990) and by George S. Day, links a strong focus on customers and competitors to higher profitability. There is a practical benefit too: when decisions rest on customer evidence rather than opinion, arguments end sooner.</p>
 <div class="case"><b>Running case: ClinicEase</b>Throughout this course you will follow ClinicEase, a Pune start-up building appointment and queue software for small clinics. You are its first product manager. The founders have ideas, sales has requests, and the engineers are waiting to be told what to build. Your job is to bring market facts into that room.</div>
 <ul class="key"><li>A PM owns the question "will people want and buy this?"</li><li>Four duties: market expert, requirements, market message, team leadership.</li><li>Market facts end arguments faster than opinions do.</li></ul>`,
+        exercise: {
+          type: 'sort',
+          prompt: 'Which of the four core responsibilities is this ClinicEase task?',
+          buckets: ['Market expert', 'Prioritised requirements', 'Market message', 'Lead and own the outcome'],
+          items: [
+            ['Interview eight clinic receptionists about how they handle no-shows', 0, 'Building first-hand knowledge of customers and their problems.'],
+            ['Tell engineering that SMS reminders come before online payments, and why', 1, 'Turning market facts into an ordered list of what to build.'],
+            ['Write the one-line pitch the sales team uses: "Cut no-shows without extra calls"', 2, 'Giving sales and marketing the message in the customer’s language.'],
+            ['Get sales, support and engineering in a room to fix a launch blocker', 3, 'Bringing people together when something blocks success.'],
+          ],
+        },
       },
       {
         id: 'm1l2',
@@ -121,7 +132,7 @@ export const PART1: Module[] = [
 <tr><td><b>Potential customers</b></td><td>Have the problem, but nobody has solved it for them, or they do not know a solution exists</td><td>Revenue in the distant future</td><td>The problems your next product should solve</td></tr></tbody></table>
 <p>Potential customers are usually the largest group, and the least heard. Sales talks to evaluating and existing customers. Support talks to existing customers. Nobody in the company talks to potential customers unless the PM does.</p>
 <div class="note"><b>Rule of thumb</b>If you want to shape the company's future, talk to potential customers. If you want to know why deals are won or lost, talk to evaluating customers. If you want to grow revenue from your base, talk to existing customers.</div>
-<p>Winning a competitor's customer has a cost. Switching often means migrating data, retraining staff or breaking a contract, and you may have to pay for that. Mobile operators that cover porting costs are a familiar example. Always ask whether that money is better spent reaching potential customers.</p>
+<p>Winning a competitor's customer has a cost. Switching often means migrating data, retraining staff or breaking a contract, and you may have to pay for that. Software vendors offering free data migration from a rival's system are a familiar example. Always ask whether that money is better spent reaching potential customers.</p>
 <div class="case"><b>ClinicEase</b>Existing: 40 clinics using your pilot. Evaluating: 12 clinics that took a demo last month. Potential: thousands of single-doctor clinics in Pune that still use a paper register and a phone.</div>
 <ul class="key"><li>Existing, evaluating and potential customers each answer different questions.</li><li>Potential customers are your future revenue and are rarely heard.</li><li>Switching customers costs money. Weigh it against new demand.</li></ul>`,
         exercise: {
@@ -159,6 +170,14 @@ export const PART1: Module[] = [
 </ul>
 <div class="note"><b>Feedback channels are free research</b>When a customer takes the time to send feedback, call them back. Ask questions, do not sell, and thank them for criticism. They are already motivated to talk.</div>
 <ul class="key"><li>Existing-customer feedback alone leads to over-engineering.</li><li>Keep a grid of who you have interviewed and fill the gaps.</li><li>Every request goes into one funnel to be judged by the same rules.</li></ul>`,
+        exercise: {
+          type: 'choice',
+          prompt: 'Balance your sources.',
+          questions: [
+            { q: 'All 12 of ClinicEase’s feature requests this quarter came from its three largest existing clinics. What is the main risk?', o: ['None: paying customers know best', 'Over-engineering: the product fills with features for a few accounts while new customers see no extra value', 'The engineers will be bored', 'Support costs will fall'], a: 1, w: 'Existing customers are one corner of the market.' },
+            { q: 'Your interview grid shows 9 existing customers, 1 evaluating and 0 potential. Where should your next interviews come from?', o: ['More existing customers, they are easiest to reach', 'Recent demos and trials (evaluating) and clinics still on paper registers (potential)', 'Only the sales team', 'Competitors’ staff'], a: 1, w: 'Fill the gaps in the grid.' },
+          ],
+        },
       },
       {
         id: 'm2l3',
@@ -173,7 +192,7 @@ export const PART1: Module[] = [
 </ol>
 <p>The best evidence of a real problem is a <strong>workaround</strong>. If people use spreadsheets, sticky notes, extra staff or late nights to cope, the problem is real and they are already paying for it with effort.</p>
 <h3>Make the cost concrete</h3>
-<p>"Patients complain about waiting" is a complaint. "The receptionist spends about 2 hours a day on confirmation calls, and 1 in 5 booked patients still does not show up" is a problem you can price. If a clinic sees 40 patients a day at ₹500 a visit, eight no-shows lose ₹4,000 a day. A ₹1,500-a-month tool suddenly looks cheap.</p>
+<p>"Patients complain about waiting" is a complaint. "The receptionist spends about 2 hours a day on confirmation calls, and 1 in 5 booked patients still does not show up" is a problem you can price. If a clinic books 40 patients a day at ₹500 a visit, one in five not turning up means 8 no-shows and ₹4,000 lost every day. A ₹1,500-a-month tool suddenly looks cheap.</p>
 <div class="note"><b>Ask what bothers people, not what they want</b>People are good at describing their pain and bad at designing solutions. The often-quoted line "if I had asked people what they wanted, they would have said faster horses" makes the point: listen for the problem and leave the solution to your team.</div>
 <div class="case"><b>ClinicEase</b>Three candidate problems surfaced: no-shows, long waiting-room queues, and slow GST billing. No-shows came up in 9 of 10 interviews, cost real money every day, and clinics already pay staff to make reminder calls. That is your lead problem.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Name one existing, one evaluating and one potential customer for your product, real people if you can.</li><li>Write down three problems you believe they have, and mark which ones you have evidence for.</li><li>Find one workaround a customer already pays for in time or money.</li></ol></div>
@@ -207,7 +226,7 @@ export const PART1: Module[] = [
         html: `
 <p>The interview is the foundation of everything else in this course. Without it, every later decision rests on guesses, and guesses lead to long meetings.</p>
 <h3>How many?</h3>
-<p>Clear patterns usually appear after 6 to 10 well-chosen interviews per segment. UX research reaches the same conclusion: about five users reveal most usability issues. Interviews tell you <em>what</em> the problems are. Surveys, later, tell you <em>how common</em> they are.</p>
+<p>Clear patterns usually appear after 6 to 10 well-chosen interviews per segment. Usability research points the same way: Jakob Nielsen famously showed that testing with about five users uncovers most usability problems. Interviews tell you <em>what</em> the problems are. Surveys, later, tell you <em>how common</em> they are.</p>
 <h3>Set it up well</h3>
 <ul>
 <li><b>Introduce yourself as a product manager doing research.</b> Say plainly: "I'm not selling anything. I want to understand how you handle X." People open up when they know there is no pitch coming.</li>
@@ -219,6 +238,14 @@ export const PART1: Module[] = [
 <div class="note"><b>Make it a habit</b>Put a number of interviews into your quarterly goals, for example 12 a quarter. It keeps discovery from being squeezed out, and it gives you a reason to ask for a travel budget.</div>
 <div class="case"><b>ClinicEase plan</b>Segment: single-doctor clinics in Pune. Ten interviews: 4 potential (paper register), 3 evaluating (recent demos), 3 existing (pilot clinics). Two visits in person during morning OPD hours.</div>
 <ul class="key"><li>6 to 10 interviews per segment reveal the patterns.</li><li>Present yourself as a researcher, not a seller.</li><li>Observe the problem where it happens when you can.</li></ul>`,
+        exercise: {
+          type: 'choice',
+          prompt: 'Plan the interviews.',
+          questions: [
+            { q: 'The head of sales offers to join your first clinic interviews "to help close a deal". What should you do?', o: ['Agree, it saves time', 'Politely go without sales, because a salesperson turns research into a negotiation', 'Let sales run the interview', 'Cancel the interviews'], a: 1, w: 'Research works when there is no pitch coming.' },
+            { q: 'Which opening best sets up a research interview?', o: ['"Let me show you our new product."', '"I’m not selling anything. I want to understand how your clinic handles appointments today."', '"Would you buy an app for no-shows?"', '"Please fill in this 40-question survey."'], a: 1, w: 'Present yourself as a researcher, not a seller.' },
+          ],
+        },
       },
       {
         id: 'm3l2',
