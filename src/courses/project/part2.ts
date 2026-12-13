@@ -20,9 +20,9 @@ export const PART2: Module[] = [
 <tr><td><b>Finish-to-finish</b></td><td>B cannot finish until A finishes</td><td>Documentation finishes when configuration finishes</td></tr></tbody></table>
 <h3>Hard and soft logic</h3>
 <ul>
-<li><b>Mandatory:</b> physically or legally required. You cannot test data that has not been migrated.</li>
+<li><b>Mandatory:</b> built into the nature of the project's own work. You cannot verify data that has not been migrated.</li>
 <li><b>Discretionary:</b> a team preference. "We'd like the pilot to finish before training others." Useful to know, because these can be changed to save time.</li>
-<li><b>External:</b> depends on someone outside the project, like a vendor delivery. These carry the most risk.</li>
+<li><b>External:</b> depends on someone outside the project, like a vendor delivery or a regulator's approval. Such a link may also be unavoidable, but label it external first: you cannot control it, so it carries the most risk and needs a named contact and a chase date.</li>
 </ul>
 <h3>Milestones</h3>
 <p>A milestone is a significant point with zero duration: "Pilot branch live", "All data migrated". Leaders track milestones; teams track activities.</p>
@@ -161,12 +161,12 @@ export const PART2: Module[] = [
 <ul>
 <li><b>Schedule variance</b> SV = EV − PV (negative = behind). <b>SPI</b> = EV ÷ PV (below 1 = behind).</li>
 <li><b>Cost variance</b> CV = EV − AC (negative = over budget). <b>CPI</b> = EV ÷ AC (below 1 = over budget).</li>
-<li><b>Forecast:</b> if the cost trend continues, final cost ≈ total budget ÷ CPI.</li>
+<li><b>Forecast (estimate at completion, EAC):</b> if the cost trend continues, EAC = total budget (BAC) ÷ CPI. If the overrun was a one-off that will not recur, EAC = AC + (BAC − EV) instead. Report the first unless you can show why the trend has stopped.</li>
 </ul>
 <h3>Arjun's month 3</h3>
-<p>Budget ₹40 lakh. By now, 50% of the work should be done (PV = ₹20 lakh). Only 40% is done (EV = ₹16 lakh), and ₹22 lakh has been spent (AC). SPI = 0.8, CPI ≈ 0.73. The project is behind and over budget, and if nothing changes it will cost about ₹55 lakh. A plain "we're 55% spent" report would have hidden all of that.</p>
+<p>Take the configuration and data-migration work, budgeted at ₹40 lakh of the ₹1.2 crore. By now, 50% of it should be done (PV = ₹20 lakh). Only 40% is done (EV = ₹16 lakh), and ₹22 lakh has been spent (AC). SPI = 16 ÷ 20 = 0.8; CPI = 16 ÷ 22 ≈ 0.73. This work is behind and over budget, and if the trend continues it will cost about ₹40 lakh ÷ 0.73 ≈ ₹55 lakh. Even if the overrun never recurs, it will cost ₹22 + (40 − 16) = ₹46 lakh. A plain "we're 55% spent" report would have hidden all of that.</p>
 <div class="note"><b>Measure "done" strictly</b>EVM is only as honest as your % complete. Many teams use simple rules such as 0% until started, 50% once started, 100% only when accepted, to stop "90% done" tasks that never finish.</div>
-<ul class="key"><li>PV = planned work, EV = work done, AC = money spent.</li><li>SPI and CPI below 1 mean behind schedule and over budget.</li><li>Forecast final cost ≈ budget ÷ CPI; measure "done" strictly.</li></ul>`,
+<ul class="key"><li>PV = planned work, EV = work done, AC = money spent.</li><li>SPI and CPI below 1 mean behind schedule and over budget.</li><li>Forecast final cost (EAC) ≈ budget ÷ CPI; measure "done" strictly.</li></ul>`,
         exercise: {
           type: 'calc',
           id: 'evm',
@@ -185,7 +185,7 @@ export const PART2: Module[] = [
 <tr><td>Behind and over</td><td>Re-plan honestly: reduce scope to the Must-haves and agree a new baseline</td></tr></tbody></table>
 <h3>Re-baselining</h3>
 <p>If the original plan is no longer realistic, the sponsor can approve a new baseline. Do it openly and record why. Quietly moving the plan to match reality hides the history leaders need to learn from.</p>
-<div class="case"><b>Arjun</b>With SPI 0.8 and CPI 0.73, Arjun brings three options to the COO: (1) delay the last four branches by a month; (2) add ₹8 lakh for a second migration contractor; (3) drop the management dashboard to phase two. The COO picks a mix of 1 and 3. The decision and the new baseline are recorded.</div>
+<div class="case"><b>Arjun</b>With SPI 0.8 and CPI 0.73, Arjun brings three options to the COO: (1) delay the last four branches by two weeks; (2) add ₹8 lakh for a second migration contractor; (3) drop the management dashboard to phase two. The COO picks a mix of 1 and 3. The decision and the new baseline are recorded.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Build a simple time-phased budget for your project in a spreadsheet.</li><li>At your next checkpoint, calculate PV, EV and AC, then SPI and CPI, using a strict rule for % complete.</li><li>If either index is below 0.9, write three options for the sponsor.</li></ol></div>
 <ul class="key"><li>Bring options, not just bad news.</li><li>Schedule problems: fast-track, crash or move the date; cost problems: cut scope or add budget.</li><li>Re-baseline openly, with the reason recorded.</li></ul>`,
         exercise: {
@@ -248,20 +248,20 @@ export const PART2: Module[] = [
         title: 'Risk responses, and risks versus issues',
         mins: 7,
         html: `
-<h3>Four responses to threats</h3>
+<h3>Responses to threats</h3>
 <table class="tbl"><thead><tr><th>Response</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Avoid</b></td><td>Change the plan so the risk cannot happen</td><td>Don't go live in the week of the financial year-end</td></tr>
 <tr><td><b>Mitigate</b></td><td>Reduce the probability or the impact</td><td>Clean data in a trial run before the real migration</td></tr>
 <tr><td><b>Transfer</b></td><td>Shift the impact to someone else</td><td>A contract penalty if the vendor misses dates; insurance</td></tr>
 <tr><td><b>Accept</b></td><td>Do nothing now, but monitor (and perhaps set aside contingency)</td><td>Minor risk of a printer delay at one branch</td></tr></tbody></table>
-<p>Opportunities (good risks) have matching responses: exploit, enhance, share, accept.</p>
+<p>PMBOK adds a fifth, <b>escalate</b>: when a threat is outside the project's authority (for example, a company-wide hiring freeze), hand it to the person who owns it and confirm they have accepted it. Opportunities (good risks) have matching responses: exploit, enhance, share, accept and escalate.</p>
 <h3>Risk versus issue</h3>
 <ul>
 <li>A <b>risk</b> might happen. You plan responses in advance.</li>
 <li>An <b>issue</b> is happening now. You act on it immediately, and track it in an issue log with an owner and a due date.</li>
 </ul>
 <p>When a risk occurs, it becomes an issue. A good risk register means many of your issues arrive with a response already planned.</p>
-<ul class="key"><li>Threat responses: avoid, mitigate, transfer, accept.</li><li>A risk might happen; an issue is happening.</li><li>Good risk planning turns surprises into prepared responses.</li></ul>`,
+<ul class="key"><li>Threat responses: avoid, mitigate, transfer, accept, and escalate what is outside your authority.</li><li>A risk might happen; an issue is happening.</li><li>Good risk planning turns surprises into prepared responses.</li></ul>`,
         exercise: {
           type: 'sort',
           prompt: 'Which response is this?',

@@ -128,7 +128,7 @@ export const PART3: Module[] = [
 <tr><td><b>Implication</b></td><td>Explore the consequences of the problem</td><td>"What happened the last time a filing was missed?"</td></tr>
 <tr><td><b>Need-payoff</b></td><td>Let the buyer state the value of solving it</td><td>"If invoices and filings ran themselves, what would that free you to do?"</td></tr></tbody></table>
 <h3>Qualify honestly</h3>
-<p>Confirm early: is the problem real and costly, who decides and who pays, is there budget, and what is the timeline? Many teams use frameworks such as BANT (budget, authority, need, timing) or MEDDIC for larger deals. Disqualifying poor fits early saves everyone time.</p>
+<p>Confirm early: is the problem real and costly, who decides and who pays, is there budget, and what is the timeline? Many teams use frameworks such as BANT (budget, authority, need, timing) or, for larger deals, MEDDIC (metrics, economic buyer, decision criteria, decision process, identified pain, champion). Disqualifying poor fits early saves everyone time.</p>
 <div class="note"><b>Listen more than you pitch</b>A demo shown before you understand the problem is a guess. A demo shaped by what the buyer just told you is a solution.</div>
 <ul class="key"><li>SPIN: situation, problem, implication, need-payoff.</li><li>Qualify need, decision-maker, budget and timing early.</li><li>Understand first, then demo against their problem.</li></ul>`,
         exercise: {
@@ -165,7 +165,7 @@ export const PART3: Module[] = [
 </ul>
 <h3>Rules you must follow in India</h3>
 <ul>
-<li>Under the <b>DPDP Act</b>, personal data needs a lawful basis, and people can withdraw consent; do not buy or scrape contact lists.</li>
+<li>Under the <b>DPDP Act 2023</b> and DPDP Rules 2025, using someone's personal data for marketing needs their clear, informed consent, which they can withdraw as easily as they gave it. The duties are being phased in, with the core consent and notice rules due by May 2027 at the latest: build for them now, and do not buy or scrape contact lists.</li>
 <li>Promotional SMS and calls are governed by TRAI's rules on unsolicited commercial communication, including registration and do-not-disturb preferences.</li>
 <li>Mass, generic AI-written emails damage your sender reputation and brand. Fewer, relevant messages win.</li>
 </ul>

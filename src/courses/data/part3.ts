@@ -21,7 +21,7 @@ export const PART3: Module[] = [
 <li><b>Evidence</b> under each point: the charts and numbers.</li>
 </ol>
 <h3>Situation, complication, resolution</h3>
-<p>To open, Minto suggests a quick frame the audience already agrees with:</p>
+<p>To open, Minto suggests a short frame: a situation the audience already agrees with, the complication that changes it, and the question this raises, which your answer resolves. Many people shorten it to situation, complication, resolution (SCR):</p>
 <table class="tbl"><thead><tr><th>Part</th><th>Sana's version</th></tr></thead><tbody>
 <tr><td><b>Situation</b></td><td>Instagram is our biggest ad channel: ₹20 lakh a quarter.</td></tr>
 <tr><td><b>Complication</b></td><td>Its customers return 14% of orders, nearly double Google's 8%, so its profit per order is lower.</td></tr>
@@ -166,7 +166,7 @@ export const PART3: Module[] = [
 <li><b>Question every causal claim</b> using Module 7.</li>
 </ol>
 <h3>Data privacy</h3>
-<p>Customer data is personal data under India's Digital Personal Data Protection Act. Upload it only to tools your company has approved for that data. Often you can share just the column names and a few made-up sample rows, and get the formula or SQL you need without exposing real customers.</p>
+<p>Customer names, phone numbers and similar details are personal data under India's Digital Personal Data Protection Act, 2023, whose duties for companies are being phased in under rules notified in November 2025. Upload it only to tools your company has approved for that data. Often you can share just the column names and a few made-up sample rows, and get the formula or SQL you need without exposing real customers.</p>
 <div class="note"><b>You own the number</b>If it is on your slide, you are accountable for it, however it was produced.</div>
 <ul class="key"><li>AI can invent or miscalculate numbers confidently.</li><li>Reconcile a total, hand-check samples, re-run the method yourself.</li><li>Share only what approved tools are cleared to hold; use sample rows when you can.</li></ul>`,
         exercise: {
@@ -195,7 +195,7 @@ export const PART3: Module[] = [
 <tr><td>5. Show it</td><td>One message per chart; right chart type; declutter; highlight; takeaway title</td><td>5, 6</td></tr>
 <tr><td>6. Speed up with AI</td><td>Formulas, SQL, drafts, with verification at every step</td><td>8</td></tr>
 <tr><td>7. Close</td><td>A one-page recommendation and a clear decision request</td><td>7</td></tr></tbody></table>
-<div class="case"><b>Sana, six weeks later</b>The ₹5 lakh test ran. Google customers returned 7.5% of orders against Instagram's 13%, and profit per order held. Leadership moves the budget permanently and fixes the serum page. Sana's next request starts with "What decision are we making?" from her boss before she even asks.</div>
+<div class="case"><b>Sana, six weeks later</b>The ₹5 lakh test ran. Google customers returned 7.5% of orders against Instagram's 13%, and profit per order held. Leadership moves the budget permanently and fixes the serum page. Her boss's next request arrives with the decision already stated, before Sana even asks.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Ask an approved AI tool to write one formula or query you need this week, giving it the table structure but no real customer data.</li><li>Verify the result: reconcile a total and hand-check three rows.</li><li>Run the whole seven-step workflow on one real question and send the one-pager.</li></ol></div>
 <ul class="key"><li>Question → data → explore → story → show → close.</li><li>AI speeds every step; verification protects every step.</li><li>Good analysis ends in a decision, not a dashboard.</li></ul>`,
         exercise: {

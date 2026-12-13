@@ -55,7 +55,7 @@ export const PART2: Module[] = [
 </ul>
 <p>Only include what changes decisions. Shoe size and favourite film rarely do. Keep to five personas at most, or the team stops using them.</p>
 <h3>Design for the middle</h3>
-<p>Product debates are usually driven by two groups: beginners, who call support, and experts, who demand advanced features. But most users are in the middle: they get on with the product without calling anyone. Plotted, expertise follows a bell curve. Design for that middle, and make sure beginners are not stuck and experts are not blocked.</p>
+<p>Product debates are usually driven by two groups: beginners, who call support, and experts, who demand advanced features. But most users are in the middle: they get on with the product without calling anyone. Alan Cooper, in <i>About Face</i>, calls them "perpetual intermediates": plotted, expertise follows a bell curve. Design for that middle, and make sure beginners are not stuck and experts are not blocked.</p>
 <ul class="key"><li>Personas come from interviews, not imagination.</li><li>Separate users from buyers, especially in B2B.</li><li>Five personas at most. Design for normal users.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -63,7 +63,7 @@ export const PART2: Module[] = [
           buckets: ['Useful', 'Noise'],
           items: [
             ['Uses WhatsApp daily but has never used billing software', 0, 'Shows her expertise level, which shapes the design.'],
-            ['Handles 40 to 60 patients in a morning OPD', 0],
+            ['Handles 30 to 40 appointments a day, most in the morning OPD', 0],
             ['Favourite colour is blue', 1],
             ['Main goal: get through the morning rush without angry patients', 0],
             ['Owns a scooter', 1, 'Unless it affects how she works, leave it out.'],
@@ -129,12 +129,13 @@ export const PART2: Module[] = [
 <p>Classic segmentation splits people by age, city or company size. More useful for product work: split by <strong>problem</strong>. Clinics with a no-show problem behave alike whether they are in Pune or Patna. Then add the practical filters: who can you reach, who can pay, who buys the same way.</p>
 <h3>Size it bottom-up</h3>
 <p>Top-down numbers ("India's healthcare IT market is $X billion") impress nobody who has to sign a cheque. Build from the ground up:</p>
-<div class="note"><b>Market potential</b>Number of buyers who have the problem × share you can realistically reach × annual price = yearly revenue potential.</div>
+<div class="note"><b>Market potential</b>Number of buyers who have the problem × share you can realistically win × annual price = yearly revenue potential.</div>
 <ul>
-<li><b>TAM (total addressable market):</b> everyone who has the problem.</li>
-<li><b>SAM (serviceable available market):</b> the part your product and channels can actually serve.</li>
-<li><b>SOM (serviceable obtainable market):</b> what you can realistically win in the next few years.</li>
+<li><b>TAM (total addressable market):</b> everyone who has the problem × annual price.</li>
+<li><b>SAM (serviceable available market):</b> the part of TAM your product and channels can actually reach.</li>
+<li><b>SOM (serviceable obtainable market):</b> the share of SAM you can realistically win in the next few years. This is the number to plan with.</li>
 </ul>
+<p>Example: 40,000 clinics × ₹12,000 a year is a TAM of ₹48 crore. If you can reach 30% of them, SAM is ₹14.4 crore. If 1 in 10 of those buy, SOM is 1,200 clinics, or ₹1.44 crore a year.</p>
 <h3>Pick a target segment</h3>
 <p>Choose the segment with the best mix of size, urgency, willingness to pay and access. Then focus. A product that tries to serve every segment at once usually serves none of them well. You can expand once you lead the first one.</p>
 <div class="case"><b>ClinicEase</b>Start segment: single-doctor clinics in Maharashtra's top 10 cities. Interviews suggest most face no-shows. Try the calculator below with your own estimates.</div>
@@ -152,11 +153,12 @@ export const PART2: Module[] = [
 <h3>SWOT, used properly</h3>
 <p>A SWOT lists internal <b>Strengths</b> and <b>Weaknesses</b>, and external <b>Opportunities</b> and <b>Threats</b>. Its real value comes from combining them into strategies:</p>
 <ul>
-<li><b>S + O:</b> use a strength to grab an opportunity</li>
-<li><b>S + T:</b> use a strength to defend against a threat</li>
-<li><b>W + O:</b> fix a weakness so you can take an opportunity</li>
-<li><b>W + T:</b> limit exposure where you are weak and threatened</li>
+<li><b>S + O (offensive):</b> use a strength to grab an opportunity</li>
+<li><b>S + T (defensive):</b> use a strength to defend against a threat</li>
+<li><b>W + O (catch-up):</b> fix a weakness so you can take an opportunity</li>
+<li><b>W + T (damage limitation):</b> limit exposure where you are weak and threatened</li>
 </ul>
+<p>This combined grid is often called a TOWS matrix, after Heinz Weihrich's 1982 paper. Example: ClinicEase's Marathi and Hindi interface (strength) plus an association offering to promote useful tools (opportunity) gives an offensive strategy: launch through the association with regional-language demos.</p>
 <h3>Win/loss analysis</h3>
 <p>Why did you win or lose a deal? Ask sales and you will usually hear "our price was too high" for losses and "great selling" for wins. Neither helps. The PM should interview evaluating customers directly once the decision is final: what problem they were solving, which options they considered, what decided it, which materials helped. Start with won deals, because sales will share those contacts more willingly.</p>
 <ul class="key"><li>"Doing nothing" is often your toughest competitor.</li><li>Turn SWOT into strategies by combining quadrants.</li><li>Win/loss interviews are PM work, done after the decision.</li></ul>`,
@@ -183,8 +185,8 @@ export const PART2: Module[] = [
         html: `
 <h3>The market message</h3>
 <p>Positioning is the one idea you want buyers to remember. It should state the problem you solve, for whom, and why you are the better choice, in their words, not yours.</p>
-<div class="note"><b>Positioning template</b>For [target persona] who [problem], [product] is a [category] that [key benefit]. Unlike [main alternative], we [key difference].</div>
-<div class="case"><b>ClinicEase</b>For small clinics that lose money to no-shows, ClinicEase is an appointment assistant that confirms every visit on WhatsApp automatically. Unlike phone calls and a paper register, it frees up two hours of reception time a day and cuts no-shows by half.</div>
+<div class="note"><b>Positioning template</b> (adapted from Geoffrey Moore's <i>Crossing the Chasm</i>) For [target persona] who [problem], [product] is a [category] that [key benefit]. Unlike [main alternative], we [key difference].</div>
+<div class="case"><b>ClinicEase</b>For small clinics that lose money to no-shows, ClinicEase is an appointment assistant that confirms every visit on WhatsApp automatically. Unlike phone calls and a paper register, it frees up two hours of reception time a day and cut no-shows by 40% in pilot clinics.</div>
 <p>Notice: benefit first, numbers where possible, a clear alternative, no feature list.</p>
 <h3>The business case</h3>
 <p>Leadership and investors need a decision, not a data dump. A good business case pulls together everything from your strategic work:</p>
@@ -197,7 +199,7 @@ export const PART2: Module[] = [
 <li><b>Financials:</b> costs, revenue forecast, break-even</li>
 <li><b>Risks and how you will reduce them</b></li>
 </ol>
-<p>Many companies approve products in stages, called gates: idea → business case → build → launch. Each gate asks "do we still believe this?" Treat the business case as a living document. Update it as new market facts arrive instead of writing it once and filing it.</p>
+<p>Many companies approve products in stages separated by decision points called gates (Robert Cooper's Stage-Gate model is the best known): idea → business case → build → launch. Each gate asks "do we still believe this?" Treat the business case as a living document. Update it as new market facts arrive instead of writing it once and filing it.</p>
 <div class="apply"><b>Try it at work</b><ol><li>Estimate your market bottom-up: buyers with the problem × share you can reach × price per year.</li><li>Do a one-page SWOT for your product, then combine one strength with one opportunity into a strategy.</li><li>Write a one-line positioning statement that leads with the buyer's problem.</li></ol></div>
 <ul class="key"><li>Positioning is problem + persona + difference, in the buyer's language.</li><li>A business case ends in a clear decision request.</li><li>Keep it alive. Update it as facts change.</li></ul>`,
         exercise: {
@@ -269,9 +271,9 @@ export const PART2: Module[] = [
 <div class="note"><b>Priority</b>Number of reports × customer-type weight. Start with this simple formula. Add criteria such as effort or strategic fit only if you can score every item objectively.</div>
 <h3>Other methods you will hear about</h3>
 <ul>
-<li><b>RICE:</b> Reach × Impact × Confidence ÷ Effort. Good when effort varies a lot.</li>
-<li><b>MoSCoW:</b> Must, Should, Could, Won't. Quick for scoping a release, but easy to game.</li>
-<li><b>Kano:</b> basic expectations, performance features, delighters. Good for understanding what customers expect versus what wows them.</li>
+<li><b>RICE</b> (popularised by Intercom): Reach × Impact × Confidence ÷ Effort. Good when effort varies a lot.</li>
+<li><b>MoSCoW</b> (Dai Clegg): Must, Should, Could, Won't have this time. Quick for scoping a release, but easy to game, because everything becomes a Must.</li>
+<li><b>Kano</b> (Noriaki Kano): basic expectations, performance features, delighters. Good for understanding what customers take for granted versus what wows them.</li>
 </ul>
 <p>The method matters less than this: record every request, score them all the same way, and show the list. When sales asks why their feature is not in, you can show how many higher-scoring problems are ahead of it.</p>
 <ul class="key"><li>Count reports, then weight by customer type.</li><li>Keep contractual overrides rare.</li><li>A visible, consistent method ends shouting matches.</li></ul>`,

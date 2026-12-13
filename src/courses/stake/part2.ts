@@ -24,7 +24,7 @@ export const PART2: Module[] = [
 <h3>Results, not activities</h3>
 <table class="tbl"><thead><tr><th>Activity (weak)</th><th>Result (strong)</th></tr></thead><tbody>
 <tr><td>"Held 6 training sessions"</td><td>"42 of 50 dispatchers trained and using the tool daily"</td></tr>
-<tr><td>"Worked on the vendor integration"</td><td>"Integration tested in Ambattur; live data flows from 1 Feb"</td></tr></tbody></table>
+<tr><td>"Worked on the vendor integration"</td><td>"Integration tested end to end in Ambattur; 3 of 5 data feeds live"</td></tr></tbody></table>
 <h3>Honest RAG</h3>
 <p>Agree what red, amber and green mean before the first update, for example: <b>green</b> on track; <b>amber</b> at risk but recoverable by the team; <b>red</b> needs leadership action. Then report honestly. An amber reported early is a non-event; a red that appears suddenly after months of green damages trust.</p>
 <ul class="key"><li>Status line, progress, numbers, risks, help needed.</li><li>Report results, not activities.</li><li>Define RAG upfront and report honestly and early.</li></ul>`,
@@ -57,7 +57,7 @@ export const PART2: Module[] = [
 <ul>
 <li>A line chart for a metric over time, with the target as a dotted line.</li>
 <li>A bar chart to compare pilot and non-pilot sites.</li>
-<li>A title that states the message: "Pilot warehouses now deliver on time 3 points more often than others".</li>
+<li>A title that states the message: "Pilot warehouses are now 3 points ahead of other sites on on-time delivery".</li>
 </ul>
 <h3>Be precise about percentages</h3>
 <p>From 87% to 91% is a rise of <b>4 percentage points</b>, or about 4.6% in relative terms. Say which you mean; mixing them up is a common credibility slip.</p>
@@ -80,7 +80,7 @@ export const PART2: Module[] = [
 <h3>A bad-news structure</h3>
 <ol>
 <li><b>Say it plainly and early:</b> "The vendor integration will be two weeks late."</li>
-<li><b>Impact:</b> "This moves pilot results from 15 March to 29 March. Budget is unaffected."</li>
+<li><b>Impact:</b> "This moves pilot results from 31 March to 14 April. Budget is unaffected."</li>
 <li><b>Cause, briefly,</b> without blaming: "The vendor underestimated the work to connect to our order system."</li>
 <li><b>What you are doing:</b> "We have agreed daily check-ins and a penalty clause applies."</li>
 <li><b>Options or decisions needed,</b> if any.</li>
@@ -97,7 +97,7 @@ export const PART2: Module[] = [
           type: 'choice',
           prompt: 'Deliver it well.',
           questions: [
-            { q: 'Which opening is best for bad news?', o: ['"Just a small hiccup, nothing to worry about…"', '"The vendor integration will be two weeks late. Pilot results move to 29 March; budget is unaffected."', '"The vendor messed up badly again."', 'Mention it at the end of a long update'], a: 1, w: 'Plain, early, with the impact.' },
+            { q: 'Which opening is best for bad news?', o: ['"Just a small hiccup, nothing to worry about…"', '"The vendor integration will be two weeks late. Pilot results move to 14 April; budget is unaffected."', '"The vendor messed up badly again."', 'Mention it at the end of a long update'], a: 1, w: 'Plain, early, with the impact.' },
             { q: 'When should Farah tell the COO about a likely delay?', o: ['After it happens', 'As soon as it is likely, with impact and actions', 'Only if asked', 'At the quarterly review'], a: 1, w: 'Early warning gives leaders time to help.' },
           ],
         },
@@ -210,7 +210,7 @@ export const PART2: Module[] = [
           prompt: 'Handle the question.',
           questions: [
             { q: 'The CEO asks for the projected savings in the Coimbatore warehouse. Farah doesn’t have it. Best response?', o: ['Guess a number confidently', '"I don’t have the Coimbatore figure with me; I’ll send it by 5 pm today."', 'Change the subject', '"It’s probably similar to the others."'], a: 1, w: 'Honest and specific beats a confident guess.' },
-            { q: 'The COO says sharply, "This will wreck our festive season." What is the best reply?', o: ['"No it won’t."', '"That’s a fair concern. That’s why the pilot runs in February and March, outside peak, with a manual fallback. Does that address it?"', 'Stay silent', '"Let’s take it offline" and never follow up'], a: 1, w: 'Acknowledge, answer the real concern, check.' },
+            { q: 'The COO says sharply, "This will wreck our festive season." What is the best reply?', o: ['"No it won’t."', '"That’s a fair concern. That’s why the pilot runs from January to March, well outside peak, with a manual fallback. Does that address it?"', 'Stay silent', '"Let’s take it offline" and never follow up'], a: 1, w: 'Acknowledge, answer the real concern, check.' },
           ],
         },
       },
@@ -294,7 +294,7 @@ export const PART2: Module[] = [
 <h3>Saying no to senior people</h3>
 <p>When a senior leader asks for something that would harm the project, "no" is rarely the best word. Show the trade-off and let them choose:</p>
 <ul>
-<li>"We can add the two new warehouses to the pilot. It would move results to May and add ₹15 lakh. Or we keep the pilot as planned and add them in phase two. Which would you prefer?"</li>
+<li>"We can add the three new warehouses to the pilot. It would push results back two months and add ₹15 lakh. Or we keep the pilot as planned and add them in phase two. Which would you prefer?"</li>
 <li>"I want to make this work. To do it by Friday, I'd need to stop the vendor review. Is that the right priority?"</li>
 </ul>
 <h3>Managing up</h3>
@@ -312,7 +312,7 @@ export const PART2: Module[] = [
           type: 'choice',
           prompt: 'Respond upwards.',
           questions: [
-            { q: 'The CEO asks to add three more warehouses to the pilot "this month". It would delay results by two months. Best reply?', o: ['"No, that’s impossible."', '"We can. It moves results to May and adds ₹15 lakh. Or we add them in phase two and keep results in March. Which would you prefer?"', '"Sure!" and quietly miss the date', 'Ask the COO to say no for you'], a: 1, w: 'Show the trade-off; let the leader choose.' },
+            { q: 'The CEO asks to add three more warehouses to the pilot "this month". It would delay results by two months. Best reply?', o: ['"No, that’s impossible."', '"We can. It pushes results back two months and adds ₹15 lakh. Or we add them in phase two and keep results on schedule. Which would you prefer?"', '"Sure!" and quietly miss the date', 'Ask the COO to say no for you'], a: 1, w: 'Show the trade-off; let the leader choose.' },
             { q: 'Farah’s manager hears from the CFO that the pilot is over budget, before Farah has told her. What went wrong?', o: ['Nothing', 'Farah broke the "no surprises" rule: bad news should reach her manager from her first', 'The CFO overstepped', 'The budget was wrong'], a: 1, w: 'Your manager should never be surprised about your work.' },
           ],
         },

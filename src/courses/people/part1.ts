@@ -290,7 +290,7 @@ export const PART1: Module[] = [
           buckets: ['Radical Candor', 'Ruinous Empathy', 'Obnoxious Aggression', 'Manipulative Insincerity'],
           items: [
             ['Tells a team member privately that their presentation lost the client’s attention, shows two fixes, and offers to rehearse with them', 0, 'Direct about the problem, and clearly invested in their success.'],
-            ['Rates someone "meets expectations" all year, then tells HR they should be let go', 1, 'Avoided honesty to be kind, so the person never had a chance to fix things.'],
+            ['Never mentions a team member’s repeated errors because she does not want to upset him, so he is shocked by his low year-end rating', 1, 'Avoided honesty to be kind, so the person never had a chance to fix things.'],
             ['Says "Who wrote this nonsense?" in the team meeting', 2, 'A challenge with no care, delivered in public.'],
             ['Praises a colleague’s idea in the meeting, then mocks it to others afterwards', 3, 'Neither honest nor caring.'],
           ],

@@ -44,7 +44,7 @@ export const PART1: Module[] = [
         mins: 8,
         html: `
 <h3>The power-interest grid</h3>
-<p>Aubrey Mendelow's grid (1991) is the most widely used mapping tool:</p>
+<p>The power-interest grid, which grew out of Aubrey Mendelow's stakeholder-mapping work (first presented in 1981, often cited as 1991), is the most widely used mapping tool. The quadrant labels below are the ones most textbooks now use:</p>
 <table class="tbl"><thead><tr><th></th><th>Low interest</th><th>High interest</th></tr></thead><tbody>
 <tr><td><b>High power</b></td><td><b>Keep satisfied:</b> concise updates, consult on what affects them, no surprises</td><td><b>Manage closely:</b> involve in shaping the proposal and key decisions</td></tr>
 <tr><td><b>Low power</b></td><td><b>Monitor:</b> light updates</td><td><b>Keep informed:</b> regular updates, listen, use their insight</td></tr></tbody></table>
@@ -118,6 +118,8 @@ export const PART1: Module[] = [
 <tr><td>What do they need to say yes?</td><td>Clear numbers, phased spend</td><td>A pilot outside peak season</td><td>Training and a fallback</td></tr></tbody></table>
 <h3>Shape the proposal, not just the pitch</h3>
 <p>Good stakeholder work changes the proposal itself. Phasing the spend, starting with a pilot, or adding a fallback can turn sceptics into supporters before anyone has seen a slide.</p>
+<h3>Influence is an exchange</h3>
+<p>Allan Cohen and David Bradford's <i>Influence Without Authority</i> (1990) treats influence as trade: find the "currencies" each person values (resources, recognition, less risk, less work, a good relationship) and offer them in return for support. The last row of the table is where you find those currencies.</p>
 <ul class="key"><li>Know what each stakeholder is measured on, could gain and fears.</li><li>Find what they need in order to say yes.</li><li>Change the proposal to meet real concerns.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -253,7 +255,7 @@ export const PART1: Module[] = [
           type: 'choice',
           prompt: 'Improve the summary.',
           questions: [
-            { q: 'Which first line of an executive summary is best?', o: ['"This document provides an overview of our logistics journey."', '"We request approval for a ₹40 lakh, 12-week route-planning pilot in two warehouses, starting 1 March."', '"Background: in 2019 we opened our first warehouse…"', '"Please read the attached 30 slides."'], a: 1, w: 'The ask, the amount, the scope and the date, immediately.' },
+            { q: 'Which first line of an executive summary is best?', o: ['"This document provides an overview of our logistics journey."', '"We request approval for a ₹40 lakh, 12-week route-planning pilot in two warehouses, starting 5 January."', '"Background: in 2019 we opened our first warehouse…"', '"Please read the attached 30 slides."'], a: 1, w: 'The ask, the amount, the scope and the date, immediately.' },
             { q: 'The vendor claims 15% fuel savings; Farah’s own analysis suggests 8%. What should the summary use?', o: ['15%, it’s more exciting', 'The 8% base case, noting the vendor’s higher claim', 'An average of 11.5%', 'No number'], a: 1, w: 'Conservative, transparent numbers build credibility.' },
           ],
         },
@@ -282,7 +284,7 @@ export const PART1: Module[] = [
           prompt: 'Keep in the executive summary, or move to the appendix?',
           buckets: ['Keep in summary', 'Move to appendix'],
           items: [
-            ['The ₹40 lakh ask and the 1 March start', 0, 'The decision itself.'],
+            ['The ₹40 lakh ask and the 5 January start', 0, 'The decision itself.'],
             ['A detailed table of fuel prices by month for three years', 1, 'Supporting detail for those who want it.'],
             ['The main risk (peak-season disruption) and how the pilot timing avoids it', 0, 'Leaders need the key risk and mitigation.'],
             ['The vendor’s full technical architecture', 1, 'Detail for IT reviewers.'],
@@ -293,7 +295,7 @@ export const PART1: Module[] = [
     checkpoint: [
       { q: 'In the Pyramid Principle, what comes first?', o: ['Background', 'The governing thought: your answer or recommendation', 'Methodology', 'Appendix'], a: 1, w: 'Answer first.' },
       { q: 'SCQA stands for:', o: ['Scope, Cost, Quality, Approval', 'Situation, Complication, Question, Answer', 'Summary, Context, Questions, Actions', 'Strategy, Change, Quality, Audit'], a: 1, w: 'Minto’s opening structure.' },
-      { q: 'Which number is best for an executive summary?', o: ['₹2,41,37,500', '₹2.4 crore, compared with this year’s ₹2.9 crore fuel overspend', '"A lot"', 'Only in the attachment'], a: 1, w: 'Rounded and in context.' },
+      { q: 'Which number is best for an executive summary?', o: ['₹2,41,37,500', '₹2.4 crore, against ₹2.9 crore of extra fuel spend this year', '"A lot"', 'Only in the attachment'], a: 1, w: 'Rounded and in context.' },
       { q: 'When using AI to shorten an executive summary, you must check:', o: ['The font', 'That no number, caveat or commitment was changed or dropped', 'Word count only', 'Nothing'], a: 1, w: 'Accuracy remains your responsibility.' },
     ],
   },

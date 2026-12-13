@@ -87,11 +87,11 @@ export const PART3: Module[] = [
         html: `
 <p>Studies of new products often find that more than half fail. Three cheap tools cut that risk at different stages.</p>
 <h3>Pretotype: should this exist at all?</h3>
-<p>A pretotype fakes the product in the simplest possible way to test whether people would actually use it. The famous example: before building the Palm Pilot, its inventor carried a block of wood the size of the device, with a paper "screen", and pretended to use it for weeks. Modern versions: a landing page with a "Join waitlist" button, a WhatsApp number answered by a human, a spreadsheet behind a form.</p>
+<p>A pretotype (a term coined by Alberto Savoia at Google) fakes the product in the simplest possible way to test whether people would actually use it. The famous example: before building the Palm Pilot, its inventor Jeff Hawkins carried a block of wood the size of the device, with a paper "screen", and pretended to use it for weeks. Modern versions: a landing page with a "Join waitlist" button, a WhatsApp number answered by a human, a spreadsheet behind a form.</p>
 <h3>Prototype: does this design work?</h3>
 <p>A prototype tests how the product should work. Types range from clickable mock-ups (design and usability), to models with the right dimensions, to working functional prototypes, to near-final versions. In software, mock-ups owned by the designer, tested with real personas, catch most usability problems before any code is written. Watch out: prototypes cost time and can tempt teams to skip proper requirements.</p>
 <h3>MVP: will people pay and keep using it?</h3>
-<p>A minimum viable product is the smallest real product that solves the core problem well enough to be used and paid for. "Minimum" means narrow, not poor: one complete work package, done properly.</p>
+<p>A minimum viable product, the idea popularised by Eric Ries in <i>The Lean Startup</i>, is the smallest real product that solves the core problem well enough to be used and paid for. "Minimum" means narrow, not poor: one complete work package, done properly.</p>
 <div class="case"><b>ClinicEase</b>Pretotype: you confirmed appointments by hand from a shared WhatsApp number for 5 clinics for two weeks. No-shows dropped by 40%, so demand is real. Prototype: Figma screens tested with 6 receptionists. MVP: automated confirmations for one clinic type.</div>
 <h3>Reviews and release</h3>
 <p>Run regular status reviews with the technical team. Are we within plan? Are the required standards met? Has QA tested every scenario? How are customer tests going? Before release, the product owner gives final approval once each persona's problems are solved, the packages are complete and tests pass. Afterwards, hold a retrospective: what went well, what got in the way, what we will change.</p>
@@ -193,7 +193,7 @@ export const PART3: Module[] = [
         title: 'Marketing efficiency and sales enablement',
         mins: 10,
         html: `
-<p>"Half the money I spend on advertising is wasted. The trouble is I don't know which half." The quote is old, and still true in many companies. You fix it by measuring the funnel.</p>
+<p>"Half the money I spend on advertising is wasted. The trouble is I don't know which half." The line is usually credited to the retailer John Wanamaker, and it is still true in many companies. You fix it by measuring the funnel.</p>
 <h3>The funnel</h3>
 <p>Whole market → target segment → people reached by an activity → leads → marketing-qualified leads (showed real interest) → sales-qualified leads (ready to talk to sales) → customers.</p>
 <ul>
@@ -235,10 +235,10 @@ export const PART3: Module[] = [
         html: `
 <p>Once the product is live, metrics tell you whether it is actually solving the problem, and whether the business works.</p>
 <h3>North Star metric</h3>
-<p>One metric that captures the value customers get, which grows when the business grows. For a food delivery app: orders delivered on time. For ClinicEase: <b>appointments confirmed per week</b>. Every confirmed appointment is a patient who turns up and a receptionist spared a call.</p>
+<p>One metric that captures the value customers get, which grows when the business grows. For a food delivery app: orders delivered on time. For ClinicEase: <b>appointments confirmed per week</b>. Every confirmed appointment is a patient far more likely to turn up and a receptionist spared a call.</p>
 <h3>Input metrics</h3>
 <p>The North Star moves because of things you can influence directly: clinics activated, patients reminded per clinic, confirmation reply rate. Teams work on input metrics. The North Star tells you if it is working.</p>
-<h3>The customer lifecycle (AARRR)</h3>
+<h3>The customer lifecycle (AARRR, Dave McClure's "pirate metrics")</h3>
 <ul>
 <li><b>Acquisition:</b> how people find you (visits, sign-ups)</li>
 <li><b>Activation:</b> first real value (first reminders sent within 3 days)</li>
@@ -246,7 +246,7 @@ export const PART3: Module[] = [
 <li><b>Revenue:</b> paid conversion, average revenue per clinic</li>
 <li><b>Referral:</b> do they bring others?</li></ul>
 <h3>Vanity vs actionable</h3>
-<p>Vanity metrics rise whatever happens: total downloads, cumulative sign-ups, page views. They feel good and change no decision. Actionable metrics are rates and cohorts tied to behaviour: 30-day retention, activation rate, repeat use. Ask of every metric: <i>if this moved, what would we do differently?</i></p>
+<p>Eric Ries separates vanity metrics from actionable ones. Vanity metrics rise whatever happens: total downloads, cumulative sign-ups, page views. They feel good and change no decision. Actionable metrics are rates and cohorts tied to behaviour: 30-day retention, activation rate, repeat use. Ask of every metric: <i>if this moved, what would we do differently?</i></p>
 <ul class="key"><li>One North Star that reflects customer value.</li><li>Teams move input metrics.</li><li>Prefer rates and cohorts over totals.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -275,7 +275,7 @@ export const PART3: Module[] = [
 <div class="note"><b>Rules of thumb</b>An LTV:CAC ratio of about 3:1 or better, and a payback period under 12 months, are common healthy targets for subscription products. They are benchmarks, not laws.</div>
 <h3>Which lever to pull</h3>
 <ul>
-<li>LTV too low? Reduce churn (better onboarding, solve the next problem), raise prices, or cut cost to serve.</li>
+<li>LTV too low? Reduce churn (better onboarding, solve the next problem), raise prices, or cut cost to serve. Churn is usually the strongest lever: cutting monthly churn from 4% to 2% doubles average lifetime from 25 to 50 months, and so doubles LTV.</li>
 <li>CAC too high? Shift spend to efficient channels, use referrals, shorten the sales cycle.</li></ul>
 <p>Bring these numbers together with your marketing indicators in one product profitability view. Review it monthly. It is how you steer the product, and how you justify the next investment.</p>
 <ul class="key"><li>LTV ≈ ARPU × margin ÷ churn.</li><li>Aim for LTV:CAC of 3:1 or better.</li><li>Churn is usually the biggest lever.</li></ul>`,

@@ -25,16 +25,20 @@ export const PART1: Module[] = [
 import anthropic
 
 client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+MODEL_NAME = "claude-sonnet-5-5"   # a current model id (Dec 2026); check the provider's models page
 
 response = client.messages.create(
-    model=MODEL_NAME,          # e.g. a current model id from the provider's docs
-    max_tokens=400,
+    model=MODEL_NAME,
+    max_tokens=1024,
     system="You answer questions about health insurance policies in plain English.",
     messages=[
         {"role": "user", "content": "What is a waiting period?"}
     ],
 )
-print(response.content[0].text)</code></pre>
+# The reply is a list of content blocks; models that think first may put a
+# thinking block before the text, so keep only the text blocks.
+print("".join(b.text for b in response.content if b.type == "text"))
+print(response.stop_reason, response.usage.input_tokens, response.usage.output_tokens)</code></pre>
 <h3>The model has no memory</h3>
 <p>The API is stateless: each request stands alone. To hold a conversation, your app sends the earlier messages again every time. That is why long chats get slower and more expensive: you pay for the whole history on every turn.</p>
 <div class="case"><b>Running case: Vikram</b>Throughout this course you will follow Vikram, a backend developer at a Bengaluru insurance start-up (a made-up company, built from real situations). He has been asked to build "PolicyPal", an assistant that answers customers' questions about their health policies from the company's own documents, and later checks claim status for them. You will build it with him, step by step.</div>
@@ -56,17 +60,17 @@ print(response.content[0].text)</code></pre>
 <table class="tbl"><thead><tr><th>Parameter</th><th>What it does</th><th>Practical advice</th></tr></thead><tbody>
 <tr><td><b>model</b></td><td>Which model answers</td><td>Larger models are smarter but slower and dearer. Start with a capable model, then test whether a smaller one is good enough</td></tr>
 <tr><td><b>max_tokens</b></td><td>The cap on the length of the reply</td><td>Set it to what the task needs. It limits cost and runaway answers; too low cuts replies off mid-sentence</td></tr>
-<tr><td><b>temperature</b></td><td>How much randomness in word choice</td><td>Lower (around 0 to 0.3) for factual, consistent tasks; higher for brainstorming. Some newer reasoning models fix or ignore it</td></tr>
+<tr><td><b>temperature</b></td><td>How much randomness in word choice</td><td>Lower (around 0 to 0.3) for factual, consistent tasks; higher for brainstorming. Many current reasoning models, including Anthropic's latest Claude models and OpenAI's reasoning models, reject it or allow only the default, so check before sending it. On those, get consistency from clear instructions, examples and structured output</td></tr>
 <tr><td><b>stop sequences</b></td><td>Text that ends generation</td><td>Useful for structured formats</td></tr>
 <tr><td><b>stream</b></td><td>Send the reply piece by piece as it is generated</td><td>Use in chat interfaces so users see text appear immediately</td></tr></tbody></table>
 <h3>Tokens, again</h3>
-<p>You pay per token, separately for input and output, and output tokens usually cost several times more than input tokens. In English a token is about three-quarters of a word. Every request also has a <b>context window</b> limit: input plus output must fit.</p>
+<p>You pay per token, separately for input and output, and output tokens usually cost several times more than input tokens. In English a token is very roughly half to three-quarters of a word, depending on the model's tokenizer; Hindi and other Indian languages usually need more tokens for the same text. Every request also has a <b>context window</b> limit: input plus output must fit.</p>
 <h3>Check why it stopped</h3>
 <p>Responses report a stop reason, such as finishing naturally or hitting <code>max_tokens</code>. Log it. If many replies stop at the token cap, your answers are being cut off.</p>
-<ul class="key"><li>Choose the smallest model that does the job well, after testing.</li><li>Set max_tokens and low temperature for factual tasks.</li><li>Stream in chat UIs; log the stop reason.</li></ul>`,
+<ul class="key"><li>Choose the smallest model that does the job well, after testing.</li><li>Set max_tokens; use low temperature for factual tasks where the model accepts it.</li><li>Stream in chat UIs; log the stop reason.</li></ul>`,
         exercise: {
           type: 'sort',
-          prompt: 'Low temperature or higher temperature?',
+          prompt: 'On a model that accepts temperature: low or higher?',
           buckets: ['Low temperature', 'Higher temperature'],
           items: [
             ['Extracting the policy number and claim amount from an email', 0, 'You want the same, exact answer every time.'],
@@ -113,7 +117,7 @@ print(response.content[0].text)</code></pre>
     checkpoint: [
       { q: 'Which role holds standing rules for the whole conversation?', o: ['user', 'assistant', 'system', 'tool'], a: 2, w: 'System prompts set behaviour across turns.' },
       { q: 'Why do long conversations cost more per turn?', o: ['Providers charge more at night', 'The app resends the growing history as input tokens every turn', 'Temperature rises', 'The model gets tired'], a: 1, w: 'The API is stateless, so history is resent and billed.' },
-      { q: 'For extracting fields from documents, temperature should usually be:', o: ['High', 'Low', 'Random', 'Irrelevant'], a: 1, w: 'Low randomness gives consistent extractions.' },
+      { q: 'For extracting fields from documents, on a model that accepts a temperature setting, temperature should usually be:', o: ['High', 'Low', 'Random', 'Irrelevant'], a: 1, w: 'Low randomness gives consistent extractions.' },
       { q: 'Where should model API calls be made from?', o: ['The user’s browser', 'Your backend server', 'A public spreadsheet', 'The mobile app directly'], a: 1, w: 'Keep keys and control on the server.' },
     ],
   },

@@ -12,7 +12,7 @@ export const PART2: Module[] = [
         title: 'The funnel and its biggest leak',
         mins: 7,
         html: `
-<p>Dave McClure's 2007 "pirate metrics" framework names five stages, <b>AARRR</b>:</p>
+<p>Dave McClure's 2007 "pirate metrics" framework names five stages, <b>AARRR</b> (he listed referral before revenue; many teams swap them, as here):</p>
 <table class="tbl"><thead><tr><th>Stage</th><th>Question</th><th>TaxTidy metric</th></tr></thead><tbody>
 <tr><td><b>Acquisition</b></td><td>Do people find us?</td><td>Visitors and sign-ups by channel</td></tr>
 <tr><td><b>Activation</b></td><td>Do they have a good first experience?</td><td>Sends a first invoice within 3 days</td></tr>
@@ -20,9 +20,9 @@ export const PART2: Module[] = [
 <tr><td><b>Revenue</b></td><td>Do they pay?</td><td>Trial-to-paid conversion</td></tr>
 <tr><td><b>Referral</b></td><td>Do they tell others?</td><td>Share of sign-ups from referrals</td></tr></tbody></table>
 <h3>Fix the biggest leak first</h3>
-<p>Write the conversion rate between each stage. The stage with the worst rate, relative to what is realistic, is usually where effort pays most. Doubling sign-ups helps little if 85% of them never send an invoice.</p>
+<p>Write the conversion rate between each stage. The stage with the worst rate, relative to what is realistic, is usually where effort pays most. Doubling sign-ups helps little if three in four of them never send an invoice.</p>
 <h3>An example</h3>
-<p>10,000 visitors → 800 sign-ups (8%) → 200 activated (25%) → 120 still active in month 2 (60%) → 60 paying (50%). The weakest step is activation: three in four sign-ups never send a first invoice. That is where Neha looks first.</p>
+<p>10,000 visitors → 800 sign-ups (8%) → 200 activated (25%) → 120 still active in month 2 (60%) → 60 paying (50%). Visitor-to-sign-up at 8% is respectable for this kind of product; the weakest step is activation: three in four sign-ups never send a first invoice. That is where Neha looks first.</p>
 <ul class="key"><li>AARRR: acquisition, activation, retention, revenue, referral.</li><li>Measure conversion between every stage.</li><li>Fix the biggest leak before pouring in more traffic.</li></ul>`,
         exercise: {
           type: 'choice',
