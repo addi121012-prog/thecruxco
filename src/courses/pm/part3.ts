@@ -95,6 +95,7 @@ export const PART3: Module[] = [
 <div class="case"><b>ClinicEase</b>Pretotype: you confirmed appointments by hand from a shared WhatsApp number for 5 clinics for two weeks. No-shows dropped by 40%, so demand is real. Prototype: Figma screens tested with 6 receptionists. MVP: automated confirmations for one clinic type.</div>
 <h3>Reviews and release</h3>
 <p>Run regular status reviews with the technical team. Are we within plan? Are the required standards met? Has QA tested every scenario? How are customer tests going? Before release, the product owner gives final approval once each persona's problems are solved, the packages are complete and tests pass. Afterwards, hold a retrospective: what went well, what got in the way, what we will change.</p>
+<div class="apply"><b>Try it at work</b><ol><li>Write testable acceptance criteria for one upcoming feature.</li><li>Rate your three biggest pieces of work on size, difficulty and confidence. Flag any with low confidence.</li><li>Design the cheapest pretotype that would test whether people want your next idea.</li></ol></div>
 <ul class="key"><li>Pretotype tests demand. Prototype tests design. MVP tests paid use.</li><li>Minimum means narrow, not low quality.</li><li>Release when problems are solved, then run a retrospective.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -210,6 +211,7 @@ export const PART3: Module[] = [
 <li>Reference customers and case studies</li></ul>
 <h3>References and existing customers</h3>
 <p>Buyers trust other buyers. A real clinic saying "we cut no-shows by 40%" outsells any brochure. Look after existing customers: they renew, buy more, and are your best source of references and referrals.</p>
+<div class="apply"><b>Try it at work</b><ol><li>Map where your buyers search, evaluate and buy. Mark where your product is missing.</li><li>Draft a backwards launch plan from a real or imagined date, with one named owner per task.</li><li>Work out cost per customer for one marketing activity you have run or seen.</li></ol></div>
 <ul class="key"><li>Measure cost per customer for every activity.</li><li>Arm sales with problem-first material.</li><li>Happy customers are your best marketing.</li></ul>`,
         exercise: { type: 'calc', id: 'funnel', prompt: 'Compare two ClinicEase marketing activities. Which one wins on cost per customer?' },
       },
@@ -300,6 +302,7 @@ export const PART3: Module[] = [
 <li><b>Enough sample and time.</b> Small samples produce noise. Run at least a full weekly cycle.</li>
 <li><b>Do not peek and stop early</b> when the result looks good. Agree the duration up front.</li></ul>
 <div class="note"><b>Close the loop</b>Numbers tell you what happened. Interviews tell you why. When a metric surprises you, go and talk to five customers. Product management is a cycle: interview → problem → build → launch → measure → interview again.</div>
+<div class="apply"><b>Try it at work</b><ol><li>Choose a North Star metric for your product and two input metrics that drive it.</li><li>Find one vanity metric your team reports and propose an actionable replacement.</li><li>Calculate LTV:CAC with real or best-estimate numbers.</li></ol></div>
 <ul class="key"><li>Check data, calendar and segments before reacting.</li><li>Run tests with a hypothesis, one metric and a fixed duration.</li><li>Metrics say what. Interviews say why.</li></ul>`,
         exercise: {
           type: 'choice',

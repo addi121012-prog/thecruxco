@@ -25,6 +25,7 @@
     flat.push({ kind: 'check', id: m.id + '-check', m: m, mi: mi });
   });
   var byId = {}; flat.forEach(function (x, i) { x.i = i; byId[x.id] = x; });
+  var NUMW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function passNeed(m) { return Math.ceil(m.checkpoint.length * 0.75); }
   function quizPassed(m) { return (P.quiz[m.id] || 0) >= passNeed(m); }
   function modDone(m) { return m.lessons.every(function (l) { return P.done[l.id]; }) && quizPassed(m); }
@@ -189,6 +190,48 @@
           verdict: ratio >= 3 && pay <= 12 ? 'Healthy: LTV:CAC of 3 or more and payback within a year.' : 'Needs work: try lowering churn or CAC, or raising price, and watch the ratio move.' };
       },
     },
+    growth: {
+      fields: [['a', 'Starting value', 4200000], ['b', 'Ending value', 6100000], ['y', 'Number of years between them', 2], ['ra', 'Starting rate (%), e.g. return rate', 8], ['rb', 'Ending rate (%)', 10]],
+      run: function (v) {
+        var ch = v.a ? (v.b - v.a) / v.a * 100 : Infinity, cagr = v.a > 0 && v.y > 0 ? (Math.pow(v.b / v.a, 1 / v.y) - 1) * 100 : Infinity, pp = v.rb - v.ra, rel = v.ra ? (v.rb - v.ra) / v.ra * 100 : Infinity;
+        var f = function (x, d) { return isFinite(x) ? (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d) : '—'; };
+        return { out: [['Total change', f(ch, 1) + '%'], ['Average yearly growth (CAGR)', f(cagr, 1) + '%'], ['Rate change in percentage points', f(pp, 1) + ' pp'], ['Rate change in per cent', f(rel, 1) + '%']],
+          verdict: 'Total change and yearly growth tell different stories, and so do percentage points and per cent. Say which one you mean in every headline.' };
+      },
+    },
+    evm: {
+      fields: [['bac', 'Total budget (BAC, ₹)', 4000000], ['plan', 'Work planned to be done by today (%)', 50], ['done', 'Work actually done by today (%)', 40], ['ac', 'Money actually spent so far (AC, ₹)', 2200000]],
+      run: function (v) {
+        var pv = v.bac * v.plan / 100, ev = v.bac * v.done / 100, sv = ev - pv, cv = ev - v.ac, spi = pv ? ev / pv : Infinity, cpi = v.ac ? ev / v.ac : Infinity, eac = isFinite(cpi) && cpi > 0 ? v.bac / cpi : Infinity;
+        var sg = function (x) { return (x < 0 ? '−' : '+') + inr(Math.abs(x)); };
+        return { out: [['Planned value (PV)', inr(pv)], ['Earned value (EV)', inr(ev)], ['Schedule variance (EV − PV)', sg(sv)], ['Cost variance (EV − AC)', sg(cv)], ['SPI (EV ÷ PV)', isFinite(spi) ? spi.toFixed(2) : '—', spi >= 1], ['CPI (EV ÷ AC)', isFinite(cpi) ? cpi.toFixed(2) : '—', cpi >= 1], ['Forecast total cost (BAC ÷ CPI)', isFinite(eac) ? inr(eac) : '—']],
+          verdict: (spi >= 1 ? 'On or ahead of schedule' : 'Behind schedule') + ' and ' + (cpi >= 1 ? 'on or under budget.' : 'over budget: every ₹1 spent has earned only ' + (isFinite(cpi) ? '₹' + cpi.toFixed(2) : '—') + ' of planned work.') };
+      },
+    },
+    tokens: {
+      fields: [['req', 'Requests per day', 5000], ['tin', 'Input tokens per request', 1500], ['tout', 'Output tokens per request', 300], ['pin', 'Price per million input tokens (₹)', 250], ['pout', 'Price per million output tokens (₹)', 1250], ['cache', 'Share of input served from cache (%)', 0], ['cdisc', 'Discount on cached input (%)', 90]],
+      run: function (v) {
+        var inCost = v.tin * v.pin / 1e6 * (1 - (v.cache / 100) * (v.cdisc / 100)), outCost = v.tout * v.pout / 1e6, per = inCost + outCost, day = per * v.req, share = per ? outCost / per * 100 : 0;
+        return { out: [['Cost per request', '₹' + per.toFixed(3)], ['Cost per day', inr(day)], ['Cost per month (30 days)', inr(day * 30)], ['Share of cost from output', share.toFixed(0) + '%']],
+          verdict: 'Try three levers: a shorter prompt (input), a tighter answer length (output), and caching the fixed part of the prompt. Then try a cheaper model price.' };
+      },
+    },
+    unit: {
+      fields: [['spend', 'Marketing and sales spend this month (₹)', 300000], ['newc', 'New paying customers this month', 120], ['arpu', 'Revenue per customer per month (₹)', 799], ['gm', 'Gross margin (%)', 85], ['churn', 'Monthly churn (%)', 5]],
+      run: function (v) {
+        var cac = v.newc ? v.spend / v.newc : Infinity, mpc = v.arpu * v.gm / 100, life = v.churn > 0 ? 100 / v.churn : Infinity, ltv = mpc * life, ratio = isFinite(cac) && cac > 0 ? ltv / cac : Infinity, pay = mpc > 0 ? cac / mpc : Infinity;
+        return { out: [['CAC (cost to acquire a customer)', isFinite(cac) ? inr(cac) : '—'], ['Gross profit per customer per month', inr(mpc)], ['Average customer lifetime', isFinite(life) ? life.toFixed(0) + ' months' : '∞'], ['LTV (lifetime gross profit)', isFinite(ltv) ? inr(ltv) : '∞'], ['LTV : CAC', isFinite(ratio) ? ratio.toFixed(1) + ' : 1' : '∞', ratio >= 3], ['CAC payback', isFinite(pay) ? pay.toFixed(1) + ' months' : '—', pay <= 12]],
+          verdict: ratio >= 3 && pay <= 12 ? 'Healthy: each customer returns at least 3 times their acquisition cost, and pays it back within a year.' : 'Not yet healthy. Try lowering spend per customer, reducing churn, or raising price, and watch which lever moves LTV:CAC most.' };
+      },
+    },
+    roi: {
+      fields: [['saved', 'Minutes saved per task', 8], ['tasks', 'Tasks per person per week', 15], ['people', 'People using it', 6], ['check', 'Minutes spent checking each AI output', 2], ['rate', 'Cost of one hour of staff time (₹)', 400], ['lic', 'Tool cost per person per month (₹)', 1700]],
+      run: function (v) {
+        var perMonth = v.tasks * v.people * 4.3, net = (v.saved - v.check) * perMonth / 60, value = net * v.rate, cost = v.lic * v.people, gain = value - cost, roi = cost > 0 ? gain / cost * 100 : Infinity;
+        return { out: [['Net hours saved per month', net.toFixed(1) + ' hours'], ['Value of that time', inr(value)], ['Tool cost per month', inr(cost)], ['Net gain per month', (gain < 0 ? '−' : '') + inr(Math.abs(gain)), gain > 0], ['Return on cost', isFinite(roi) ? Math.round(roi) + '%' : '—']],
+          verdict: gain <= 0 ? 'It costs more than the time it saves. Cut checking time, pick a more frequent task, or skip this tool.' : (roi < 50 ? 'It pays back, but only just. Check your checking time honestly and make sure saved hours go into useful work.' : 'A clear return. Pilot it, measure the real numbers against a baseline, then scale.') };
+      },
+    },
   };
   function exCalc(ex, id, box) {
     var c = CALCS[ex.id], body = box.querySelector('.ex__body');
@@ -241,7 +284,7 @@
   function showHome() {
     var first = flat.find(function (x) { return x.kind === 'lesson' && !P.done[x.id]; }) || flat[0];
     view.innerHTML = welcomeBanner() + plainHero('Your course', esc(D.title), D.modules.length + ' modules · ' + flat.filter(function (x) { return x.kind === 'lesson'; }).length + ' lessons · ' + pct() + '% complete', 0) +
-      '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + '3 of 4 right) to finish the module. When all nine are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
+      '<div class="lx-content"><p>' + esc(D.intro) + '</p><div class="note"><b>How this works</b>Read each lesson, then do its exercise. Pass each module checkpoint (' + passNeed(D.modules[0]) + ' of ' + D.modules[0].checkpoint.length + ' right) to finish the module. When all ' + (NUMW[D.modules.length] || D.modules.length) + ' modules are done, the final exam unlocks: score ' + D.passMark + '% or more for your certificate.</div></div>' +
       '<div class="lx-nav"><span></span><a class="cx-btn" href="#' + first.id + '">' + (pct() > 0 ? 'Continue where you left off →' : 'Start lesson 1 →') + '</a></div><p class="lx-credits">' + esc(D.credits) + '</p>';
     renderSide(null);
   }

@@ -20,4 +20,3 @@ export const PM_COURSE: CourseContent = {
   credits: 'Some frameworks in this course, including customer types, weighting requirements by customer type, work packages and estimate confidence, are adapted from the free Open Product Management Workflow books by Frank Lemser (proProduktmanagement GmbH), published under CC BY-SA 4.0. Course text, examples and exercises are original to The Crux.',
 };
 
-export const COURSE_CONTENT: Record<string, CourseContent> = { 'product-management': PM_COURSE };

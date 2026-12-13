@@ -2,13 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import CareerBar from '../../components/CareerBar.astro';
 import { COURSES, BUNDLES, OFFER_LABEL, CAREER, CATEGORIES, COURSE_CATEGORY, priceOf, getCourse, bundleValue } from '../../config/career';
-import { PM_COURSE } from '../../courses/product-management';
+import { COURSE_CONTENT } from '../../courses/index';
 import '../../styles/career.css';
 
-const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Start with Product Management.';
+const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Ten courses open now across product, AI, leadership, data, projects, growth and career skills.';
 const live = COURSES.filter((c) => c.status === 'live');
 const soon = COURSES.filter((c) => c.status === 'soon');
-const pm = live[0];
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 const faqs = [
   ['How long do I get access?', 'For as long as The Crux Career exists. You pay once, with no subscription and no expiry. Your progress is saved to your account, so you can stop and continue on any device.'],
@@ -19,7 +18,7 @@ const faqs = [
   ['Can I get a refund?', 'Yes. You get a full refund if you ask within 7 days of purchase, no questions asked.'],
 ];
 ---
-<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'product manager certification', 'The Crux Career']}>
+<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'AI course for professionals', 'project management course', 'data storytelling course', 'people management course', 'stakeholder management course', 'critical thinking course', 'AI engineering course', 'growth marketing course', 'The Crux Career']}>
   <CareerBar />
   <div class="cx-band"><div class="container-wide">
     <section class="cx-hero cx-hero--solo">
@@ -51,7 +50,7 @@ const faqs = [
       <div class="cx-catalog__head">
         <div>
           <span class="cx-eyebrow">The course catalogue</span>
-          <h2>{COURSES.length} courses. {live.length} open now, {soon.length} on the way.</h2>
+          <h2>{soon.length ? `${COURSES.length} courses. ${live.length} open now, ${soon.length} on the way.` : `${COURSES.length} courses, all open now.`}</h2>
           <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
         </div>
         <div class="cx-stats">
@@ -94,7 +93,7 @@ const faqs = [
     <section class="cx-sec" id="bundles">
       <span class="cx-eyebrow">Bundles</span>
       <h2>Learn more, pay less.</h2>
-      <p class="cx-sub">Bundles group courses that work best together. Each opens when all of its courses are live.</p>
+      <p class="cx-sub">Bundles group courses that work best together. Bundle checkout opens soon; until then each course can be bought on its own.</p>
       <div class="cx-bundles">
         {BUNDLES.map((b) => {
           const value = bundleValue(b);
@@ -115,17 +114,23 @@ const faqs = [
       </div>
     </section>
 
-    {pm && (
-      <section class="cx-sec">
-        <span class="cx-eyebrow">Inside the course</span>
-        <h2>{pm.title}</h2>
-        <p class="cx-sub">{PM_COURSE.intro}</p>
-        <ul class="cx-outcomes">{pm.outcomes.map((o) => <li>{o}</li>)}</ul>
-        <h3 style="font-family:var(--sans);font-size:17px;margin:28px 0 14px">The nine modules</h3>
-        <ol class="cx-syl">{PM_COURSE.modules.map((m) => <li><b>{m.title}</b><span>{m.summary}</span></li>)}</ol>
-        <p class="cx-fine">Built for: {pm.forWho.join(' · ')}</p>
-      </section>
-    )}
+    {live.map((c) => {
+      const content = COURSE_CONTENT[c.slug];
+      if (!content) return null;
+      const n = content.modules.length;
+      const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      return (
+        <section class="cx-sec">
+          <span class="cx-eyebrow">Inside the course</span>
+          <h2>{c.title}</h2>
+          <p class="cx-sub">{content.intro}</p>
+          <ul class="cx-outcomes">{c.outcomes.map((o) => <li>{o}</li>)}</ul>
+          <h3 style="font-family:var(--sans);font-size:17px;margin:28px 0 14px">The {words[n] || n} modules</h3>
+          <ol class="cx-syl">{content.modules.map((m) => <li><b>{m.title}</b><span>{m.summary}</span></li>)}</ol>
+          <p class="cx-fine">Built for: {c.forWho.join(' · ')}</p>
+        </section>
+      );
+    })}
 
     <section class="cx-sec">
       <span class="cx-eyebrow">How it works</span>

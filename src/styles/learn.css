@@ -203,3 +203,12 @@
 .lx-mod li a.on { background: var(--m-mid); color: var(--ink); box-shadow: inset 3px 0 0 var(--m-deep); }
 .lx-mod li a.on.ok .t::before { color: var(--m-deep); }
 .lx-mod li a.ok .t::before { color: var(--m-deep); }
+
+/* "Try it at work": a short real-world task that turns the lesson into practice */
+.lx-content .apply { font-family: var(--sans); font-size: 15.5px; line-height: 1.6; border-radius: 16px; padding: 16px 18px 14px; margin: 1.4em 0; border: 2px dashed color-mix(in srgb, var(--accent) 70%, var(--paper)); background: color-mix(in srgb, var(--accent) 7%, var(--paper)); }
+.lx-content .apply > b:first-child { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; color: var(--accent); }
+.lx-content .apply ol, .lx-content .apply ul { margin: .4em 0 .2em; }
+.lx-content .apply em { display: block; margin-top: 6px; font-style: normal; font-size: 13.5px; color: var(--muted); }
+.lx-content pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; background: #0B1A14; color: #DDEFE5; border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 1.1em 0; white-space: pre; }
+.lx-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); padding: .08em .35em; border-radius: 5px; }
+.lx-content pre code { background: none; padding: 0; font-size: inherit; color: inherit; }

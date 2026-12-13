@@ -1,9 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import qrcode from 'qrcode-generator';
 import { first } from '../../../server/db';
 import { careerContext } from '../../../server/career/core';
 import { getCourse } from '../../../config/career';
 import '../../../styles/career.css';
+import '../../../styles/certificate.css';
 export const prerender = false;
 
 const code = String(Astro.params.code || '').toUpperCase().slice(0, 40);
@@ -12,32 +14,86 @@ const c: any = await first(db, 'SELECT * FROM career_certificates WHERE code=?',
 const course = c ? getCourse(c.course_slug) : null;
 const issued = c ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(c.issued_at)) : '';
 const url = new URL(`/career/certificate/${code}/`, Astro.site).toString();
+const shortUrl = url.replace(/^https?:\/\//, '');
 const li = c && course ? `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(course.title)}&organizationName=${encodeURIComponent('The Crux Career')}&issueYear=${new Date(c.issued_at).getFullYear()}&issueMonth=${new Date(c.issued_at).getMonth() + 1}&certUrl=${encodeURIComponent(url)}&certId=${encodeURIComponent(code)}` : '';
 if (!c) Astro.response.status = 404;
+
+// "an 8-module", "a 9-module"
+const article = (n: number) => (n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) ? 'an' : 'a');
+// Split "Title: Subtitle" so the subtitle can sit on its own line.
+const [main, sub] = course ? (course.title.includes(': ') ? [course.title.slice(0, course.title.indexOf(': ')), course.title.slice(course.title.indexOf(': ') + 2)] : [course.title, '']) : ['', ''];
+const nameLen = c ? String(c.name).length : 0;
+const nameSize = nameLen > 34 ? 'xl' : nameLen > 24 ? 'l' : '';
+
+let qrSvg = '';
+if (c) {
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  qrSvg = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+}
 ---
 <Base title={c ? `Certificate · ${c.name}` : 'Certificate not found'} description={c && course ? `${c.name} completed ${course.title} on The Crux Career.` : 'Certificate verification'} noindex={!c}>
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  </Fragment>
   <div class="container-wide cx-cert-wrap">
     {c && course ? (
       <>
         <div class="cx-verified">✓ Verified certificate · ID {code}</div>
-        <div class="cx-cert">
-          <div class="seal">THE CRUX<br/>CAREER<br/>CERTIFIED</div>
-          <div class="brand-l">The Crux<span>.</span> Career</div>
-          <div class="kicker">Certificate of completion</div>
-          <div class="who">{c.name}</div>
-          <div class="what">has completed <b>{course.title}</b>, a {course.modules}-module hands-on course, and passed the graded final exam with a score of <b>{c.score}%</b>.</div>
-          <div class="foot">
-            <div>Issued<b>{issued}</b></div>
-            <div>Certificate ID<b>{code}</b></div>
-            <div>Verify at<b>thecruxco.com/career</b></div>
-          </div>
+        <div class="cert-stage">
+          <article class="cert" aria-label={`Certificate of completion for ${c.name}`}>
+            <div class="cert__main">
+              <header class="cert__head">
+                <div class="cert__brand"><span class="cert__logo">C</span><span class="cert__word">The Crux<i>.</i> <b>Career</b></span></div>
+                <div class="cert__date">{issued}</div>
+              </header>
+
+              <div class="cert__body">
+                <p class="cert__kicker">Certificate of Completion</p>
+                <h1 class={`cert__name ${nameSize}`}>{c.name}</h1>
+                <p class="cert__lead">has successfully completed</p>
+                <h2 class="cert__course">{main}{sub && <span>{sub}</span>}</h2>
+                <p class="cert__detail">{article(course.modules) === 'an' ? 'An' : 'A'} {course.modules}-module, {course.lessons}-lesson online professional course by The Crux Career, with a practical exercise in every lesson and a graded final assessment, passed with a score of {c.score}%.</p>
+              </div>
+
+              <footer class="cert__foot">
+                <div class="cert__issuer">
+                  <span>Issued by</span>
+                  <b>The Crux Co</b>
+                  <span>thecruxco.com</span>
+                </div>
+                <div class="cert__verify">
+                  <div class="cert__qr" set:html={qrSvg} />
+                  <div>
+                    <span>Credential ID</span>
+                    <b>{code}</b>
+                    <span>Verify at {shortUrl.replace(/\/$/, '')}</span>
+                  </div>
+                </div>
+              </footer>
+            </div>
+            <aside class="cert__band" aria-hidden="true">
+              <div class="cert__badge">
+                <svg viewBox="0 0 120 120">
+                  <defs><path id="bring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                  <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+                  <circle cx="60" cy="60" r="52" fill="#fff"/>
+                  <circle cx="60" cy="60" r="34" fill="none" stroke="#0B3D2E" stroke-width="1.2"/>
+                  <text font-family="Schibsted Grotesk, sans-serif" font-size="8.6" font-weight="700" letter-spacing="2.1" fill="#0B3D2E"><textPath href="#bring">THE CRUX CAREER · VERIFIED CREDENTIAL ·</textPath></text>
+                  <text x="60" y="68" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="26" font-weight="800" fill="#0B3D2E">C<tspan fill="#00A86B">.</tspan></text>
+                </svg>
+              </div>
+              <span class="cert__vert">Course Certificate</span>
+            </aside>
+          </article>
         </div>
         <div class="cx-cert-actions">
           <a class="cx-btn" href={li} target="_blank" rel="noopener">Add to LinkedIn</a>
           <button class="cx-btn cx-btn--ghost" type="button" id="copy">Copy link</button>
-          <button class="cx-btn cx-btn--ghost" type="button" onclick="window.print()">Print or save as PDF</button>
+          <button class="cx-btn cx-btn--ghost" type="button" onclick="window.print()">Download PDF</button>
         </div>
-        <p class="cx-fine" style="text-align:center">This certificate confirms completion of a course by The Crux. It is not a university degree or government-accredited qualification.</p>
+        <p class="cx-fine" style="text-align:center">This certificate confirms completion of a course by The Crux. It is not a university degree or a government-accredited qualification.</p>
         <script is:inline define:vars={{ url }}>
           document.getElementById('copy').addEventListener('click', function (e) {
             var b = e.currentTarget;

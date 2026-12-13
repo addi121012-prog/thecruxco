@@ -1,0 +1,21 @@
+import type { ExamQ } from '../exams';
+export const STAKE: ExamQ[] = [
+  { m: 'k1', q: 'The CFO approves the budget but pays little attention to the project otherwise. On the power-interest grid you should:', o: ['Manage closely', 'Keep satisfied', 'Keep informed', 'Monitor'], a: 1 },
+  { m: 'k1', q: 'A drivers’ union has a legitimate, urgent claim but little formal power today. The salience model warns that:', o: ['They can be ignored', 'They can gain power quickly if ignored', 'They should decide the project', 'Only power matters'], a: 1 },
+  { m: 'k1', q: 'A decision-maker always asks one colleague to review big proposals. That colleague is best described as a:', o: ['Gatekeeper', 'Trusted adviser', 'Blocker', 'Sponsor'], a: 1 },
+  { m: 'k2', q: 'A COO fears disruption during the festive peak. Which change to the proposal addresses this best?', o: ['A bigger budget', 'Running the pilot outside peak season with a manual fallback', 'A longer presentation', 'Skipping the COO'], a: 1 },
+  { m: 'k2', q: 'A detail-oriented finance controller should receive:', o: ['A one-line message only', 'The data and assumptions in advance', 'Nothing until the meeting', 'A video'], a: 1 },
+  { m: 'k2', q: 'In the trust equation, which factor reduces trust?', o: ['Credibility', 'Reliability', 'Intimacy', 'Self-orientation'], a: 3 },
+  { m: 'k3', q: '"Fuel costs rose 14% and on-time delivery fell below our client commitment" is which part of SCQA?', o: ['Situation', 'Complication', 'Question', 'Answer'], a: 1 },
+  { m: 'k3', q: 'The best first line of an executive summary is:', o: ['Company history', 'The decision or ask, with amount and timing', 'A thank-you note', 'The methodology'], a: 1 },
+  { m: 'k3', q: 'Your analysis shows 8% savings; the vendor claims 15%. In the summary you should:', o: ['Use 15%', 'Use the 8% base case and mention the vendor’s claim', 'Leave numbers out', 'Average them silently'], a: 1 },
+  { m: 'k4', q: 'Which line in a status update is a result, not an activity?', o: ['"Held several vendor meetings"', '"42 of 50 dispatchers now use the tool daily"', '"Worked on training"', '"Continued progress"'], a: 1 },
+  { m: 'k4', q: 'A conversion rate rises from 40% to 44%. This is:', o: ['A 4% relative rise', 'A rise of 4 percentage points, or 10% relative', 'A 44% rise', 'A 10 percentage point rise'], a: 1 },
+  { m: 'k4', q: 'A project has been green for months and suddenly turns red. The main damage is to:', o: ['The budget', 'Trust, because leaders were surprised', 'The chart colours', 'Nothing'], a: 1 },
+  { m: 'k5', q: 'The main purpose of pre-wiring a decision is to:', o: ['Avoid the meeting', 'Surface and address concerns privately so there are no surprises in the room', 'Lobby against rivals', 'Save printing costs'], a: 1 },
+  { m: 'k5', q: 'In a 30-minute decision meeting, most time should go to:', o: ['Your slides', 'Discussion and questions', 'Introductions', 'History'], a: 1 },
+  { m: 'k5', q: 'A leader asks for a figure you don’t have. The best reply is:', o: ['A confident estimate', '"I don’t have it with me; I’ll send it by 5 pm today."', '"That doesn’t matter."', 'Silence'], a: 1 },
+  { m: 'k6', q: 'Which should be escalated immediately?', o: ['A preferred meeting time', 'A vendor request that breaches data policy', 'A font choice', 'A typo'], a: 1 },
+  { m: 'k6', q: 'Two senior stakeholders want incompatible things and no option satisfies both. You should:', o: ['Decide yourself quietly', 'Present options and trade-offs jointly to the person who can decide', 'Side with the louder one', 'Delay indefinitely'], a: 1 },
+  { m: 'k6', q: 'A senior leader asks for extra scope that would delay results. The best response is to:', o: ['Refuse', 'Show the trade-off and ask them to choose', 'Agree and miss the date', 'Ignore it'], a: 1 },
+];
