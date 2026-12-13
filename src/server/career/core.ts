@@ -28,6 +28,12 @@ const SCHEMA = [
     code TEXT PRIMARY KEY, user_id TEXT NOT NULL, course_slug TEXT NOT NULL,
     name TEXT NOT NULL, score INTEGER NOT NULL, issued_at INTEGER NOT NULL,
     UNIQUE (user_id, course_slug))`,
+  `CREATE TABLE IF NOT EXISTS career_reviews (
+    id TEXT PRIMARY KEY, user_id TEXT NOT NULL, course_slug TEXT NOT NULL, cert_code TEXT NOT NULL,
+    name TEXT NOT NULL, role TEXT NOT NULL DEFAULT '', rating INTEGER NOT NULL, body TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+    UNIQUE (user_id, course_slug))`,
+  `CREATE INDEX IF NOT EXISTS idx_career_reviews_status ON career_reviews(status, updated_at)`,
   `CREATE TABLE IF NOT EXISTS career_coupon_claims (
     code TEXT NOT NULL, user_id TEXT NOT NULL, created_at INTEGER NOT NULL,
     PRIMARY KEY (code, user_id))`,

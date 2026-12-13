@@ -132,6 +132,13 @@ const faqs = [
       );
     })}
 
+    <section class="cx-sec" id="reviews" hidden>
+      <span class="cx-eyebrow">From our learners</span>
+      <h2>What certificate holders say</h2>
+      <p class="cx-sub">Every review here is written by someone who passed the final exam, and is shown as they wrote it.</p>
+      <div class="cx-reviews" id="reviews-list"></div>
+    </section>
+
     <section class="cx-sec">
       <span class="cx-eyebrow">How it works</span>
       <h2>From sign-up to certificate</h2>
@@ -151,6 +158,22 @@ const faqs = [
     </section>
   </div>
 
+  <script is:inline>
+    (function () {
+      var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+      fetch('/api/career/review', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
+        var list = (d && d.reviews) || [];
+        if (!list.length) return;
+        document.getElementById('reviews-list').innerHTML = list.map(function (r) {
+          var n = Math.max(1, Math.min(5, r.rating | 0));
+          return '<figure class="cx-rv"><div class="cx-rv__stars" aria-label="' + n + ' out of 5 stars">' + '★★★★★'.slice(0, n) + '</div>' +
+            '<blockquote>' + esc(r.body) + '</blockquote>' +
+            '<footer><b>' + esc(r.name) + '</b>' + (r.role ? ', ' + esc(r.role) : '') + '<br>' + esc(r.course) + '</footer></figure>';
+        }).join('');
+        document.getElementById('reviews').hidden = false;
+      }).catch(function () {});
+    })();
+  </script>
   <script is:inline>
     function cxApply(d) {
       var enrolled = (d && d.enrolled) || [];

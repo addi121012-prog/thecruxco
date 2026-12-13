@@ -9,14 +9,19 @@ import '../../../styles/certificate.css';
 export const prerender = false;
 
 const code = String(Astro.params.code || '').toUpperCase().slice(0, 40);
-const { db } = await careerContext(Astro.locals, Astro.request);
+const { db, user } = await careerContext(Astro.locals, Astro.request);
 const c: any = await first(db, 'SELECT * FROM career_certificates WHERE code=?', [code]);
 const course = c ? getCourse(c.course_slug) : null;
 const issued = c ? new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(c.issued_at)) : '';
 const url = new URL(`/career/certificate/${code}/`, Astro.site).toString();
 const shortUrl = url.replace(/^https?:\/\//, '');
 const li = c && course ? `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(course.title)}&organizationName=${encodeURIComponent('The Crux Career')}&issueYear=${new Date(c.issued_at).getFullYear()}&issueMonth=${new Date(c.issued_at).getMonth() + 1}&certUrl=${encodeURIComponent(url)}&certId=${encodeURIComponent(code)}` : '';
+const share = c ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` : '';
 if (!c) Astro.response.status = 404;
+// The certificate holder (and only them) can leave a review of the course.
+const isOwner = !!(c && user && user.id === c.user_id);
+const myReview: any = isOwner ? await first(db, 'SELECT rating, role, body, status FROM career_reviews WHERE user_id=? AND course_slug=?', [c.user_id, c.course_slug]) : null;
+if (isOwner) Astro.response.headers.set('cache-control', 'private, no-store');
 
 // "an 8-module", "a 9-module"
 const article = (n: number) => (n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) ? 'an' : 'a');
@@ -89,11 +94,48 @@ if (c) {
           </article>
         </div>
         <div class="cx-cert-actions">
-          <a class="cx-btn" href={li} target="_blank" rel="noopener">Add to LinkedIn</a>
+          <a class="cx-btn" href={li} target="_blank" rel="noopener">Add to LinkedIn profile</a>
+          <a class="cx-btn cx-btn--ghost" href={share} target="_blank" rel="noopener">Share on LinkedIn</a>
           <button class="cx-btn cx-btn--ghost" type="button" id="copy">Copy link</button>
           <button class="cx-btn cx-btn--ghost" type="button" onclick="window.print()">Download PDF</button>
         </div>
         <p class="cx-fine" style="text-align:center">This certificate confirms completion of a course by The Crux. It is not a university degree or a government-accredited qualification.</p>
+        {isOwner && (
+          <section class="cx-review" aria-labelledby="rv-h">
+            <h2 id="rv-h">How was the course?</h2>
+            <p class="cx-sub">Your review helps other learners decide. It shows your first name and last initial, and appears on The Crux Career page after a quick check.</p>
+            {myReview && <p class="cx-note">{myReview.status === 'approved' ? 'Your review is live. Saving changes sends it for a fresh check.' : 'We have your review and will check it soon. You can still edit it.'}</p>}
+            <form id="rv" data-code={code}>
+              <fieldset class="cx-stars">
+                <legend>Your rating</legend>
+                <div class="cx-stars__row">
+                  {[5, 4, 3, 2, 1].map((n) => (
+                    <><input type="radio" name="rating" id={`rv${n}`} value={n} checked={myReview?.rating === n} required /><label for={`rv${n}`} title={`${n} star${n > 1 ? 's' : ''}`}><span aria-hidden="true">★</span><span class="sr-only">{n} star{n > 1 ? 's' : ''}</span></label></>
+                  ))}
+                </div>
+              </fieldset>
+              <div class="cx-field"><label for="rv-body">Your review</label><textarea class="cx-input" id="rv-body" name="body" rows="4" minlength="20" maxlength="600" required placeholder="What did you learn, and how are you using it?">{myReview?.body || ''}</textarea></div>
+              <div class="cx-field"><label for="rv-role">Your role (optional)</label><input class="cx-input" id="rv-role" name="role" maxlength="80" placeholder="e.g. Product analyst, Bengaluru" value={myReview?.role || ''} /></div>
+              <p class="cx-err" id="rv-err" role="alert"></p>
+              <button class="cx-btn" type="submit">{myReview ? 'Update review' : 'Submit review'}</button>
+            </form>
+          </section>
+        )}
+        <script is:inline>
+          (function () {
+            var f = document.getElementById('rv'); if (!f) return;
+            f.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var err = document.getElementById('rv-err'), b = f.querySelector('button'), r = f.querySelector('input[name=rating]:checked');
+              err.textContent = ''; b.disabled = true;
+              fetch('/api/career/review', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin',
+                body: JSON.stringify({ code: f.getAttribute('data-code'), rating: r ? r.value : 0, body: f.body.value, role: f.role.value }) })
+                .then(function (res) { return res.json(); })
+                .then(function (d) { if (d.ok) { f.outerHTML = '<p class="cx-note">' + d.message + '</p>'; } else { err.textContent = d.error || 'Something went wrong.'; b.disabled = false; } })
+                .catch(function () { err.textContent = 'Network error. Please try again.'; b.disabled = false; });
+            });
+          })();
+        </script>
         <script is:inline define:vars={{ url }}>
           document.getElementById('copy').addEventListener('click', function (e) {
             var b = e.currentTarget;

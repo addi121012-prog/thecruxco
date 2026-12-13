@@ -12,3 +12,4 @@ src/content/digests/drafts/
 .dev.vars
 .dev.vars.local
 dist
+public/pins/

@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import pinImages from './integrations/pin-images.mjs';
 
 // The Crux — marketing pages stay prerendered (static, SEO-preserving);
 // CRM app (/app/*) and API (/api/*) run server-side on Cloudflare Pages
@@ -7,6 +8,7 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   site: 'https://thecruxco.com',
   output: 'hybrid',
+  integrations: [pinImages()],
   // Retired pages: send old links to the home page.
   redirects: {
     '/crm': '/',

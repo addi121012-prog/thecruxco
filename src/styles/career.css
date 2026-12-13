@@ -296,3 +296,23 @@
 .cx-coupon-ok { margin-top: 8px; color: var(--ok); font-weight: 600; font-size: 14px; }
 .cx-checkout > * { min-width: 0; }
 .cx-coupon input { width: 100%; }
+
+/* ---- Learner reviews ---- */
+.cx-review { max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+.cx-review h2 { margin: 0 0 6px; }
+.cx-review textarea.cx-input { min-height: 110px; resize: vertical; }
+.cx-stars { border: 0; padding: 0; margin: 0 0 14px; }
+.cx-stars legend { font-size: 13px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.cx-stars__row { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
+.cx-stars .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cx-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cx-stars label { font-size: 30px; line-height: 1; color: var(--rule); cursor: pointer; padding: 2px; }
+.cx-stars input:checked ~ label, .cx-stars label:hover, .cx-stars label:hover ~ label { color: #E0A400; }
+.cx-stars input:focus-visible + label { outline: 3px solid var(--hl); outline-offset: 2px; border-radius: 4px; }
+.cx-reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.cx-rv { margin: 0; border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
+.cx-rv__stars { color: #E0A400; letter-spacing: 2px; }
+.cx-rv blockquote { margin: 0; font-size: 15px; line-height: 1.55; }
+.cx-rv footer { font-size: 13px; color: var(--muted, #666); margin-top: auto; }
+.cx-rv footer b { color: var(--ink); }
+
