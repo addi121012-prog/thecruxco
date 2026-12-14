@@ -46,6 +46,8 @@ export const POST: APIRoute = async ({ locals, request }) => {
         await run(db, 'INSERT INTO career_certificates (code,user_id,course_slug,name,score,issued_at) VALUES (?,?,?,?,?,?)', [code, user.id, slug, name, pct, Date.now()]);
       }
     }
+    // A failed attempt only gets a 10-point band, so the exact score cannot be used to work out the answer key.
+    if (!passed) return ok({ passed: false, band: Math.floor(pct / 10) * 10, passMark: CAREER.passMark, review, total: exam.length });
     return ok({ score, total: exam.length, pct, passed, passMark: CAREER.passMark, review, code });
   } catch (e) {
     console.log('[career:exam]', String(e));

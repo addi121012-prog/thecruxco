@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
     if ((evt.event === 'payment.captured' || evt.event === 'order.paid') && orderId) {
       const db = getDB(locals);
       await ensureCareerSchema(db);
-      await settleOrder(db, orderId, pay?.id || null);
+      await settleOrder(db, orderId, pay?.id || null, typeof pay?.amount === 'number' ? pay.amount : null);
     }
     return new Response('ok');
   } catch (e) {

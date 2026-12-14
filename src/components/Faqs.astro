@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../server/security';
 export interface Props {
   faqs: { q: string; a: string }[];
   heading?: string;
@@ -26,6 +27,6 @@ const schema = faqs.length ? {
         </details>
       ))}
     </div>
-    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {schema && <script type="application/ld+json" set:html={safeJson(schema)} />}
   </section>
 )}

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { readBody, ok, fail } from '../../../server/response';
 import { str } from '../../../server/validate';
-import { rateLimit } from '../../../server/ratelimit';
+import { rateLimit, clientIp } from '../../../server/ratelimit';
 import { careerContext, enrol, isEnrolled, claimCoupon } from '../../../server/career/core';
 import { getCourse, LAUNCH_COUPON } from '../../../config/career';
 export const prerender = false;
@@ -18,6 +18,8 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const code = str(body.code, 40).trim().toUpperCase().replace(/\s+/g, '');
     if (!code) return fail('Enter a coupon code');
     if (code !== LAUNCH_COUPON.code) return fail('That code is not valid. Check the spelling and try again.');
+    // One network can claim at most 5 free seats a day, so a script cannot drain all 100 seats with throwaway accounts.
+    if (!(await rateLimit(db, 'cclaimip:' + clientIp(request), 5, 86400000))) return fail('Too many free-seat claims from this network today. Please try again tomorrow.', 429);
     const held = await claimCoupon(db, code, LAUNCH_COUPON.seats, user.id);
     if (!held) return fail(`All ${LAUNCH_COUPON.seats} free spots have been claimed. Thank you for the interest!`, 410);
     await enrol(db, user.id, course.slug, null, 'coupon:' + code);

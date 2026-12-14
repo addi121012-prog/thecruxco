@@ -3,10 +3,12 @@ import { getDB, first, run } from '../../../server/db';
 import { readBody, ok, fail } from '../../../server/response';
 import { str } from '../../../server/validate';
 import { hashPassword } from '../../../server/crypto';
+import { rateLimit, clientIp } from '../../../server/ratelimit';
 export const prerender = false;
 export const POST: APIRoute = async ({ locals, request }) => {
   try {
     const db = getDB(locals);
+    if (!(await rateLimit(db, 'resettk:' + clientIp(request), 20, 3600000))) return fail('Too many attempts. Please wait a while and try again.', 429);
     const body = await readBody(request);
     const tk = str(body.token, 200);
     const password = str(body.password, 200);

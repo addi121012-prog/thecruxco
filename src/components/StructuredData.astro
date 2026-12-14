@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../server/security';
 // JSON-LD structured data for search engines.
 // Use type="article" for digest/essay pages, "website" otherwise.
 
@@ -69,7 +70,7 @@ const articleSchema = type === 'article' && pubDate ? {
 } : null;
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+<script type="application/ld+json" set:html={safeJson(websiteSchema)} />
 {articleSchema && (
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={safeJson(articleSchema)} />
 )}

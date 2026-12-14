@@ -9,6 +9,8 @@ export const prerender = false;
 export const POST: APIRoute = async ({ locals, request }) => {
   const isProd = razorpayConfig(locals).isProd;
   if (isProd && !FREE_PREVIEW) return fail('Not available', 404);
+  // Belt and braces: even if a setting is wrong, the live domain never gets the free shortcut.
+  if (/(^|\.)thecruxco\.com$/i.test(new URL(request.url).hostname) && !FREE_PREVIEW) return fail('Not available', 404);
   const { db, user } = await careerContext(locals, request);
   if (!user) return fail('Please log in first', 401);
   const course = getCourse(str((await readBody(request)).course, 80));
