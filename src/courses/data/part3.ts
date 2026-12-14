@@ -10,7 +10,7 @@ export const PART3: Module[] = [
       {
         id: 'd7l1',
         title: 'Lead with the answer: the pyramid',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Analysts tend to tell the story in the order they did the work: "First I pulled the data, then I cleaned it, then I noticed…". Leaders want it the other way round: the answer first, then the reasons, then the detail if they ask.</p>
 <h3>The Pyramid Principle</h3>
@@ -40,7 +40,7 @@ export const PART3: Module[] = [
       {
         id: 'd7l2',
         title: 'Correlation, causation and Simpson’s paradox',
-        mins: 8,
+        mins: 5,
         html: `
 <p>The fastest way to lose credibility is to claim something caused a result when the data only shows the two moved together.</p>
 <h3>Correlation is not causation</h3>
@@ -51,7 +51,7 @@ export const PART3: Module[] = [
 </ul>
 <p>To show cause, you need a fair comparison, ideally an experiment: change one thing for a random group and compare with a group where you did not (an A/B test).</p>
 <h3>Simpson's paradox</h3>
-<p>A trend can reverse when you split data into groups. In a famous 1973 example from the University of California, Berkeley, overall graduate admissions seemed to favour men. Analysed department by department, most departments admitted women at similar or higher rates. Women had applied more often to the most competitive departments, which dragged their overall rate down.</p>
+<p>A trend can reverse when you split data into groups. In a famous 1973 example from the University of California, Berkeley, overall graduate admissions seemed to favour men (about 44% of male applicants admitted against 35% of female). Analysed department by department (Bickel and colleagues, <i>Science</i>, 1975), there was no pattern of bias against women; if anything, a small one in their favour. Women had applied more often to the most competitive departments, which dragged their overall rate down.</p>
 <p>In business: a discount might seem to lower conversion overall, while raising it in every single customer segment, because the discount was mostly shown to low-intent visitors.</p>
 <h3>Language that stays honest</h3>
 <table class="tbl"><thead><tr><th>Overclaims</th><th>Honest</th></tr></thead><tbody>
@@ -73,7 +73,7 @@ export const PART3: Module[] = [
       {
         id: 'd7l3',
         title: 'The one-page recommendation',
-        mins: 7,
+        mins: 5,
         html: `
 <p>The final product of most analysis should fit on one page, with an appendix for anyone who wants detail.</p>
 <h3>A one-page structure</h3>
@@ -105,10 +105,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In the Pyramid Principle, what comes first?', o: ['The method', 'The answer or recommendation', 'The raw data', 'The appendix'], a: 1, w: 'Lead with the answer.' },
-      { q: 'App users spend more than other customers. What can you conclude?', o: ['The app causes higher spending', 'They are correlated; big spenders may simply be more likely to install the app', 'The app reduces spending', 'Nothing at all'], a: 1, w: 'You need a fair comparison or experiment to show cause.' },
-      { q: 'Simpson’s paradox is when:', o: ['A trend in combined data reverses within each subgroup', 'Averages equal medians', 'Charts start at zero', 'Data has no outliers'], a: 0, w: 'Always check segments before concluding.' },
-      { q: 'Why include caveats in a recommendation?', o: ['To look humble', 'So decision-makers can judge the risk, and to protect your credibility', 'They are legally required', 'To make the page longer'], a: 1, w: 'Honest limits build trust.' },
+      { q: 'In the Pyramid Principle, what comes first?', o: ['The situation and background', 'The answer or recommendation', 'The key evidence and charts', 'The method and data sources'], a: 1, w: 'Lead with the answer.' },
+      { q: 'App users spend more than other customers. What can you conclude?', o: ['The app causes higher spending, if the gap is large', 'They are correlated; big spenders may simply be more likely to install the app', 'Promoting the app to all customers will raise their spending by roughly the gap we see today', 'Nothing useful, as correlation is meaningless'], a: 1, w: 'You need a fair comparison or experiment to show cause.' },
+      { q: 'Simpson’s paradox is when:', o: ['A trend in combined data reverses within each subgroup', 'A small group shows a huge percentage change from a tiny base', 'A joined table repeats rows and inflates totals without any error message', 'Two unrelated measures move together by chance'], a: 0, w: 'Always check segments before concluding.' },
+      { q: 'Why include caveats in a recommendation?', o: ['To protect yourself if the decision goes wrong and someone asks questions later', 'So decision-makers can judge the risk, and to protect your credibility', 'Because leaders expect a balanced view with pros and cons for every option', 'To show how much work went into the analysis'], a: 1, w: 'Honest limits build trust.' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const PART3: Module[] = [
       {
         id: 'd8l1',
         title: 'Where AI speeds up analysis',
-        mins: 7,
+        mins: 4,
         html: `
 <p>AI assistants such as ChatGPT, Gemini, Claude and Copilot in Excel can cut hours from routine analysis. Used well, they handle the slow parts while you keep the judgement.</p>
 <table class="tbl"><thead><tr><th>Task</th><th>How AI helps</th><th>Your job</th></tr></thead><tbody>
@@ -148,7 +148,7 @@ export const PART3: Module[] = [
       {
         id: 'd8l2',
         title: 'Verify before you present',
-        mins: 7,
+        mins: 4,
         html: `
 <p>AI can produce a confident, well-formatted, completely wrong number. In analysis, that is worse than no answer, because it ends up on a slide in front of leadership.</p>
 <h3>How AI analysis goes wrong</h3>
@@ -166,7 +166,7 @@ export const PART3: Module[] = [
 <li><b>Question every causal claim</b> using Module 7.</li>
 </ol>
 <h3>Data privacy</h3>
-<p>Customer names, phone numbers and similar details are personal data under India's Digital Personal Data Protection Act, 2023, whose duties for companies are being phased in under rules notified in November 2025. Upload it only to tools your company has approved for that data. Often you can share just the column names and a few made-up sample rows, and get the formula or SQL you need without exposing real customers.</p>
+<p>Customer names, phone numbers and similar details are personal data under India's Digital Personal Data Protection Act, 2023, whose duties for companies are being phased in under the DPDP Rules notified on 14 November 2025, with most obligations applying after an 18-month transition. Upload it only to tools your company has approved for that data. Often you can share just the column names and a few made-up sample rows, and get the formula or SQL you need without exposing real customers.</p>
 <div class="note"><b>You own the number</b>If it is on your slide, you are accountable for it, however it was produced.</div>
 <ul class="key"><li>AI can invent or miscalculate numbers confidently.</li><li>Reconcile a total, hand-check samples, re-run the method yourself.</li><li>Share only what approved tools are cleared to hold; use sample rows when you can.</li></ul>`,
         exercise: {
@@ -184,7 +184,7 @@ export const PART3: Module[] = [
       {
         id: 'd8l3',
         title: 'Putting it together',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Here is the whole workflow from this course, in the order you will use it on your next piece of analysis.</p>
 <table class="tbl"><thead><tr><th>Step</th><th>What you do</th><th>Module</th></tr></thead><tbody>
@@ -214,10 +214,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'What is the best way to get useful SQL from an AI assistant?', o: ['Ask "write SQL"', 'Describe the tables, columns, filters and metric, and ask it to explain each step', 'Paste all your customer data', 'Ask it to guess the table names'], a: 1, w: 'Precise context gives correct, checkable SQL.' },
-      { q: 'An AI chat gives a revenue total without running any code on your data. You should:', o: ['Present it', 'Treat it as unverified until you calculate it yourself', 'Round it', 'Ask the AI if it is sure'], a: 1, w: 'Only your own calculation against the data settles it.' },
-      { q: 'Before uploading a customer file to an AI tool, you should check:', o: ['The file size only', 'That the tool is approved for that kind of data, or share only column names and sample rows', 'The chart colours', 'Nothing'], a: 1, w: 'Customer data is personal data under the DPDP Act.' },
-      { q: 'Which step comes first in the workflow?', o: ['Choosing chart colours', 'Agreeing the decision and the metric', 'Writing SQL', 'Building a dashboard'], a: 1, w: 'Everything else depends on the question.' },
+      { q: 'What is the best way to get useful SQL from an AI assistant?', o: ['Paste the full export so it can see the real values, column types and any messy entries', 'Describe the tables, columns, filters and metric, and ask it to explain each step', 'Ask it to act as a senior SQL expert first', 'Ask for the shortest query that gives the answer'], a: 1, w: 'Precise context gives correct, checkable SQL.' },
+      { q: 'An AI chat gives you a revenue total without running any code on your data. You should:', o: ['Use it if it is close to what you expected', 'Treat it as unverified until you calculate it yourself', 'Ask the AI to confirm the figure before using it', 'Present it with a note that AI produced it'], a: 1, w: 'Only your own calculation against the data settles it.' },
+      { q: 'Before uploading a customer file to any AI tool, you should check:', o: ['That the tool promises to delete your uploads once the chat ends and says it will not train on them', 'That the tool is approved for that kind of data, or share only column names and sample rows', 'That names are removed but phone numbers kept', 'That the file is under the tool’s size limit'], a: 1, w: 'Customer data is personal data under the DPDP Act.' },
+      { q: 'Which step comes first in the analysis workflow?', o: ['Pulling, tidying and sanity-checking the data', 'Agreeing the decision and the metric', 'Exploring with pivots and rough charts', 'Writing SQL to get the data'], a: 1, w: 'Everything else depends on the question.' },
     ],
   },
 ];

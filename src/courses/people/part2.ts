@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'p4l1',
         title: 'What to delegate and what to keep',
-        mins: 7,
+        mins: 4,
         html: `
 <p>New managers tend to delegate too little ("it's faster if I do it") or dump work without context ("just handle it"). Good delegation sits in between: you hand over the work and the reason for it, and you stay available.</p>
 <h3>A simple sorting rule</h3>
@@ -47,9 +47,9 @@ export const PART2: Module[] = [
       {
         id: 'p4l2',
         title: 'Match the freedom to the person and the task',
-        mins: 7,
+        mins: 5,
         html: `
-<p>The same person can need close guidance on one task and almost none on another. Grove called this <strong>task-relevant maturity</strong>: how experienced and capable someone is <em>on this particular task</em>. Hersey and Blanchard's Situational Leadership model makes the same point: there is no single best management style, only the right style for this person on this task.</p>
+<p>The same person can need close guidance on one task and almost none on another. Grove called this <strong>task-relevant maturity</strong>: how experienced and capable someone is <em>on this particular task</em>. Hersey and Blanchard's Situational Leadership model makes the same point: there is no single best management style, only the right style for this person on this task. It is widely taught but has limited research support, so treat it as a practical checklist rather than a proven law.</p>
 <table class="tbl"><thead><tr><th>Their readiness on this task</th><th>Your style</th><th>What it looks like</th></tr></thead><tbody>
 <tr><td>New to it, unsure</td><td><b>Direct</b></td><td>Clear steps, examples, frequent check-ins</td></tr>
 <tr><td>Learning, some confidence</td><td><b>Coach</b></td><td>Explain why, discuss options, check in regularly</td></tr>
@@ -75,7 +75,7 @@ export const PART2: Module[] = [
       {
         id: 'p4l3',
         title: 'Goals people can act on',
-        mins: 7,
+        mins: 5,
         html: `
 <p>"Improve customer satisfaction" is a hope, not a goal. A goal people can act on tells them what to achieve, how it will be measured and by when.</p>
 <h3>SMART, used sensibly</h3>
@@ -105,10 +105,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which task should a manager usually keep?', o: ['The weekly report', 'Deciding pay rises and promotions', 'Routine meetings', 'Updating the tracker'], a: 1, w: 'People decisions stay with the manager.' },
-      { q: '“Task-relevant maturity” means:', o: ['How old someone is', 'How capable and experienced someone is on a particular task', 'Their years in the company', 'Their job title'], a: 1, w: 'Readiness depends on the task, not the person overall.' },
-      { q: 'A new joiner is doing a task for the first time. The right style is:', o: ['Delegate fully', 'Direct: clear steps and frequent check-ins', 'Leave them alone to learn', 'Do it for them forever'], a: 1, w: 'Beginners need structure, then you step back as they grow.' },
-      { q: 'Which is a well-written key result?', o: ['Delight customers', 'Raise renewal rate from 84% to 90% by Q4', 'Work harder on renewals', 'Be the best team'], a: 1, w: 'Measurable, with a baseline, a target and a date.' },
+      { q: 'Which task should a manager usually keep?', o: ['Running the weekly renewals report', 'Deciding pay rises and promotions', 'Representing the team in routine meetings', 'Training new joiners on the tracker'], a: 1, w: 'People decisions stay with the manager.' },
+      { q: '“Task-relevant maturity” means:', o: ['How senior and experienced someone is across their whole career', 'How capable and experienced someone is on a particular task', 'How long someone has worked at the company overall', 'How calm and mature someone is under pressure'], a: 1, w: 'Readiness depends on the task, not the person overall.' },
+      { q: 'A new joiner is doing a task for the first time. The right style is:', o: ['Delegate: agree the outcome, then step back fully', 'Direct: clear steps and frequent check-ins', 'Support: ask for their plan and encourage', 'Hands-off: let them learn by trial and error'], a: 1, w: 'Beginners need structure, then you step back as they grow.' },
+      { q: 'Which is a well-written key result?', o: ['Delight customers at every renewal conversation this year', 'Raise renewal rate from 84% to 90% by Q4', 'Run a renewal campaign in Q4', 'Be the best renewals team in India'], a: 1, w: 'Measurable, with a baseline, a target and a date.' },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const PART2: Module[] = [
       {
         id: 'p5l1',
         title: 'What really motivates people',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Managers often assume money is the main motivator. Research says it is more complicated, and that is good news, because most of what motivates people is in your control.</p>
 <h3>Herzberg: dissatisfiers and motivators</h3>
@@ -128,7 +128,7 @@ export const PART2: Module[] = [
 <tr><td>Pay, job security, working conditions, policies, relationship with the boss</td><td>Achievement, recognition, interesting work, responsibility, growth</td></tr>
 <tr><td>When poor, they cause dissatisfaction</td><td>When present, they create real motivation</td></tr>
 <tr><td>Fixing them removes complaints but rarely inspires</td><td>These drive effort and commitment</td></tr></tbody></table>
-<p>Unfair or below-market pay will drive people away. But a pay rise alone rarely makes someone love their work.</p>
+<p>Unfair or below-market pay will drive people away. But a pay rise alone rarely makes someone love their work. Herzberg's method has been criticised and later studies found the split less clean (pay and recognition can affect both satisfaction and dissatisfaction), so use the model as a lens, not a rule.</p>
 <h3>Autonomy, mastery, purpose</h3>
 <p>Daniel Pink's <i>Drive</i> (2009) summarises decades of motivation research into three needs for thinking work:</p>
 <ul>
@@ -155,7 +155,7 @@ export const PART2: Module[] = [
       {
         id: 'p5l2',
         title: 'Recognition that works',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Recognition is one of the cheapest and most powerful tools a manager has, and one of the most often wasted. "Great job, team!" every Friday becomes background noise.</p>
 <h3>Make it specific, timely and personal</h3>
@@ -185,9 +185,9 @@ export const PART2: Module[] = [
       {
         id: 'p5l3',
         title: 'Spotting burnout and disengagement early',
-        mins: 7,
+        mins: 5,
         html: `
-<p>The World Health Organization describes burnout in its International Classification of Diseases (ICD-11) as an occupational phenomenon resulting from chronic workplace stress that has not been successfully managed. It shows up in three ways: exhaustion, growing mental distance or cynicism about the job, and reduced effectiveness.</p>
+<p>The World Health Organization describes burnout in its International Classification of Diseases (ICD-11) as a syndrome resulting from chronic workplace stress that has not been successfully managed. It is classed as an occupational phenomenon, not a medical condition. It shows up in three ways: exhaustion, growing mental distance or cynicism about the job, and reduced professional effectiveness. You are not there to diagnose anyone; your job is to notice changes and fix what is in your control.</p>
 <h3>Early warning signs</h3>
 <table class="tbl"><thead><tr><th>Watch for</th><th>What it can look like</th></tr></thead><tbody>
 <tr><td>Change from their normal</td><td>A usually chatty person goes quiet; a careful person starts making errors</td></tr>
@@ -202,7 +202,7 @@ export const PART2: Module[] = [
 <li><b>Model it:</b> take your own leave, and do not send late-night messages that imply instant replies are expected.</li>
 <li><b>Point to support:</b> your company's employee assistance programme or HR, if available. You are a manager, not a counsellor.</li>
 </ol>
-<div class="note"><b>Know your limits</b>If someone mentions thoughts of self-harm or is in crisis, do not try to handle it alone. Involve HR and professional support immediately. In India, the government's free Tele-MANAS mental health helpline is 14416; in an emergency, call 112.</div>
+<div class="note"><b>Know your limits</b>If someone mentions thoughts of suicide or self-harm, take it seriously, listen calmly without judging, and do not try to handle it alone. Encourage them to contact professional help now: in India, the government's free, 24x7 Tele-MANAS helpline is 14416 (or 1-800-891-4416). If there is immediate danger, call 112 and stay with them until help arrives. Involve HR or your employee assistance programme, sharing only what is needed to keep the person safe.</div>
 <div class="apply"><b>Try it at work</b><ol><li>For each person, write down one thing you know motivates them. If you are not sure, ask in your next one-on-one: "What part of your work gives you the most energy?"</li><li>Give one specific, timely piece of recognition this week, in the form that person prefers.</li><li>Check your team's leave records: has anyone not taken leave for months? Talk to them.</li></ol></div>
 <ul class="key"><li>Burnout: exhaustion, cynicism, reduced effectiveness.</li><li>Watch for change from someone's normal.</li><li>Fix workload and priorities; point to professional support when needed.</li></ul>`,
         exercise: {
@@ -216,10 +216,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In Herzberg’s model, pay is mainly:', o: ['A motivator', 'A hygiene factor: unfair pay causes dissatisfaction but pay rarely motivates on its own', 'Irrelevant', 'The only thing that matters'], a: 1, w: 'Fix unfair pay, but look to motivators for commitment.' },
+      { q: 'In Herzberg’s model, pay is mainly:', o: ['A motivator: higher pay creates lasting commitment to the work', 'A hygiene factor: unfair pay mainly causes dissatisfaction', 'Irrelevant: people work mainly for meaning', 'A motivator, but mainly for junior and entry-level employees'], a: 1, w: 'Fix unfair pay, but look to motivators for commitment.' },
       { q: 'Daniel Pink’s three drivers of motivation for thinking work are:', o: ['Money, fear and status', 'Autonomy, mastery and purpose', 'Rules, rewards and reviews', 'Speed, scale and size'], a: 1, w: 'All three are largely within a manager’s influence.' },
-      { q: 'Which recognition is most effective?', o: ['"Great job, everyone" every week', 'A specific thank-you for what someone did and its result, soon after', 'A mention in the annual review only', 'A generic certificate'], a: 1, w: 'Specific and timely recognition teaches and motivates.' },
-      { q: 'An early sign of burnout is most often:', o: ['Taking a planned holiday', 'A clear change from someone’s usual behaviour, such as withdrawal or more errors', 'Asking for a training course', 'Disagreeing in a meeting'], a: 1, w: 'Look for change from their normal, then ask privately.' },
+      { q: 'Which recognition is most effective?', o: ['A "great job, everyone" message to the whole team every Friday afternoon', 'A specific thank-you for what someone did and its result, soon after', 'A detailed mention in the annual review, months later', 'A certificate given to the whole team each quarter'], a: 1, w: 'Specific and timely recognition teaches and motivates.' },
+      { q: 'An early sign of burnout is most often:', o: ['Taking a long planned holiday', 'A change from their usual behaviour, such as withdrawal', 'Asking to join a training course', 'Disagreeing strongly in a team meeting'], a: 1, w: 'Look for change from their normal, then ask privately.' },
     ],
   },
   {
@@ -230,7 +230,7 @@ export const PART2: Module[] = [
       {
         id: 'p6l1',
         title: 'Psychological safety',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Harvard professor Amy Edmondson defined <strong>psychological safety</strong> in 1999 as a shared belief that the team is safe for interpersonal risk-taking: people can ask questions, admit mistakes and disagree without being punished or humiliated.</p>
 <h3>What Google found</h3>
@@ -266,7 +266,7 @@ export const PART2: Module[] = [
       {
         id: 'p6l2',
         title: 'Team meetings worth attending',
-        mins: 6,
+        mins: 4,
         html: `
 <p>A bad weekly meeting wastes an hour for every person in it. For a team of eight, that is eight hours a week, or about 400 hours a year.</p>
 <h3>Before: is a meeting even needed?</h3>
@@ -293,14 +293,14 @@ export const PART2: Module[] = [
           prompt: 'Fix the meeting.',
           questions: [
             { q: 'Rohan’s weekly meeting is 60 minutes of each person reading their ticket status aloud. Best fix?', o: ['Make it 90 minutes so everyone has time', 'Move status to a shared tracker read beforehand, and use 30 minutes for blockers and decisions', 'Cancel all team meetings', 'Let only Rohan speak'], a: 1, w: 'Written status frees the meeting for what needs discussion.' },
-            { q: 'A meeting ends with a good discussion but no notes. A week later, nobody remembers what was decided. What was missing?', o: ['A longer meeting', 'Recorded decisions and actions with owners and dates, shared afterwards', 'More attendees', 'Snacks'], a: 1, w: 'Without written actions and owners, decisions fade.' },
+            { q: 'A meeting ends with a good discussion but no notes. A week later, nobody remembers what was decided. What was missing?', o: ['A longer meeting', 'Recorded decisions and actions with owners and dates, shared afterwards', 'More attendees', 'A follow-up meeting to discuss it again'], a: 1, w: 'Without written actions and owners, decisions fade.' },
           ],
         },
       },
       {
         id: 'p6l3',
         title: 'Conflict between team members',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Some conflict is healthy: disagreement about ideas, approaches and priorities makes decisions better. What hurts teams is conflict that becomes personal, or is avoided until it explodes.</p>
 <h3>Task conflict versus relationship conflict</h3>
@@ -315,7 +315,7 @@ export const PART2: Module[] = [
 <li><b>Find the shared goal</b> (usually the customer or the team's target) and agree specific changes on both sides.</li>
 <li><b>Follow up</b> after a week or two to check it is holding.</li>
 </ol>
-<div class="note"><b>Know when it is not just conflict</b>Harassment, discrimination or bullying are not "personality clashes". In India, the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, known as the POSH Act, requires every workplace with 10 or more employees to set up an Internal Committee (often called the ICC) to handle complaints; smaller workplaces are covered by a district-level Local Committee. As a manager, take any such complaint seriously, keep it confidential, and route it to the right channel straight away.</div>
+<div class="note"><b>Know when it is not just conflict</b>Harassment, discrimination or bullying are not "personality clashes". In India, the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, known as the POSH Act, requires every employer with 10 or more employees to set up an Internal Committee (often called the ICC) to handle complaints; smaller workplaces are covered by a district-level Local Committee. The Act protects women, though many company policies extend the same process to everyone. A complaint is normally due within three months of the incident. As a manager, take any such complaint seriously, keep it confidential, do not investigate or mediate it yourself, and route it to the Internal Committee (or the channel your policy names) straight away.</div>
 <div class="apply"><b>Try it at work</b><ol><li>At your next team meeting, ask "What am I missing?" before deciding anything, and go round the room so the quietest people speak.</li><li>Look at your recurring meetings: cut one, shorten one, or turn one into a written update.</li><li>If two people on your team are in quiet conflict, meet each separately this week.</li></ol></div>
 <ul class="key"><li>Encourage task conflict; resolve relationship conflict early.</li><li>Separately first, then together, with ground rules and a shared goal.</li><li>Harassment complaints go to the formal channel, such as the POSH Internal Committee.</li></ul>`,
         exercise: {
@@ -325,17 +325,17 @@ export const PART2: Module[] = [
           items: [
             ['Aman and Divya disagree on whether to offer a discount to keep a client', 0, 'A disagreement about the work itself.'],
             ['Aman says Divya "never pulls her weight" and they have stopped talking', 1, 'It has become personal. Step in early.'],
-            ['A team member reports repeated unwelcome comments of a sexual nature from a colleague', 2, 'This is harassment and goes to the POSH Internal Committee.'],
+            ['A woman on the team reports repeated unwelcome comments of a sexual nature from a male colleague', 2, 'This is harassment and goes to the POSH Internal Committee.'],
             ['Two team members debate which tool to use for customer notes', 0, 'Healthy debate about approach.'],
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'Psychological safety means:', o: ['Everyone agrees all the time', 'People can ask questions, admit mistakes and disagree without fear of punishment', 'Nobody is ever criticised', 'Low performance standards'], a: 1, w: 'Safety and high standards go together.' },
-      { q: 'In Google’s Project Aristotle, which team dynamic mattered most?', o: ['Team size', 'Psychological safety', 'Seniority of members', 'Office location'], a: 1, w: 'How the team works together mattered more than who was on it.' },
-      { q: 'A team meeting is mainly people reading status updates. The best change is:', o: ['Make it longer', 'Share status in writing first and use the meeting for decisions and blockers', 'Add more people', 'Hold it daily'], a: 1, w: 'Meet to discuss and decide; inform in writing.' },
-      { q: 'Under India’s POSH Act, employers with 10 or more employees must:', o: ['Hire a psychologist', 'Set up an Internal Committee to handle sexual harassment complaints', 'Ban office relationships', 'Install cameras'], a: 1, w: 'Complaints go to the Internal Committee, confidentially and promptly.' },
+      { q: 'Psychological safety means:', o: ['People are protected from any criticism of their work or ideas', 'People can speak up, admit mistakes and disagree without fear', 'The team reaches agreement before any decision', 'Standards are relaxed a little so that people feel comfortable'], a: 1, w: 'Safety and high standards go together.' },
+      { q: 'In Google’s Project Aristotle, which team dynamic mattered most?', o: ['Team size', 'Psychological safety', 'Seniority of members', 'Dependability'], a: 1, w: 'How the team works together mattered more than who was on it.' },
+      { q: 'A team meeting is mainly people reading status updates. The best change is:', o: ['Hold it daily so each update is shorter', 'Share status in writing; meet for decisions and blockers', 'Give each person a strict two-minute slot', 'Invite leadership so the status updates reach them directly and quickly'], a: 1, w: 'Meet to discuss and decide; inform in writing.' },
+      { q: 'Under India’s POSH Act, employers with 10 or more employees must:', o: ['Refer every complaint to the local police station', 'Set up an Internal Committee to handle sexual harassment complaints', 'Appoint one senior HR manager to investigate and decide every complaint alone', 'Ban romantic relationships between employees'], a: 1, w: 'Complaints go to the Internal Committee, confidentially and promptly.' },
     ],
   },
 ];

@@ -10,9 +10,9 @@ export const PART1: Module[] = [
       {
         id: 'j1l1',
         title: 'What a project is, and what a project manager does',
-        mins: 7,
+        mins: 5,
         html: `
-<p>A <strong>project</strong> is temporary work to create something unique: a new branch, a software rollout, a product launch, a wedding. It has a start and an end. <strong>Operations</strong>, by contrast, is the ongoing work that keeps things running: billing customers every month, running the branch once it is open.</p>
+<p>A <strong>project</strong> is temporary work to create something unique: a new branch, a software rollout, a product launch, a wedding. It has a start and an end. <strong>Operations</strong>, by contrast, is the ongoing work that keeps things running: billing customers every month, running the branch once it is open. Related projects managed together for shared benefits form a <strong>programme</strong>; all the projects and programmes an organisation chooses to fund form its <strong>portfolio</strong>.</p>
 <p>The project manager owns <em>how</em> the work gets delivered: planning, coordinating people, tracking progress, managing risk and keeping everyone informed. (The <em>product</em> manager owns what to build and why; the two roles work closely but are different.)</p>
 <h3>The constraints every project lives with</h3>
 <p>The classic picture is a triangle of <b>scope</b> (what you deliver), <b>time</b> and <b>cost</b>, with <b>quality</b> in the middle. Change one and the others move. Want it sooner? You will need more money, less scope, or you will put quality at risk. Modern guidance adds risk, resources and benefits, but the core trade-off holds.</p>
@@ -36,7 +36,7 @@ export const PART1: Module[] = [
       {
         id: 'j1l2',
         title: 'Predictive, agile or hybrid?',
-        mins: 8,
+        mins: 4,
         html: `
 <table class="tbl"><thead><tr><th></th><th>Predictive (often called waterfall)</th><th>Agile</th></tr></thead><tbody>
 <tr><td><b>Planning</b></td><td>Plan most of the work up front</td><td>Plan a little, then adjust every few weeks</td></tr>
@@ -68,7 +68,7 @@ export const PART1: Module[] = [
       {
         id: 'j1l3',
         title: 'Why projects fail, and what good PMs do differently',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Projects rarely fail because of one dramatic event. They fail through a pile-up of small, predictable problems that nobody acted on early.</p>
 <table class="tbl"><thead><tr><th>Common cause</th><th>What it looks like</th><th>Prevention (and the module)</th></tr></thead><tbody>
@@ -91,17 +91,17 @@ export const PART1: Module[] = [
           type: 'choice',
           prompt: 'Which cause, and which fix?',
           questions: [
-            { q: 'Every week a branch manager asks Arjun for "one more small report". No dates or budgets change. This is:', o: ['Good stakeholder engagement', 'Scope creep: route requests through change control and assess their impact', 'Normal and harmless', 'A schedule risk only'], a: 1, w: 'Unmanaged additions quietly sink the date and budget.' },
-            { q: 'A project has reported "green" for four months, and suddenly reports it will be three months late. What was most likely missing?', o: ['A bigger team', 'Objective progress tracking and honest, early reporting', 'More meetings', 'A Gantt chart colour scheme'], a: 1, w: 'Earned value and clear status rules expose slippage early.' },
+            { q: 'Every week a branch manager asks Arjun for "one more small report". No dates or budgets change. This is:', o: ['Good stakeholder engagement worth encouraging', 'Scope creep: route requests through change control and assess their impact', 'Normal, since no date or budget has moved', 'A schedule risk only, for the risk register'], a: 1, w: 'Unmanaged additions quietly sink the date and budget.' },
+            { q: 'A project has reported "green" for four months, and suddenly reports it will be three months late. What was most likely missing?', o: ['A larger team, so that the work could have kept pace with the plan', 'Objective progress tracking (such as earned value) and honest, early reporting', 'More frequent status meetings with the sponsor and the steering group', 'A detailed Gantt chart with every task broken down to the day'], a: 1, w: 'Earned value and clear status rules expose slippage early.' },
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'Which is a project rather than operations?', o: ['Daily customer support', 'Launching a new product in a new city', 'Monthly payroll', 'Routine maintenance'], a: 1, w: 'Temporary, unique work with an end date.' },
-      { q: 'If a sponsor wants the same scope delivered sooner, what usually has to give?', o: ['Nothing', 'Cost goes up or quality is put at risk', 'Scope automatically grows', 'Risk disappears'], a: 1, w: 'Scope, time and cost trade off; quality sits in the middle.' },
-      { q: 'An agile approach suits best when:', o: ['Requirements are fixed and changes are very costly', 'Requirements are uncertain and users can give quick feedback', 'There is a legal contract for a fixed design', 'The team is very large and spread out'], a: 1, w: 'Short cycles with feedback reduce the risk of building the wrong thing.' },
-      { q: 'Which is one of the six principles in the PMBOK Guide, Eighth Edition?', o: ['Minimise documentation', 'Focus on value', 'Always use waterfall', 'Avoid stakeholders'], a: 1, w: 'The six: holistic view, value, quality, accountable leadership, sustainability, empowered teams.' },
+      { q: 'Which is a project rather than operations?', o: ['Running the daily customer support desk in the new city', 'Launching a new product in a new city', 'Processing monthly payroll for all staff in every branch', 'Routine quarterly maintenance of the branch equipment'], a: 1, w: 'Temporary, unique work with an end date.' },
+      { q: 'If a sponsor wants the same scope delivered sooner, what usually has to give?', o: ['Nothing, if the team is told the new date clearly enough', 'Cost goes up or quality is put at risk, because more work must fit in less time', 'Scope automatically grows to fill the time available', 'Risk disappears, because there is less time for things to go wrong'], a: 1, w: 'Scope, time and cost trade off; quality sits in the middle.' },
+      { q: 'An agile approach suits best when:', o: ['Requirements are fixed and any later change is very costly', 'Requirements are uncertain and users can give quick feedback', 'There is a legal contract for a fixed and fully approved design', 'The team is very large, spread out and rarely meets real users'], a: 1, w: 'Short cycles with feedback reduce the risk of building the wrong thing.' },
+      { q: 'Which is one of the six principles in the PMBOK Guide, Eighth Edition?', o: ['Minimise documentation', 'Focus on value', 'Follow a fixed life cycle', 'Plan everything up front'], a: 1, w: 'The six: holistic view, value, quality, accountable leadership, sustainability, empowered teams.' },
     ],
   },
   {
@@ -112,7 +112,7 @@ export const PART1: Module[] = [
       {
         id: 'j2l1',
         title: 'Business case and success criteria',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Before planning tasks, be clear why the project exists. The <strong>business case</strong> explains the problem, the expected benefits and the cost, so leaders can decide whether it is worth doing.</p>
 <h3>A short business case</h3>
@@ -147,7 +147,7 @@ export const PART1: Module[] = [
       {
         id: 'j2l2',
         title: 'Stakeholders: find them, map them, engage them',
-        mins: 8,
+        mins: 4,
         html: `
 <p>A <strong>stakeholder</strong> is anyone who affects the project or is affected by it. Missing one important stakeholder is one of the fastest ways to get a project blocked late.</p>
 <h3>1. Identify</h3>
@@ -175,7 +175,7 @@ export const PART1: Module[] = [
       {
         id: 'j2l3',
         title: 'The project charter',
-        mins: 7,
+        mins: 4,
         html: `
 <p>The <strong>project charter</strong> is a short document, often one or two pages, that formally starts the project and gives the project manager authority to use resources. When there is confusion later, the charter is what everyone goes back to.</p>
 <h3>What goes in it</h3>
@@ -188,7 +188,7 @@ export const PART1: Module[] = [
 <tr><td>Key risks and assumptions</td><td>Vendor available on time; branch data can be cleaned</td></tr>
 <tr><td>Roles</td><td>Sponsor: COO. Project manager: Arjun, with authority to assign the core team</td></tr>
 <tr><td>Approval</td><td>Signed by the sponsor</td></tr></tbody></table>
-<div class="note"><b>Write the "out of scope" line</b>Saying explicitly what the project will not do prevents half of all future arguments. "Lab equipment integration is not part of this project" is worth more than a page of in-scope detail.</div>
+<div class="note"><b>Write the "out of scope" line</b>Saying explicitly what the project will not do prevents many future arguments. "Lab equipment integration is not part of this project" is worth more than a page of in-scope detail.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Write a one-page charter for your project: purpose, success criteria, scope in and out, milestones, budget, risks, roles.</li><li>List at least ten stakeholders and place each on the power-interest grid.</li><li>Book a short conversation with the one stakeholder you know least about.</li></ol></div>
 <ul class="key"><li>The charter authorises the project and the PM.</li><li>Purpose, objectives, scope in and out, milestones, budget, risks, roles.</li><li>Always write what is out of scope.</li></ul>`,
         exercise: {
@@ -196,16 +196,16 @@ export const PART1: Module[] = [
           prompt: 'Charter decisions.',
           questions: [
             { q: 'Who should sign the project charter?', o: ['The newest team member', 'The project sponsor', 'The vendor', 'Nobody; it is informal'], a: 1, w: 'The sponsor authorises the project and the PM’s use of resources.' },
-            { q: 'Two months in, a director insists lab equipment integration "was always part of this". What helps most?', o: ['Agreeing to add it at no change in date', 'The signed charter, which lists it as out of scope, plus the change-control process', 'Avoiding the director', 'Starting it quietly'], a: 1, w: 'A clear out-of-scope line turns an argument into a change request with a real cost and date.' },
+            { q: 'Two months in, a director insists lab equipment integration "was always part of this". What helps most?', o: ['Agreeing to add it, but asking for the date to stay the same', 'The signed charter showing it out of scope, plus change control', 'Asking the sponsor to overrule the director without discussing it', 'Starting the work quietly so that the director stays supportive'], a: 1, w: 'A clear out-of-scope line turns an argument into a change request with a real cost and date.' },
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'What does a business case explain?', o: ['Daily tasks', 'Why the project is worth doing: problem, options, cost and benefits', 'The team’s holiday calendar', 'The software code'], a: 1, w: 'It supports the decision to invest.' },
-      { q: 'Which is a measurable success criterion?', o: ['A better billing experience', 'Month-end reporting in 2 working days by September', 'Happy staff', 'Modern technology'], a: 1, w: 'It has a measure and a date.' },
+      { q: 'What does a business case explain?', o: ['The detailed schedule of tasks and owners', 'Why the project is worth doing: problem, options, cost and benefits', 'The rules for approving changes once work starts', 'Who is responsible and accountable for each deliverable'], a: 1, w: 'It supports the decision to invest. Schedules, change rules and RACI come later, in planning.' },
+      { q: 'Which is a measurable success criterion?', o: ['A better billing experience for patients and branch staff', 'Month-end reporting in 2 working days by September', 'Happy, well-trained staff who like the new system', 'Modern, cloud-based technology across all twelve branches'], a: 1, w: 'It has a measure and a date.' },
       { q: 'A stakeholder with high power and low interest should be:', o: ['Managed closely', 'Kept satisfied', 'Kept informed', 'Ignored'], a: 1, w: 'Brief, focused updates and no surprises.' },
-      { q: 'What formally authorises a project and its manager?', o: ['The Gantt chart', 'The project charter', 'The risk register', 'A team chat group'], a: 1, w: 'The sponsor-signed charter.' },
+      { q: 'What formally authorises a project and its manager?', o: ['The Gantt chart', 'The project charter', 'The risk register', 'The kick-off meeting minutes'], a: 1, w: 'The sponsor-signed charter.' },
     ],
   },
   {
@@ -216,7 +216,7 @@ export const PART1: Module[] = [
       {
         id: 'j3l1',
         title: 'Collecting requirements',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Requirements describe what the project must deliver for the stakeholders to be satisfied. Unclear requirements are behind a large share of rework, delay and disappointment.</p>
 <h3>Ways to collect them</h3>
@@ -231,7 +231,7 @@ export const PART1: Module[] = [
 <table class="tbl"><thead><tr><th>Weak</th><th>Testable</th></tr></thead><tbody>
 <tr><td>The system should be fast</td><td>A bill for up to 20 tests is generated in under 3 seconds</td></tr>
 <tr><td>Reports should be easy</td><td>A branch manager can produce the daily collection report in 3 clicks</td></tr>
-<tr><td>Support GST</td><td>Every invoice shows GSTIN, HSN/SAC code and tax split as required for B2B invoices</td></tr></tbody></table>
+<tr><td>Handle GST correctly</td><td>Each bill line carries the GST treatment finance has defined (diagnostic tests by a clinical establishment are generally exempt; any taxable items are taxed at the configured rate), checked on 50 sample bills signed off by finance</td></tr></tbody></table>
 <h3>Prioritise with MoSCoW</h3>
 <p>Label each requirement <b>Must</b> have, <b>Should</b> have, <b>Could</b> have, or <b>Won't</b> have this time. When time runs short, everyone already knows what gets cut.</p>
 <ul class="key"><li>Interview, run workshops, observe, read documents, prototype.</li><li>Write requirements that can be tested.</li><li>Use MoSCoW so cuts are agreed in advance.</li></ul>`,
@@ -250,7 +250,7 @@ export const PART1: Module[] = [
       {
         id: 'j3l2',
         title: 'The work breakdown structure (WBS)',
-        mins: 8,
+        mins: 4,
         html: `
 <p>A <strong>work breakdown structure</strong> breaks the whole project into smaller pieces of deliverable work, level by level, until each piece is small enough to estimate, assign and track. It is the backbone of the schedule, the budget and the risk list.</p>
 <h3>Example (top two levels)</h3>
@@ -275,15 +275,15 @@ export const PART1: Module[] = [
           type: 'choice',
           prompt: 'Apply the WBS rules.',
           questions: [
-            { q: 'Arjun’s WBS has configuration, migration, reports and go-live, but no training. Staff training is in scope. What rule is broken?', o: ['MoSCoW', 'The 100% rule: all in-scope work must appear in the WBS', 'Critical path', 'Earned value'], a: 1, w: 'Missing work means missing time and budget.' },
-            { q: 'Which is the better lowest-level WBS item?', o: ['"Data"', '"Branch 1 to 4 patient records migrated and reconciled"', '"Work hard on migration"', '"Phase 2"'], a: 1, w: 'A specific deliverable that can be estimated and checked.' },
+            { q: 'Arjun’s WBS has configuration, migration, reports and go-live, but no training. Staff training is in scope. What rule is broken?', o: ['MoSCoW: training must have been labelled Won’t have', 'The 100% rule: all in-scope work must appear in the WBS', 'Critical path: training has float, so it can be left out', 'Earned value: training has no budget assigned to it yet'], a: 1, w: 'Missing work means missing time and budget.' },
+            { q: 'Which is the better lowest-level WBS item?', o: ['"Data migration phase: all branches, all records"', '"Branch 1 to 4 patient records migrated and reconciled"', '"Work on the data migration until the vendor and team are happy"', '"Phase 2: everything after the pilot go-live"'], a: 1, w: 'A specific deliverable that can be estimated and checked.' },
           ],
         },
       },
       {
         id: 'j3l3',
         title: 'Scope creep and change control',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Change is normal. Unmanaged change is what sinks projects. <strong>Scope creep</strong> is the slow growth of scope without matching changes to time, budget or resources.</p>
 <h3>A simple change control process</h3>
@@ -314,9 +314,9 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which requirement is testable?', o: ['"The app must be intuitive"', '"A bill for up to 20 tests is generated in under 3 seconds"', '"Reports should look modern"', '"Performance must be good"'], a: 1, w: 'It has a measurable pass or fail.' },
-      { q: 'The 100% rule of a WBS means:', o: ['Every task is 100% complete', 'The WBS contains all the work in scope, and nothing outside it', 'The team works 100% of the time', 'All estimates are certain'], a: 1, w: 'If it is not in the WBS, it is not in the project.' },
-      { q: 'What should happen first when a stakeholder requests a change?', o: ['Start the work immediately', 'Log it and assess its impact on scope, time, cost and risk', 'Reject it', 'Ignore it'], a: 1, w: 'Then the right person decides with the facts.' },
+      { q: 'Which requirement is testable?', o: ['"The app must be intuitive and easy for every user at every branch"', '"A bill for up to 20 tests is generated in under 3 seconds"', '"Reports should look modern and professional"', '"Performance must be good, even at peak hours"'], a: 1, w: 'It has a measurable pass or fail.' },
+      { q: 'The 100% rule of a WBS means:', o: ['Every task is 100% complete before the next one starts', 'The WBS contains all the work in scope, and nothing outside it', 'The team is allocated to the project for 100% of its working time', 'All estimates are 100% certain before the baseline is approved'], a: 1, w: 'If it is not in the WBS, it is not in the project.' },
+      { q: 'What should happen first when a stakeholder requests a change?', o: ['Start it if it looks small, and tell the sponsor afterwards', 'Log it and assess its impact on scope, time, cost and risk', 'Reject it, because the scope has been signed off', 'Ask the sponsor to approve it straight away'], a: 1, w: 'Then the right person decides with the facts. Approving or rejecting before the impact is known is guessing.' },
       { q: 'Team members adding features nobody requested is called:', o: ['Change control', 'Gold-plating', 'Critical path', 'MoSCoW'], a: 1, w: 'It consumes time and adds risk without agreed value.' },
     ],
   },

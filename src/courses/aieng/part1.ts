@@ -10,7 +10,7 @@ export const PART1: Module[] = [
       {
         id: 'e1l1',
         title: 'Your first API call',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Every AI feature starts the same way: your code sends text to a model through an API and gets text back. Chip Huyen's <i>AI Engineering</i> (2024) describes the field as building applications on top of these ready-made foundation models, rather than training models from scratch. That is what this course teaches.</p>
 <h3>The shape of a request</h3>
@@ -40,7 +40,7 @@ response = client.messages.create(
 print("".join(b.text for b in response.content if b.type == "text"))
 print(response.stop_reason, response.usage.input_tokens, response.usage.output_tokens)</code></pre>
 <h3>The model has no memory</h3>
-<p>The API is stateless: each request stands alone. To hold a conversation, your app sends the earlier messages again every time. That is why long chats get slower and more expensive: you pay for the whole history on every turn.</p>
+<p>The basic messages API is stateless: each request stands alone. To hold a conversation, your app sends the earlier messages again every time. That is why long chats get slower and more expensive: you pay for the whole history on every turn. Some providers now offer optional server-side conversation state (for example OpenAI's <code>previous_response_id</code>). These save you resending the text, but the model still reads the history, and it is still billed as input (cached tokens at a discount). Your app still owns what goes into the conversation.</p>
 <div class="case"><b>Running case: Vikram</b>Throughout this course you will follow Vikram, a backend developer at a Bengaluru insurance start-up (a made-up company, built from real situations). He has been asked to build "PolicyPal", an assistant that answers customers' questions about their health policies from the company's own documents, and later checks claim status for them. You will build it with him, step by step.</div>
 <ul class="key"><li>A request is a list of messages with roles: system, user, assistant.</li><li>The API is stateless; your app resends history each turn.</li><li>Provider SDKs differ in names but share the same shape.</li></ul>`,
         exercise: {
@@ -55,18 +55,18 @@ print(response.stop_reason, response.usage.input_tokens, response.usage.output_t
       {
         id: 'e1l2',
         title: 'Parameters that matter',
-        mins: 7,
+        mins: 5,
         html: `
 <table class="tbl"><thead><tr><th>Parameter</th><th>What it does</th><th>Practical advice</th></tr></thead><tbody>
 <tr><td><b>model</b></td><td>Which model answers</td><td>Larger models are smarter but slower and dearer. Start with a capable model, then test whether a smaller one is good enough</td></tr>
 <tr><td><b>max_tokens</b></td><td>The cap on the length of the reply</td><td>Set it to what the task needs. It limits cost and runaway answers; too low cuts replies off mid-sentence</td></tr>
-<tr><td><b>temperature</b></td><td>How much randomness in word choice</td><td>Lower (around 0 to 0.3) for factual, consistent tasks; higher for brainstorming. Many current reasoning models, including Anthropic's latest Claude models and OpenAI's reasoning models, reject it or allow only the default, so check before sending it. On those, get consistency from clear instructions, examples and structured output</td></tr>
+<tr><td><b>temperature</b></td><td>How much randomness in word choice</td><td>Where a model accepts it: lower (around 0 to 0.3) for factual, consistent tasks; higher for brainstorming. Many current models accept only the default: Claude 4.7 and later, and OpenAI's reasoning models. From Anthropic's API version 2026-10-21 (Python SDK 2.x), sending it at all returns an error. On those, get consistency from clear instructions, examples, structured output and evaluation, not from sampling settings</td></tr>
 <tr><td><b>stop sequences</b></td><td>Text that ends generation</td><td>Useful for structured formats</td></tr>
 <tr><td><b>stream</b></td><td>Send the reply piece by piece as it is generated</td><td>Use in chat interfaces so users see text appear immediately</td></tr></tbody></table>
 <h3>Tokens, again</h3>
 <p>You pay per token, separately for input and output, and output tokens usually cost several times more than input tokens. In English a token is very roughly half to three-quarters of a word, depending on the model's tokenizer; Hindi and other Indian languages usually need more tokens for the same text. Every request also has a <b>context window</b> limit: input plus output must fit.</p>
 <h3>Check why it stopped</h3>
-<p>Responses report a stop reason, such as finishing naturally or hitting <code>max_tokens</code>. Log it. If many replies stop at the token cap, your answers are being cut off.</p>
+<p>Responses report a stop reason, such as finishing naturally (<code>end_turn</code> on Anthropic, <code>stop</code> on OpenAI Chat Completions), hitting <code>max_tokens</code>, asking for a tool, or refusing. Log it, and handle each one: a reply that stopped at the token cap is incomplete and should not be shown as a finished answer. Newer models tokenise differently, so re-measure token counts when you switch models.</p>
 <ul class="key"><li>Choose the smallest model that does the job well, after testing.</li><li>Set max_tokens; use low temperature for factual tasks where the model accepts it.</li><li>Stream in chat UIs; log the stop reason.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -83,11 +83,11 @@ print(response.stop_reason, response.usage.input_tokens, response.usage.output_t
       {
         id: 'e1l3',
         title: 'Keys, environments and the first architecture',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>Never ship your API key</h3>
 <ul>
-<li>Keep keys in environment variables or a secrets manager, never in code or Git. Leaked keys are found and abused within hours.</li>
+<li>Keep keys in environment variables or a secrets manager, never in code or Git. Automated scanners watch public repositories, so a leaked key can be found and abused within minutes.</li>
 <li><b>Never call the model directly from the browser or a mobile app</b> with your key inside. Anyone can extract it. Calls go through your backend.</li>
 <li>Use separate keys for development and production, set spending limits, and rotate a key immediately if it leaks.</li>
 </ul>
@@ -101,7 +101,7 @@ print(response.stop_reason, response.usage.input_tokens, response.usage.output_t
 <li>App shows the answer.</li>
 </ol>
 <p>Every later module adds to this picture: retrieval in step 3, tools in step 4, evaluation and monitoring around all of it.</p>
-<div class="note"><b>Where data goes</b>Your prompts go to the model provider. Read the provider's data-use terms for your plan (many business plans do not train on your data), and check what customer data you are allowed to send under your company's policies and India's DPDP Act.</div>
+<div class="note"><b>Where data goes</b>Your prompts go to the model provider. Read the provider's data-use and retention terms (the major providers say they do not train on API data by default, but consumer chat apps and some free tiers differ, and logs may be kept for a period), and check what customer data you are allowed to send under your company's policies and India's DPDP Act.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Get an API key from a provider (most have a free or low-cost trial), store it in an environment variable, and make your first call from a small backend script.</li><li>Send a two-turn conversation by resending history, and log the stop reason and token counts.</li><li>Set a monthly spending limit on the account.</li></ol></div>
 <ul class="key"><li>Keys in environment variables or a secrets manager, never in code or the browser.</li><li>All model calls go through your backend, which handles auth, prompts, checks and logs.</li><li>Know what data leaves your system and under what terms.</li></ul>`,
         exercise: {
@@ -115,10 +115,10 @@ print(response.stop_reason, response.usage.input_tokens, response.usage.output_t
       },
     ],
     checkpoint: [
-      { q: 'Which role holds standing rules for the whole conversation?', o: ['user', 'assistant', 'system', 'tool'], a: 2, w: 'System prompts set behaviour across turns.' },
-      { q: 'Why do long conversations cost more per turn?', o: ['Providers charge more at night', 'The app resends the growing history as input tokens every turn', 'Temperature rises', 'The model gets tired'], a: 1, w: 'The API is stateless, so history is resent and billed.' },
-      { q: 'For extracting fields from documents, on a model that accepts a temperature setting, temperature should usually be:', o: ['High', 'Low', 'Random', 'Irrelevant'], a: 1, w: 'Low randomness gives consistent extractions.' },
-      { q: 'Where should model API calls be made from?', o: ['The user’s browser', 'Your backend server', 'A public spreadsheet', 'The mobile app directly'], a: 1, w: 'Keep keys and control on the server.' },
+      { q: 'Which role holds standing rules for the whole conversation?', o: ['user', 'assistant', 'tool', 'system'], a: 3, w: 'System prompts set behaviour across turns.' },
+      { q: 'Why do long conversations cost more per turn?', o: ['The growing history is resent as input each turn', 'Output tokens are priced higher as the chat grows', 'The provider adds a per-turn memory storage fee', 'The model re-reads its own saved memory of you'], a: 0, w: 'The API is stateless, so history is resent and billed.' },
+      { q: 'For extracting fields from documents, on a model that accepts a temperature setting, temperature should usually be:', o: ['High', 'Irrelevant', 'Random', 'Low'], a: 3, w: 'Low randomness gives consistent extractions.' },
+      { q: 'Where should model API calls be made from?', o: ['The user’s browser', 'The mobile app directly', 'A public spreadsheet', 'Your backend server'], a: 3, w: 'Keep keys and control on the server.' },
     ],
   },
   {
@@ -129,15 +129,16 @@ print(response.stop_reason, response.usage.input_tokens, response.usage.output_t
       {
         id: 'e2l1',
         title: 'Structured output your code can trust',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Chat answers are for people. Your code needs predictable structure. If PolicyPal must route a message, you want <code>{"intent": "claim_status", "policy_number": "HL-77812"}</code>, not a friendly paragraph.</p>
 <h3>Three levels of reliability</h3>
 <ol>
 <li><b>Ask in the prompt:</b> "Reply only with JSON with keys intent and policy_number." Works often; fails sometimes.</li>
 <li><b>Provide a schema and examples:</b> describe each field, allowed values and an example. More reliable.</li>
-<li><b>Use the provider's structured-output or tool-schema feature:</b> most major APIs can constrain output to a JSON schema you supply. The most reliable option where available.</li>
+<li><b>Use the provider's structured-output or tool-schema feature:</b> most major APIs can constrain output to a JSON schema you supply (for example OpenAI's Structured Outputs with <code>strict</code> JSON schemas, and Anthropic's <code>output_config.format</code> or strict tool use). The most reliable option where available.</li>
 </ol>
+<p>Constrained output guarantees the <em>shape</em>, not the <em>truth</em>: a perfectly valid JSON object can still hold a wrong policy number. Schema features also support only part of JSON Schema, and a response cut off by <code>max_tokens</code> or a refusal may not match it. So you still validate.</p>
 <h3>Always validate</h3>
 <pre><code>from pydantic import BaseModel, ValidationError
 from typing import Literal
@@ -164,7 +165,7 @@ except ValidationError:
       {
         id: 'e2l2',
         title: 'Templates, examples and delimiters',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Prompt templates</h3>
 <p>In production, prompts are templates filled with data at run time:</p>
@@ -201,7 +202,7 @@ USER_TEMPLATE = """&lt;policy_extract&gt;
       {
         id: 'e2l3',
         title: 'Version and test prompts like code',
-        mins: 6,
+        mins: 4,
         html: `
 <p>A one-word change to a prompt can quietly break a feature. Treat prompts as code.</p>
 <ul>
@@ -224,10 +225,10 @@ USER_TEMPLATE = """&lt;policy_extract&gt;
       },
     ],
     checkpoint: [
-      { q: 'What is the most reliable way to get JSON your code can parse?', o: ['Ask politely', 'Use the provider’s structured-output feature with a schema, and validate the result', 'Raise the temperature', 'Use a longer prompt'], a: 1, w: 'Constrain, then validate.' },
-      { q: 'Why wrap retrieved documents in delimiters such as tags?', o: ['To reduce cost', 'To separate data from instructions, improving accuracy and helping against injection', 'Because models require XML', 'To make prompts longer'], a: 1, w: 'Clear boundaries help the model treat data as data.' },
-      { q: 'Few-shot examples are most useful for:', o: ['Hiding instructions', 'Showing the exact format and tone, including edge cases', 'Reducing context size', 'Encrypting data'], a: 1, w: 'Examples teach format fast.' },
-      { q: 'Why log the prompt version with every request?', o: ['It is required by law', 'To trace which prompt produced which output when behaviour changes', 'To save tokens', 'It speeds up responses'], a: 1, w: 'Traceability makes debugging fast.' },
+      { q: 'What is the most reliable way to get JSON your code can parse?', o: ['Ask for JSON in the system prompt and parse it', 'Use a schema-constrained output mode, then validate', 'Add three example JSON replies to the prompt', 'Lower max_tokens so the model has no room for prose'], a: 1, w: 'Constrain, then validate.' },
+      { q: 'Why wrap retrieved documents in delimiters such as tags?', o: ['Tags let the provider cache the documents for free', 'To mark clearly what is data and what is instruction', 'Models cannot read retrieved text without tags', 'Tags fully block prompt injection on their own'], a: 1, w: 'Clear boundaries help the model treat data as data.' },
+      { q: 'Few-shot examples are most useful for:', o: ['Replacing the system prompt entirely', 'Showing the format and tone, incl. edge cases', 'Cutting the number of input tokens per request', 'Guaranteeing the output always matches a schema'], a: 1, w: 'Examples teach format fast.' },
+      { q: 'Why log the prompt version with every request?', o: ['Providers need it to apply prompt caching', 'The DPDP Act requires logging prompt versions', 'To trace which prompt produced which answer', 'It lets the model recall earlier prompt versions'], a: 2, w: 'Traceability makes debugging fast.' },
     ],
   },
   {
@@ -238,13 +239,13 @@ USER_TEMPLATE = """&lt;policy_extract&gt;
       {
         id: 'e3l1',
         title: 'Embeddings and similarity',
-        mins: 8,
+        mins: 4,
         html: `
 <p>An <strong>embedding model</strong> turns text into a vector: a list of numbers, often several hundred to a few thousand long. Texts with similar meaning end up with vectors pointing in similar directions.</p>
 <pre><code>vectors = embed(["My claim is stuck", "Why hasn't my reimbursement arrived?", "Claim your free gift"])
 # each vector is a list of floats, e.g. 1,024 numbers</code></pre>
 <h3>Cosine similarity</h3>
-<p>To compare two vectors, the usual measure is <b>cosine similarity</b>: the cosine of the angle between them. Close to 1 means very similar direction (similar meaning); around 0 means unrelated.</p>
+<p>To compare two vectors, the usual measure is <b>cosine similarity</b>: the cosine of the angle between them. Close to 1 means very similar direction (similar meaning); in principle, around 0 means unrelated. In practice the range depends on the model: with some embedding models even unrelated texts score 0.6 or more. So compare scores against each other (ranking), and set any cut-off threshold by testing on your own data, never by a fixed rule.</p>
 <pre><code>import numpy as np
 
 def cosine(a, b):
@@ -270,7 +271,7 @@ def cosine(a, b):
       {
         id: 'e3l2',
         title: 'Chunking documents',
-        mins: 7,
+        mins: 4,
         html: `
 <p>You do not embed a 40-page policy as one vector. You split it into <strong>chunks</strong>, embed each, and retrieve the best few. How you chunk often matters more than which model you use.</p>
 <h3>Chunking choices</h3>
@@ -299,7 +300,7 @@ def cosine(a, b):
       {
         id: 'e3l3',
         title: 'Vector databases, hybrid search and reranking',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Where vectors live</h3>
 <p>Options range from a library in your process (such as FAISS), to an extension of a database you already run (such as pgvector for PostgreSQL), to dedicated vector databases (such as Pinecone, Weaviate, Qdrant or Chroma). For many applications with up to a few million chunks, pgvector in your existing Postgres is enough and keeps operations simple.</p>
@@ -323,10 +324,10 @@ top = rerank(query, candidates)[:5]</code></pre>
       },
     ],
     checkpoint: [
-      { q: 'Cosine similarity close to 1 between two embeddings means:', o: ['The texts are unrelated', 'The texts are close in meaning', 'The texts are identical in length', 'An error occurred'], a: 1, w: 'Similar direction, similar meaning.' },
-      { q: 'If you change the embedding model, you must:', o: ['Change nothing', 'Re-embed all documents with the new model', 'Only re-embed queries', 'Lower the temperature'], a: 1, w: 'Vectors from different models are not comparable.' },
-      { q: 'Why store metadata such as version and effective date with chunks?', o: ['To increase cost', 'To filter results and cite sources accurately', 'Embedding models require it', 'To make chunks bigger'], a: 1, w: 'Filters keep outdated wording out of answers.' },
-      { q: 'Hybrid search combines:', o: ['Two LLMs', 'Keyword search and vector search', 'Chunking and caching', 'Prompts and examples'], a: 1, w: 'Exact matches plus meaning.' },
+      { q: 'Cosine similarity close to 1 between two embeddings means:', o: ['The texts are close in meaning', 'The texts are unrelated', 'The texts are identical in length', 'An error occurred'], a: 0, w: 'Similar direction, similar meaning.' },
+      { q: 'If you change the embedding model, you must:', o: ['Re-embed only new documents', 'Re-embed queries only; old document vectors still work', 'Re-embed every document with the new model', 'Nothing, as long as the vector length is the same'], a: 2, w: 'Vectors from different models are not comparable.' },
+      { q: 'Why store metadata such as version and effective date with chunks?', o: ['It makes the embedding vectors more accurate', 'It lets the model ignore outdated text by itself', 'Vector databases reject chunks that have no dates', 'To filter results and cite exact sources'], a: 3, w: 'Filters keep outdated wording out of answers.' },
+      { q: 'Hybrid search combines:', o: ['Two LLMs in parallel', 'Keyword search and vector search', 'Vector search and a reranker model', 'Retrieval and a long-context model'], a: 1, w: 'Exact matches plus meaning.' },
     ],
   },
 ];

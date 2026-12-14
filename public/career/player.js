@@ -368,7 +368,7 @@
         document.getElementById('lx-again').onclick = function () { intro = false; draw(); };
         return;
       }
-      var h = plainHero('Final exam', 'Final exam', D.exam.length + ' questions · pass mark ' + D.passMark + '% · graded instantly', 7) +
+      var h = plainHero('Final exam', 'Final exam', D.exam.length + ' questions · pass mark ' + D.passMark + '% · graded instantly · up to 3 attempts an hour, 6 a day', 7) +
         '<div class="cx-field" style="max-width:420px"><label for="lx-name" style="font-weight:600;font-size:13px">Name on your certificate</label><input class="cx-input" id="lx-name" maxlength="60" value="' + esc(D.user.name) + '"></div><div class="ex"><div class="ex__body">';
       D.exam.forEach(function (q, qi) {
         h += '<div class="ex-q"><p>' + (qi + 1) + '. ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) { return '<button type="button" class="ex-opt' + (ans[qi] === oi ? ' sel' : '') + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') + '</div>';

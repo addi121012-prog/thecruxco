@@ -21,7 +21,9 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const content = COURSE_CONTENT[slug];
     if (!exam || !content) return fail('Exam not found', 404);
     if (!(await isEnrolled(db, user.id, slug))) return fail('Not enrolled', 403);
-    if (!(await rateLimit(db, 'exam:' + user.id, 12, 3600000))) return fail('Too many attempts this hour. Take a break and revise, then try again.', 429);
+    // Limits stop anyone working out the key by trial and error: 3 attempts an hour, 6 a day, per course.
+    if (!(await rateLimit(db, 'exam:' + user.id + ':' + slug, 3, 3600000))) return fail('You have used 3 attempts this hour. Revise the modules listed, then try again in an hour.', 429);
+    if (!(await rateLimit(db, 'examday:' + user.id + ':' + slug, 6, 86400000))) return fail('You have used today’s 6 attempts for this exam. Revise the modules listed and try again tomorrow.', 429);
     const answers: any[] = Array.isArray(b.answers) ? b.answers : [];
     if (answers.length !== exam.length) return fail('Please answer every question');
     let score = 0;

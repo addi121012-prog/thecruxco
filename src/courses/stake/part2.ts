@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'k4l1',
         title: 'The one-page update',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Regular updates keep stakeholders confident between big decisions. A good update takes two minutes to read and tells leaders whether they need to act.</p>
 <h3>A weekly or fortnightly template</h3>
@@ -18,9 +18,10 @@ export const PART2: Module[] = [
 <li><b>Status in one line:</b> "Amber: pilot on track, but vendor integration is a week late."</li>
 <li><b>Progress since last update:</b> three bullets, results not activities.</li>
 <li><b>Key numbers:</b> the two or three metrics that matter, with targets.</li>
-<li><b>Risks and issues:</b> top three, each with an owner and action.</li>
-<li><b>Help or decisions needed:</b> what, from whom, by when.</li>
+<li><b>Risks and issues:</b> top three, each with its impact, an owner, the action and a due date.</li>
+<li><b>Help or decisions needed:</b> what, from whom, by when, and what happens if it is not decided.</li>
 </ol>
+<div class="case"><b>Farah's update, week 6 (extract)</b>Amber: pilot on track for results on 31 March, but vendor integration is a week late. Risk: 2 of 5 data feeds not live; impact: route plans in Ambattur still partly manual; owner: Arjun (IT); action: vendor engineer on site; due: 20 February. Decision needed: COO to choose the phase-two warehouse order by 27 February, so training can be booked; if not decided, phase two starts a week later.</div>
 <h3>Results, not activities</h3>
 <table class="tbl"><thead><tr><th>Activity (weak)</th><th>Result (strong)</th></tr></thead><tbody>
 <tr><td>"Held 6 training sessions"</td><td>"42 of 50 dispatchers trained and using the tool daily"</td></tr>
@@ -43,7 +44,7 @@ export const PART2: Module[] = [
       {
         id: 'k4l2',
         title: 'Numbers with context',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A number on its own means little. "On-time delivery is 91%" raises the question: is that good? Leaders need the comparison.</p>
 <h3>Always answer "compared with what?"</h3>
@@ -74,7 +75,7 @@ export const PART2: Module[] = [
       {
         id: 'k4l3',
         title: 'Bad news, delivered well',
-        mins: 6,
+        mins: 4,
         html: `
 <p>How you deliver bad news shapes your reputation more than the bad news itself. Leaders forgive problems; they rarely forgive surprises.</p>
 <h3>A bad-news structure</h3>
@@ -104,10 +105,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which belongs in a one-page update?', o: ['Every meeting attended', 'Status line, results, key numbers, top risks and help needed', 'Team birthdays', 'The full project plan'], a: 1, w: 'Two minutes to read, clear on action.' },
-      { q: '"On-time delivery is 91%" needs:', o: ['Nothing more', 'Context: target, trend or benchmark', 'More decimals', 'A pie chart'], a: 1, w: 'Compared with what?' },
-      { q: 'A rate rising from 60% to 66% is:', o: ['+6% and +6 points', '+6 percentage points, +10% relative', '+10 percentage points', '+66%'], a: 1, w: '66 − 60 = 6 points; 6 ÷ 60 = 10%.' },
-      { q: 'What do leaders forgive least?', o: ['Problems', 'Surprises', 'Questions', 'Short updates'], a: 1, w: 'Early warnings build trust.' },
+      { q: 'Which belongs in a one-page update?', o: ['Meetings held, documents produced and hours logged', 'Status, results, numbers, owned risks, decisions needed', 'The full project plan, so leaders can check every task', 'Detailed minutes and action lists from every workstream'], a: 1, w: 'Two minutes to read, clear on action.' },
+      { q: '"On-time delivery is 91%" needs:', o: ['A second decimal place for precision', 'Context: target, trend or benchmark', 'A pie chart to make it visual', 'A note on how the data was collected'], a: 1, w: 'Compared with what?' },
+      { q: 'A rate rising from 60% to 66% is:', o: ['+6% relative and +6 percentage points', '+6 points, +10% relative', '+10 percentage points and +6% relative', '+66% relative and +6 percentage points'], a: 1, w: '66 − 60 = 6 points; 6 ÷ 60 = 10%.' },
+      { q: 'What do leaders forgive least?', o: ['Problems', 'Surprises', 'Questions', 'Delays'], a: 1, w: 'Early warnings build trust.' },
     ],
   },
   {
@@ -118,9 +119,9 @@ export const PART2: Module[] = [
       {
         id: 'k5l1',
         title: 'Pre-wire the decision',
-        mins: 7,
+        mins: 4,
         html: `
-<p>Important decisions are rarely made in the meeting itself. They are shaped in the conversations before it. "Pre-wiring" means meeting key stakeholders one-to-one before the decision meeting, so there are no surprises in the room.</p>
+<p>Important decisions are often settled before the meeting itself. They are shaped in the conversations before it. "Pre-wiring" means meeting key stakeholders one-to-one before the decision meeting, so there are no surprises in the room.</p>
 <h3>Why it works</h3>
 <ul>
 <li>People raise concerns more honestly in private than in front of their peers or bosses.</li>
@@ -148,7 +149,7 @@ export const PART2: Module[] = [
       {
         id: 'k5l2',
         title: 'Running the decision meeting',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Treat the meeting as a decision, not a presentation.</p>
 <h3>Structure for a 30-minute slot</h3>
@@ -164,9 +165,9 @@ export const PART2: Module[] = [
 <li>Expect to be interrupted; leaders often jump to the slide they care about. Know your material well enough to go anywhere.</li>
 <li>Keep detail in an appendix, ready for questions.</li>
 </ul>
-<h3>Close the loop</h3>
-<p>Within 24 hours, send a short summary: decision taken, conditions, owners and next dates. Decisions not written down tend to be remembered differently by different people.</p>
-<ul class="key"><li>Decision first, short case, most time for discussion, confirm at the end.</li><li>Few slides with takeaway titles; detail in an appendix.</li><li>Send a written decision summary within 24 hours.</li></ul>`,
+<h3>Close the loop with a decision record</h3>
+<p>Within 24 hours, send a short decision record and file it where the team can find it: the decision, who made it (the Accountable person) and when, options considered and why this one, conditions, owners and due dates, and when it will be reviewed. Decisions not written down tend to be remembered differently by different people.</p>
+<ul class="key"><li>Decision first, short case, most time for discussion, confirm at the end.</li><li>Few slides with takeaway titles; detail in an appendix.</li><li>Send and file a written decision record within 24 hours.</li></ul>`,
         exercise: {
           type: 'rank',
           prompt: 'Order Farah’s 30-minute meeting. Higher score = earlier.',
@@ -183,7 +184,7 @@ export const PART2: Module[] = [
       {
         id: 'k5l3',
         title: 'Handling tough questions and pushback',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Tough questions are a sign leaders are taking your proposal seriously. How you handle them often matters more than the answer itself.</p>
 <h3>A method for hard questions</h3>
@@ -216,10 +217,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Pre-wiring means:', o: ['Testing the projector', 'Meeting key stakeholders one-to-one before the decision meeting', 'Sending the deck at midnight', 'Skipping the meeting'], a: 1, w: 'No surprises in the room.' },
-      { q: 'How should most of a decision meeting be spent?', o: ['Presenting slides', 'Discussion and questions', 'Introductions', 'Background history'], a: 1, w: 'Discussion is where decisions get made.' },
-      { q: 'You are asked a question you can’t answer. You should:', o: ['Guess', 'Say you’ll find out and give a specific time, then do it', 'Ignore it', 'Blame the data team'], a: 1, w: 'Credibility comes from honesty and follow-through.' },
-      { q: 'Within a day of a decision meeting, you should:', o: ['Do nothing', 'Send a written summary of decisions, owners and dates', 'Start a new proposal', 'Ask for another meeting'], a: 1, w: 'Writing it down prevents different memories.' },
+      { q: 'Pre-wiring means:', o: ['Sending the full deck to everyone a week ahead', 'One-to-one talks with key people before the meeting', 'Agreeing the decision privately and cancelling the meeting', 'Rehearsing the presentation with your own team'], a: 1, w: 'No surprises in the room.' },
+      { q: 'How should most of a decision meeting be spent?', o: ['Presenting the slides in full', 'Discussion and questions', 'Walking through the background', 'Reviewing the detailed appendix'], a: 1, w: 'Discussion is where decisions get made.' },
+      { q: 'You are asked a question you can’t answer. You should:', o: ['Give your best estimate and correct it later if needed', 'Say you’ll find out, give a time, then do it', 'Say it is out of scope and move on to the next item', 'Ask a colleague in the room to answer for you'], a: 1, w: 'Credibility comes from honesty and follow-through.' },
+      { q: 'Within a day of a decision meeting, you should:', o: ['Rely on the invite and the slides as the record', 'File a record: decision, decider, owners and dates', 'Wait for the chair to circulate minutes, if any', 'Book a follow-up meeting to confirm what was agreed'], a: 1, w: 'Writing it down prevents different memories.' },
     ],
   },
   {
@@ -230,7 +231,7 @@ export const PART2: Module[] = [
       {
         id: 'k6l1',
         title: 'Escalating well',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Escalation is not failure or tattling. It is getting a decision from the right level when something is outside your authority, and doing it in a way that keeps relationships intact.</p>
 <h3>When to escalate</h3>
@@ -242,7 +243,7 @@ export const PART2: Module[] = [
 </ul>
 <h3>How to escalate</h3>
 <ol>
-<li><b>Tell the other party first</b> (where appropriate): "We see this differently; I'd like to take it to our managers together."</li>
+<li><b>Tell the other party first</b> (where appropriate): "We see this differently; I'd like to take it to our managers together." Not for suspected fraud, misconduct or a serious compliance breach: use your company's formal reporting channel.</li>
 <li><b>Bring facts, not blame:</b> what happened and the impact.</li>
 <li><b>Bring options and a recommendation.</b></li>
 <li><b>Be clear about the decision needed and by when.</b></li>
@@ -264,7 +265,7 @@ export const PART2: Module[] = [
       {
         id: 'k6l2',
         title: 'Conflicting stakeholders',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Sometimes two powerful stakeholders want incompatible things: sales wants the rollout to start with the biggest client's warehouse; operations wants to start with the simplest one.</p>
 <h3>Steps</h3>
@@ -289,7 +290,7 @@ export const PART2: Module[] = [
       {
         id: 'k6l3',
         title: 'Saying no upwards, and managing up',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>Saying no to senior people</h3>
 <p>When a senior leader asks for something that would harm the project, "no" is rarely the best word. Show the trade-off and let them choose:</p>
@@ -305,7 +306,7 @@ export const PART2: Module[] = [
 <li><b>Make them look good:</b> give them material they can use with their own bosses.</li>
 <li><b>Disagree privately, support publicly,</b> unless something is unethical.</li>
 </ul>
-<div class="case"><b>Farah, three months on</b>The leadership team approved the pilot in one meeting, with no surprises. Pilot warehouses cut fuel cost per parcel by 9% and reached 94% on-time delivery. Farah's update, two lines on top and one chart, earned approval for the full ₹2 crore rollout. The CFO asked her to present the approach at the next leadership offsite.</div>
+<div class="case"><b>Farah, four months on</b>The leadership team approved the pilot in one meeting, with no surprises. Pilot warehouses cut fuel cost per parcel by 9% and reached 94% on-time delivery. Farah's update, two lines on top and one chart, earned approval for the full ₹2 crore rollout. The CFO asked her to present the approach at the next leadership offsite.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Write down when you would escalate on your current project, and to whom.</li><li>Next time a senior person adds scope, reply with the trade-off and two options.</li><li>Ask your manager how they prefer to receive updates and bad news, and adjust.</li></ol></div>
 <ul class="key"><li>Say no by showing trade-offs and asking the leader to choose.</li><li>Manage up: their goals, their preferred updates, no surprises.</li><li>Disagree privately, support publicly.</li></ul>`,
         exercise: {
@@ -319,10 +320,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which situation calls for immediate escalation?', o: ['A colleague prefers a different meeting time', 'A vendor asks you to breach data policy', 'A slide font disagreement', 'A typo in an internal note'], a: 1, w: 'Ethics and compliance issues go up immediately.' },
-      { q: 'Before escalating a disagreement with a peer, you should usually:', o: ['Go straight to your boss quietly', 'Tell the peer and, ideally, escalate together', 'Post about it publicly', 'Ignore it'], a: 1, w: 'Joint escalation protects relationships.' },
-      { q: 'The best way to say no to a senior leader’s request is to:', o: ['Refuse firmly', 'Show the trade-off and let them choose', 'Agree and quietly not do it', 'Delay replying'], a: 1, w: 'They decide with full information.' },
-      { q: 'Managing up includes:', o: ['Flattering your manager', 'Understanding their goals, matching their update style and avoiding surprises', 'Copying them on everything', 'Going around them'], a: 1, w: 'Make it easy for them to support you.' },
+      { q: 'Which situation calls for immediate escalation?', o: ['A colleague prefers a different meeting time', 'A vendor asks you to breach data policy', 'A peer disagrees with your slide structure', 'A warehouse head wants training moved a day'], a: 1, w: 'Ethics and compliance issues go up immediately.' },
+      { q: 'Before escalating a disagreement with a peer, you should usually:', o: ['Raise it with your own boss first, quietly', 'Tell the peer, and ideally escalate together', 'Collect evidence of the peer’s mistakes first', 'Wait to see whether the problem resolves itself'], a: 1, w: 'Joint escalation protects relationships.' },
+      { q: 'The best way to say no to a senior leader’s request is to:', o: ['Refuse firmly and explain the plan is fixed', 'Show the trade-off and let them choose', 'Agree now and raise the problems later', 'Ask your manager to decline it on your behalf'], a: 1, w: 'They decide with full information.' },
+      { q: 'Managing up includes:', o: ['Agreeing with your manager in every meeting', 'Knowing their goals and update style; no surprises', 'Copying them on every email you send or receive', 'Taking issues straight to their boss when you disagree'], a: 1, w: 'Make it easy for them to support you.' },
     ],
   },
 ];

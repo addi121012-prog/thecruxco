@@ -9,7 +9,7 @@ export const PART3: Module[] = [
       {
         id: 'm7l1',
         title: 'The technical product team and how it works',
-        mins: 9,
+        mins: 5,
         html: `
 <p>No PM builds a product alone, and no PM should try to do the designer's, architect's or tester's job. Form a <strong>technical product team</strong> where each role owns its part:</p>
 <table class="tbl"><thead><tr><th>Role</th><th>Owns</th></tr></thead><tbody>
@@ -49,7 +49,7 @@ export const PART3: Module[] = [
       {
         id: 'm7l2',
         title: 'Estimates without surprises',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Here's a real-world pattern. A team estimates a package as "medium". It turns out much bigger. Three days before launch, management finds out and is furious. From then on, engineers estimate everything as "large" to protect themselves, and planning becomes useless.</p>
 <p>The wrong estimate was not the problem. Estimates are often wrong. <strong>The surprise was the problem.</strong></p>
@@ -83,11 +83,11 @@ export const PART3: Module[] = [
       {
         id: 'm7l3',
         title: 'Pretotype, prototype, MVP and release',
-        mins: 9,
+        mins: 5,
         html: `
-<p>Studies of new products often find that more than half fail. Three cheap tools cut that risk at different stages.</p>
+<p>Popular claims say 80% or more of new products fail. Careful reviews put it lower, at roughly 40%, which is still a lot of wasted effort. Three cheap tools cut that risk at different stages.</p>
 <h3>Pretotype: should this exist at all?</h3>
-<p>A pretotype (a term coined by Alberto Savoia at Google) fakes the product in the simplest possible way to test whether people would actually use it. The famous example: before building the Palm Pilot, its inventor Jeff Hawkins carried a block of wood the size of the device, with a paper "screen", and pretended to use it for weeks. Modern versions: a landing page with a "Join waitlist" button, a WhatsApp number answered by a human, a spreadsheet behind a form.</p>
+<p>A pretotype (a term coined by Alberto Savoia at Google) fakes the product in the simplest possible way to test whether people would actually use it. The famous example: before building the Palm Pilot, its inventor Jeff Hawkins carried a block of wood the size of the device in his pocket, used a chopstick as a stylus and pretended to take notes with it in meetings. Modern versions: a landing page with a "Join waitlist" button, a WhatsApp number answered by a human, a spreadsheet behind a form.</p>
 <h3>Prototype: does this design work?</h3>
 <p>A prototype tests how the product should work. Types range from clickable mock-ups (design and usability), to models with the right dimensions, to working functional prototypes, to near-final versions. In software, mock-ups owned by the designer, tested with real personas, catch most usability problems before any code is written. Watch out: prototypes cost time and can tempt teams to skip proper requirements.</p>
 <h3>MVP: will people pay and keep using it?</h3>
@@ -112,10 +112,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Who should own usability testing with mock-ups?', o: ['The strategic PM alone', 'The designer, with the target personas', 'QA after launch', 'Sales'], a: 1, w: 'Design owns mock-ups and tests them with real users.' },
-      { q: 'Besides size, which two signals make estimates far more useful?', o: ['Colour and font', 'Difficulty and confidence', 'Budget and headcount', 'Priority and owner'], a: 1, w: 'They show how risky an estimate is.' },
-      { q: 'What does a pretotype test?', o: ['Code quality', 'Whether people would actually use the product at all', 'Server load', 'Pricing tiers'], a: 1, w: 'It tests demand before you invest.' },
-      { q: 'MVP "minimum" means…', o: ['Low quality is fine', 'Narrow scope, done properly', 'No design', 'Free to customers'], a: 1, w: 'Solve one core problem well.' },
+      { q: 'Who should own usability testing with mock-ups?', o: ['The strategic PM alone, with friendly clinics', 'The designer, with the target personas', 'QA, after launch, with real customer data', 'Sales, during product demos with prospects'], a: 1, w: 'Design owns mock-ups and tests them with real users.' },
+      { q: 'Besides size, which two signals make estimates far more useful?', o: ['Colour and font', 'Difficulty and confidence', 'Budget and headcount needed', 'Business value and priority'], a: 1, w: 'They show how risky an estimate is.' },
+      { q: 'What does a pretotype test?', o: ['How the code performs under real conditions', 'Whether people want the product at all', 'How much server load the product can handle', 'Which pricing tier people prefer'], a: 1, w: 'It tests demand before you invest.' },
+      { q: 'MVP "minimum" means…', o: ['Low quality is acceptable at first', 'Narrow scope, done properly', 'No design work until people pay', 'Free to customers during the pilot'], a: 1, w: 'Solve one core problem well.' },
     ],
   },
   {
@@ -126,7 +126,7 @@ export const PART3: Module[] = [
       {
         id: 'm8l1',
         title: 'How customers buy',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Plan your launch from the customer's side, not the company's. Watch yourself buying a phone or a pair of shoes and you will recognise the stages:</p>
 <ol>
@@ -158,7 +158,7 @@ export const PART3: Module[] = [
       {
         id: 'm8l2',
         title: 'The launch plan',
-        mins: 8,
+        mins: 5,
         html: `
 <p>A launch is a project of its own, with its own team, tasks, owners, dates and budget. Teams that treat it as "marketing will do some posts" lose months of engineering effort in a week of silence.</p>
 <h3>A launch that says nothing</h3>
@@ -191,9 +191,9 @@ export const PART3: Module[] = [
       {
         id: 'm8l3',
         title: 'Marketing efficiency and sales enablement',
-        mins: 10,
+        mins: 5,
         html: `
-<p>"Half the money I spend on advertising is wasted. The trouble is I don't know which half." The line is usually credited to the retailer John Wanamaker, and it is still true in many companies. You fix it by measuring the funnel.</p>
+<p>An old saying, usually credited to the retailer John Wanamaker, holds that half of all advertising money is wasted, but nobody knows which half. It is still true in many companies. You fix it by measuring the funnel.</p>
 <h3>The funnel</h3>
 <p>Whole market → target segment → people reached by an activity → leads → marketing-qualified leads (showed real interest) → sales-qualified leads (ready to talk to sales) → customers.</p>
 <ul>
@@ -217,10 +217,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'A product most often drops out of a buyer’s shortlist because…', o: ['It is too cheap', 'It was not present where the buyer searched or asked for advice', 'It has too few features', 'The logo is wrong'], a: 1, w: 'If they cannot find you during search, you are not considered.' },
-      { q: 'How should a launch plan be scheduled?', o: ['Forwards from today', 'Backwards from the launch date', 'Whenever marketing is free', 'After launch'], a: 1, w: 'Working back reveals how early tasks must start.' },
+      { q: 'A product most often drops out of a buyer’s shortlist because…', o: ['Its price is far lower than the alternatives', 'It was missing where the buyer searched or asked', 'It has fewer features than the market leader', 'Its logo and brand colours look old-fashioned to buyers'], a: 1, w: 'If they cannot find you during search, you are not considered.' },
+      { q: 'How should a launch plan be scheduled?', o: ['Forwards from today, task by task', 'Backwards from the launch date', 'Whenever marketing has free time', 'After launch, based on early results'], a: 1, w: 'Working back reveals how early tasks must start.' },
       { q: 'Activity A costs ₹30,000 and brings 2 customers. Activity B costs ₹10,000 and brings 8. Which is more efficient?', o: ['A', 'B', 'Equal', 'Cannot tell'], a: 1, w: 'B: ₹1,250 per customer vs ₹15,000.' },
-      { q: 'What persuades evaluating buyers most?', o: ['Feature lists', 'Reference customers with real results', 'Company history', 'Long brochures'], a: 1, w: 'Peers with proof beat claims.' },
+      { q: 'What persuades evaluating buyers most?', o: ['Detailed feature lists and comparison tables', 'Reference customers with real results', 'The company’s history and founding story', 'Long brochures with product photos'], a: 1, w: 'Peers with proof beat claims.' },
     ],
   },
   {
@@ -231,7 +231,7 @@ export const PART3: Module[] = [
       {
         id: 'm9l1',
         title: 'Choosing the right metrics',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Once the product is live, metrics tell you whether it is actually solving the problem, and whether the business works.</p>
 <h3>North Star metric</h3>
@@ -260,7 +260,7 @@ export const PART3: Module[] = [
       {
         id: 'm9l2',
         title: 'Unit economics and product profitability',
-        mins: 8,
+        mins: 4,
         html: `
 <p>A product can be loved and still lose money. Unit economics tells you whether each customer is worth more than it costs to win and serve them.</p>
 <h3>The core numbers</h3>
@@ -279,12 +279,12 @@ export const PART3: Module[] = [
 <li>CAC too high? Shift spend to efficient channels, use referrals, shorten the sales cycle.</li></ul>
 <p>Bring these numbers together with your marketing indicators in one product profitability view. Review it monthly. It is how you steer the product, and how you justify the next investment.</p>
 <ul class="key"><li>LTV ≈ ARPU × margin ÷ churn.</li><li>Aim for LTV:CAC of 3:1 or better.</li><li>Churn is usually the biggest lever.</li></ul>`,
-        exercise: { type: 'calc', id: 'ltv', prompt: 'Check ClinicEase’s unit economics. Is the business healthy?' },
+        exercise: { type: 'calc', id: 'ltv', prompt: 'Check ClinicEase’s unit economics. The defaults assume ₹1,500 a month per clinic (basic plan plus WhatsApp message packs). Then try ₹1,000, the basic ₹12,000-a-year plan alone. Is the business still healthy?' },
       },
       {
         id: 'm9l3',
         title: 'Diagnosing problems and running experiments',
-        mins: 9,
+        mins: 5,
         html: `
 <h3>When a metric drops</h3>
 <p>Weekly confirmations fell 25%. Do not panic and do not guess. Work through it:</p>
@@ -315,9 +315,9 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'A good North Star metric…', o: ['Only goes up', 'Reflects value customers receive and grows with the business', 'Is total sign-ups', 'Is chosen by marketing'], a: 1, w: 'It ties customer value to business growth.' },
+      { q: 'A good North Star metric…', o: ['Only ever goes up, so the team stays motivated each week', 'Reflects value customers get and grows with the business', 'Is total sign-ups, because it shows the overall reach of the product', 'Is chosen by marketing to match the current campaign goals'], a: 1, w: 'It ties customer value to business growth.' },
       { q: 'ARPU ₹1,000, gross margin 80%, monthly churn 4%. Roughly what is LTV?', o: ['₹4,000', '₹20,000', '₹25,000', '₹80,000'], a: 1, w: '₹1,000 × 0.8 × (1 ÷ 0.04 = 25 months) = ₹20,000.' },
-      { q: 'Which step comes first when a metric drops?', o: ['Change the pricing', 'Verify the data and tracking', 'Hire more salespeople', 'Redesign the app'], a: 1, w: 'Many "drops" are broken tracking.' },
+      { q: 'Which step comes first when a metric drops?', o: ['Change the pricing for new clinics', 'Verify the data and tracking', 'Hire more salespeople for the region', 'Redesign the app’s main screen'], a: 1, w: 'Many "drops" are broken tracking.' },
       { q: 'Metrics show what happened. What shows why?', o: ['More dashboards', 'Talking to customers', 'Competitor websites', 'Guessing'], a: 1, w: 'Close the loop with interviews.' },
     ],
   },

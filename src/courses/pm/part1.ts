@@ -9,7 +9,7 @@ export const PART1: Module[] = [
       {
         id: 'm1l1',
         title: 'The job in one sentence',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Ask ten companies what a product manager does and you will get ten answers. Some PMs write specs all day, some run sprint meetings, some make sales decks. That confusion is the first thing to clear up, because a PM who does not know their job ends up doing everyone else's.</p>
 <p>Here is the one sentence to remember: <strong>a product manager makes sure the company builds something people want to buy, and that it reaches them.</strong> Everything else is detail.</p>
@@ -42,7 +42,7 @@ export const PART1: Module[] = [
       {
         id: 'm1l2',
         title: 'Strategy, build, launch: the three areas of the job',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Product management work falls into three areas. Seeing them separately helps you notice which one you are neglecting, and in most companies one of them is badly neglected.</p>
 <table class="tbl"><thead><tr><th>Area</th><th>Core question</th><th>Typical work</th></tr></thead><tbody>
@@ -53,7 +53,7 @@ export const PART1: Module[] = [
 <h3>Titles you will meet</h3>
 <ul>
 <li><b>Product manager (strategic PM):</b> owns the market, the business case and usually the launch.</li>
-<li><b>Product owner or technical PM:</b> the bridge to engineering. Writes and prioritises requirements, accepts what gets built. In Scrum teams this is the "product owner".</li>
+<li><b>Product owner or technical PM:</b> the bridge to engineering. Writes and prioritises requirements, accepts what gets built. In Scrum this accountability is called the "product owner", who is responsible for the backlog and for maximising the value the team delivers.</li>
 <li><b>Product marketing manager:</b> owns the go-to-market. Where this role exists, the PM listens to the market and product marketing speaks to it.</li>
 <li><b>Project manager:</b> owns the delivery plan, schedule and resources inside engineering. Not the same as a product manager.</li>
 </ul>
@@ -77,7 +77,7 @@ export const PART1: Module[] = [
       {
         id: 'm1l3',
         title: 'Leading people who do not report to you',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Here is the awkward truth of the job: a PM is responsible for the product's success but manages almost nobody. Engineers report to engineering, sellers to sales, designers to design. So how do you lead?</p>
 <p>You lead <strong>virtual teams</strong>. Experienced PMs say they do not manage products, they <em>form, inform and guide</em> teams. Two teams matter most:</p>
@@ -109,10 +109,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which is the best one-line description of a product manager’s job?', o: ['Manage the engineering schedule', 'Make sure the company builds something people want to buy, and that it reaches them', 'Write all marketing content', 'Approve every design'], a: 1, w: 'Everything a PM does serves that one outcome.' },
-      { q: 'Which task is strategic PM work?', o: ['Writing acceptance criteria', 'Sizing the market for a new segment', 'Running the launch webinar', 'Updating the sprint board'], a: 1, w: 'Market sizing feeds the business case.' },
-      { q: 'How is a project manager different from a product manager?', o: ['They are the same role', 'The project manager owns delivery schedule and resources; the product manager owns what to build and why', 'The project manager owns pricing', 'The product manager reports to the project manager'], a: 1, w: 'Product = what and why. Project = how and when.' },
-      { q: 'When one PM handles all three areas, which part is most often neglected?', o: ['Sprint meetings', 'Strategic work such as interviews and analysis', 'Bug triage', 'Release notes'], a: 1, w: 'Day-to-day delivery crowds out strategy unless you protect time for it.' },
+      { q: 'Which is the best one-line description of a product manager’s job?', o: ['Manage the engineering team’s schedule, staffing and daily delivery', 'Ensure the company builds what people will buy, and that it reaches them', 'Write the marketing content and sales material for every launch', 'Approve every design and technical decision before engineering starts work'], a: 1, w: 'Everything a PM does serves that one outcome.' },
+      { q: 'Which task is strategic PM work?', o: ['Writing acceptance criteria for the next sprint', 'Sizing the market for a new segment', 'Running the launch webinar for clinic owners', 'Updating the sprint board after the stand-up'], a: 1, w: 'Market sizing feeds the business case.' },
+      { q: 'How is a project manager different from a product manager?', o: ['They are the same role, just with different job titles in different companies', 'Project manager owns schedule and resources; product manager owns what and why', 'The product manager owns schedule and resources; the project manager owns pricing', 'The product manager reports to the project manager on all delivery decisions'], a: 1, w: 'Product = what and why. Project = how and when.' },
+      { q: 'When one PM handles all three areas, which part is most often neglected?', o: ['Sprint meetings and day-to-day backlog upkeep', 'Strategic work such as interviews and analysis', 'Bug triage and fixing priorities with engineering', 'Release notes and the changelog for each version'], a: 1, w: 'Day-to-day delivery crowds out strategy unless you protect time for it.' },
     ],
   },
   {
@@ -123,7 +123,7 @@ export const PART1: Module[] = [
       {
         id: 'm2l1',
         title: 'Three kinds of customers',
-        mins: 7,
+        mins: 5,
         html: `
 <p>"The customer" sounds like one group. It is at least three, and each tells you something different and brings money at a different time.</p>
 <table class="tbl"><thead><tr><th>Type</th><th>Who they are</th><th>Revenue timing</th><th>What you learn</th></tr></thead><tbody>
@@ -152,7 +152,7 @@ export const PART1: Module[] = [
       {
         id: 'm2l2',
         title: 'The over-engineering trap',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Most of the feedback a company collects comes from existing customers. They call support, they talk to their account manager, they attend your events. It feels like listening to the market. It is actually listening to one corner of it.</p>
 <p>When existing customers dominate your input, the product fills up with features for people who have already paid. A few demanding accounts shape the roadmap, each feature costs a lot to build, and new customers see a product that is more complex but no more useful to them. This is <strong>over-engineering</strong>.</p>
@@ -182,7 +182,7 @@ export const PART1: Module[] = [
       {
         id: 'm2l3',
         title: 'Problems worth solving',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Not every problem deserves a product. Before you invest, check three things:</p>
 <ol>
@@ -192,7 +192,7 @@ export const PART1: Module[] = [
 </ol>
 <p>The best evidence of a real problem is a <strong>workaround</strong>. If people use spreadsheets, sticky notes, extra staff or late nights to cope, the problem is real and they are already paying for it with effort.</p>
 <h3>Make the cost concrete</h3>
-<p>"Patients complain about waiting" is a complaint. "The receptionist spends about 2 hours a day on confirmation calls, and 1 in 5 booked patients still does not show up" is a problem you can price. If a clinic books 40 patients a day at ₹500 a visit, one in five not turning up means 8 no-shows and ₹4,000 lost every day. A ₹1,500-a-month tool suddenly looks cheap.</p>
+<p>"Patients complain about waiting" is a complaint. "The receptionist spends about 2 hours a day on confirmation calls, and 1 in 5 booked patients still does not show up" is a problem you can price. If a clinic books 40 patients a day at ₹500 a visit, one in five not turning up means 8 no-shows and ₹4,000 lost every day. A ₹1,000-a-month tool suddenly looks cheap.</p>
 <div class="note"><b>Ask what bothers people, not what they want</b>People are good at describing their pain and bad at designing solutions. The often-quoted line "if I had asked people what they wanted, they would have said faster horses" makes the point: listen for the problem and leave the solution to your team.</div>
 <div class="case"><b>ClinicEase</b>Three candidate problems surfaced: no-shows, long waiting-room queues, and slow GST billing. No-shows came up in 9 of 10 interviews, cost real money every day, and clinics already pay staff to make reminder calls. That is your lead problem.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Name one existing, one evaluating and one potential customer for your product, real people if you can.</li><li>Write down three problems you believe they have, and mark which ones you have evidence for.</li><li>Find one workaround a customer already pays for in time or money.</li></ol></div>
@@ -208,10 +208,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which customer type is the best source for your next product’s problems?', o: ['Existing customers', 'Evaluating customers', 'Potential customers', 'Internal staff'], a: 2, w: 'Potential customers have unsolved problems and represent future revenue.' },
-      { q: 'Who is best placed to explain why you lost a deal?', o: ['The salesperson', 'An evaluating customer who just chose a competitor', 'The CEO', 'A potential customer'], a: 1, w: 'The buyer knows the real reasons. Sellers tend to blame price or features.' },
-      { q: 'Over-engineering happens mainly when…', o: ['You interview too many potential customers', 'Existing customers dominate your input', 'Engineers write the requirements', 'You run surveys'], a: 1, w: 'A few existing customers end up shaping features that new buyers do not need.' },
-      { q: 'Which three tests should a problem pass?', o: ['Cool, new, cheap', 'Widespread, urgent, worth paying for', 'Easy, fast, visible', 'Requested by sales, support and management'], a: 1, w: 'Those three predict whether a solution will sell.' },
+      { q: 'Which customer type is the best source for your next product’s problems?', o: ['Existing customers', 'Evaluating customers', 'Potential customers', 'Internal sales staff'], a: 2, w: 'Potential customers have unsolved problems and represent future revenue.' },
+      { q: 'Who is best placed to explain why you lost a deal?', o: ['The salesperson who ran the deal from start to finish', 'An evaluating customer who just chose a competitor', 'The CEO, who approved the final discount on the offer', 'A potential customer who has never looked at the product'], a: 1, w: 'The buyer knows the real reasons. Sellers tend to blame price or features.' },
+      { q: 'Over-engineering happens mainly when…', o: ['You interview too many potential customers', 'Existing customers dominate your input', 'Engineers write the requirements themselves', 'You run surveys instead of interviews'], a: 1, w: 'A few existing customers end up shaping features that new buyers do not need.' },
+      { q: 'Which three tests should a problem pass?', o: ['Cool, new, cheap', 'Widespread, urgent, worth paying for', 'Easy, fast, visible', 'Asked for by sales and support'], a: 1, w: 'Those three predict whether a solution will sell.' },
     ],
   },
   {
@@ -222,11 +222,11 @@ export const PART1: Module[] = [
       {
         id: 'm3l1',
         title: 'Planning interviews',
-        mins: 6,
+        mins: 5,
         html: `
 <p>The interview is the foundation of everything else in this course. Without it, every later decision rests on guesses, and guesses lead to long meetings.</p>
 <h3>How many?</h3>
-<p>Clear patterns usually appear after 6 to 10 well-chosen interviews per segment. Usability research points the same way: Jakob Nielsen famously showed that testing with about five users uncovers most usability problems. Interviews tell you <em>what</em> the problems are. Surveys, later, tell you <em>how common</em> they are.</p>
+<p>Clear patterns usually appear after 6 to 10 well-chosen interviews per segment. Research backs this up: in a 2006 study, Greg Guest and colleagues found most themes had emerged within the first 12 interviews, and the basic ones by about six. Treat it as a starting point, not a rule: keep going while you are still hearing new things. Interviews tell you <em>what</em> the problems are. Surveys, later, tell you <em>how common</em> they are.</p>
 <h3>Set it up well</h3>
 <ul>
 <li><b>Introduce yourself as a product manager doing research.</b> Say plainly: "I'm not selling anything. I want to understand how you handle X." People open up when they know there is no pitch coming.</li>
@@ -250,7 +250,7 @@ export const PART1: Module[] = [
       {
         id: 'm3l2',
         title: 'Asking good questions',
-        mins: 9,
+        mins: 5,
         html: `
 <p>The quality of your answers depends entirely on the quality of your questions. A few rules cover most mistakes:</p>
 <ol>
@@ -286,7 +286,7 @@ export const PART1: Module[] = [
       {
         id: 'm3l3',
         title: 'Notes, patterns and validation',
-        mins: 8,
+        mins: 5,
         html: `
 <p>An interview you did not write down did not happen. Take rough notes during the conversation, then fill in a structured template within a few hours while it is fresh.</p>
 <h3>A simple interview note template</h3>
@@ -325,10 +325,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'About how many good interviews per segment usually reveal the main patterns?', o: ['1 to 2', '6 to 10', '100+', 'Only a survey can tell'], a: 1, w: 'Patterns appear quickly. Surveys then measure them.' },
-      { q: 'Which question is best?', o: ['Would you buy this?', 'Tell me about the last time this happened', 'Don’t you hate this problem?', 'Is it fast and cheap?'], a: 1, w: 'Real past events beat predictions and leading questions.' },
-      { q: 'A clinic owner praises your competitor during an interview. You should…', o: ['Explain why your product is better', 'Listen and note it down as market opinion', 'End the interview', 'Offer a discount'], a: 1, w: 'It is real market data. Do not argue.' },
-      { q: 'What is a survey best used for?', o: ['Discovering unknown problems', 'Measuring how common known problems are', 'Replacing all interviews', 'Selling the product'], a: 1, w: 'Closed questions quantify what interviews uncovered.' },
+      { q: 'About how many good interviews per segment usually reveal the main patterns?', o: ['1 or 2 at most', '6 to 10', '100+', 'Only a survey can tell'], a: 1, w: 'Patterns appear quickly. Surveys then measure them.' },
+      { q: 'Which question is best?', o: ['Would you buy this if we built it next month?', 'Tell me about the last time this happened', 'Don’t you hate it when this problem happens?', 'Is it fast and cheap enough for your clinic?'], a: 1, w: 'Real past events beat predictions and leading questions.' },
+      { q: 'A clinic owner praises your competitor during an interview. You should…', o: ['Explain politely why your product is actually better', 'Listen and note it down as market opinion', 'End the interview and move on to the next clinic', 'Offer a discount to win them back from the competitor'], a: 1, w: 'It is real market data. Do not argue.' },
+      { q: 'What is a survey best used for?', o: ['Discovering problems you do not know about yet', 'Measuring how common known problems are', 'Replacing interviews once you have enough users', 'Selling the product to the people who respond'], a: 1, w: 'Closed questions quantify what interviews uncovered.' },
     ],
   },
 ];

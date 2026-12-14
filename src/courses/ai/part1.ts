@@ -10,7 +10,7 @@ export const PART1: Module[] = [
       {
         id: 'a1l1',
         title: 'The four words everyone mixes up',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Every week someone in a meeting says "we should use AI for this". Half the room nods, and nobody checks whether they mean the same thing. This lesson gives you four words, and the order they fit in, so you can follow any AI conversation and ask the right question back.</p>
 <h3>Four circles, one inside the other</h3>
@@ -19,7 +19,7 @@ export const PART1: Module[] = [
 <tr><td><b>Machine learning (ML)</b></td><td>AI that learns patterns from examples, instead of following rules a person wrote by hand</td><td>A bank model that learns which transactions look like fraud from millions of past ones</td></tr>
 <tr><td><b>Deep learning</b></td><td>Machine learning that uses large, many-layered neural networks. It made speech, image and language tasks work well</td><td>Face unlock on your phone, voice typing</td></tr>
 <tr><td><b>Generative AI (GenAI)</b></td><td>Deep learning models that create new content: text, images, audio, video or code</td><td>ChatGPT, Gemini, Claude, Copilot, image generators</td></tr></tbody></table>
-<p>Each circle sits inside the one before it. All generative AI is deep learning, all deep learning is machine learning, and all machine learning is AI. The reverse is not true: plenty of AI is not generative.</p>
+<p>Each circle sits inside the one before it. Today’s generative AI is built on deep learning, all deep learning is machine learning, and all machine learning is AI. The reverse is not true: plenty of AI is not generative.</p>
 <h3>Rules versus learning</h3>
 <p>Older software followed rules a programmer wrote: "if the amount is over ₹1 lakh and the card was used abroad, flag it". Machine learning flips this. You give the system thousands of past examples, each marked fraud or not fraud, and it works out the pattern itself. That is why ML can catch patterns no one thought to write down. It is also why it can quietly copy the mistakes and biases in its examples (Module 7 comes back to this).</p>
 <div class="note"><b>The question to ask</b>When someone says "AI", ask: "Is it following rules, predicting something, or generating something?" The answer tells you how it can fail and how to test it.</div>
@@ -42,7 +42,7 @@ export const PART1: Module[] = [
       {
         id: 'a1l2',
         title: 'Predictive AI and generative AI',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Inside machine learning there are two big families, and they fail in very different ways. Knowing which one you are looking at is the most useful AI skill a non-engineer can have.</p>
 <table class="tbl"><thead><tr><th></th><th>Predictive AI</th><th>Generative AI</th></tr></thead><tbody>
@@ -69,7 +69,7 @@ export const PART1: Module[] = [
       {
         id: 'a1l3',
         title: 'Where AI already sits in your workday',
-        mins: 6,
+        mins: 5,
         html: `
 <p>You probably used AI a dozen times before lunch today without calling it AI. Seeing where it already works helps you judge where it can help next, and where the hype outruns it.</p>
 <h3>AI you already use</h3>
@@ -105,10 +105,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which statement is true?', o: ['All AI is generative AI', 'All generative AI is a kind of machine learning', 'Machine learning means following rules a person wrote', 'Deep learning is older than machine learning'], a: 1, w: 'Generative AI sits inside deep learning, which sits inside machine learning.' },
+      { q: 'Which statement is true?', o: ['All AI today is generative AI', 'Today’s generative AI is a kind of machine learning', 'Machine learning means following rules a person wrote', 'Deep learning came before machine learning'], a: 1, w: 'Generative AI sits inside deep learning, which sits inside machine learning.' },
       { q: 'A model that estimates how likely a customer is to stop paying their premium is:', o: ['Generative AI', 'Predictive AI', 'Rule-based software', 'An AI agent'], a: 1, w: 'It outputs a probability about the future, so it is predictive.' },
-      { q: 'What is the main way machine learning differs from traditional software?', o: ['It runs faster', 'It learns patterns from examples instead of following hand-written rules', 'It never makes mistakes', 'It only works with images'], a: 1, w: 'Learning from examples is the defining idea, and also why it can copy biases in the data.' },
-      { q: 'A colleague says "the AI will decide which customers get a callback". What is the most useful first question?', o: ['Is it cloud-based?', 'Is it following rules, predicting, or generating, and how was it tested?', 'Who is the vendor’s CEO?', 'Does it have a chat interface?'], a: 1, w: 'Knowing the kind of system tells you how it fails and how to check it.' },
+      { q: 'What is the main way machine learning differs from traditional software?', o: ['It runs faster because it uses special chips', 'It learns patterns from examples instead of hand-written rules', 'It gives the same answer every time, so it is never wrong', 'It only works on images, audio and other unstructured data, not tables'], a: 1, w: 'Learning from examples is the defining idea, and also why it can copy biases in the data.' },
+      { q: 'A colleague says "the AI will decide which customers get a callback". What is the most useful first question?', o: ['Is it cloud-based, and which country is the data stored in?', 'Rules, prediction or generation, and how was it tested?', 'Which vendor built it, and how many other companies use it?', 'Does it have a chat interface the callback team can use?'], a: 1, w: 'Knowing the kind of system tells you how it fails and how to check it.' },
     ],
   },
   {
@@ -119,14 +119,14 @@ export const PART1: Module[] = [
       {
         id: 'a2l1',
         title: 'Large language models: very good next-word guessers',
-        mins: 8,
+        mins: 5,
         html: `
 <p>ChatGPT, Gemini, Claude, Copilot and Llama are all built on <strong>large language models (LLMs)</strong>. You do not need the maths. You need one idea, because it explains both why they are so useful and why they get things wrong.</p>
 <h3>The one idea</h3>
 <p>An LLM is trained to predict the next piece of text. Shown "The capital of France is", it predicts "Paris" because that is what most often follows in the text it learned from. Repeat that prediction thousands of times, one piece after another, and you get an essay, an email or a block of code.</p>
 <h3>How a model is made, in three steps</h3>
 <ol>
-<li><b>Pre-training:</b> the model reads an enormous amount of text (books, websites, code) and learns to predict the next word. This takes months and huge computing power. The result knows a lot about language and the world, but is not yet a helpful assistant.</li>
+<li><b>Pre-training:</b> the model reads an enormous amount of text (books, websites, code) and learns to predict the next word. This takes weeks to months and huge computing power. The result knows a lot about language and the world, but is not yet a helpful assistant.</li>
 <li><b>Fine-tuning and feedback:</b> people write example conversations and rate answers, and the model is trained to be helpful, follow instructions and refuse harmful requests. One well-known method is called reinforcement learning from human feedback (RLHF).</li>
 <li><b>Release:</b> you use it through a chat app or, if you are a developer, through an API.</li>
 </ol>
@@ -152,7 +152,7 @@ export const PART1: Module[] = [
       {
         id: 'a2l2',
         title: 'Tokens, context windows and hallucinations',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Three terms explain most of the everyday surprises people hit with AI tools: why long documents get "forgotten", why some languages cost more, and why the tool invented a source that does not exist.</p>
 <h3>Tokens</h3>
@@ -185,7 +185,7 @@ export const PART1: Module[] = [
       {
         id: 'a2l3',
         title: 'Multimodal AI, and open versus closed models',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>Multimodal: more than text</h3>
 <p>A <strong>multimodal</strong> model works with more than one kind of input or output: text, images, audio, video. In practice this means you can:</p>
@@ -217,10 +217,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'At its core, what does a large language model do?', o: ['Searches a database of verified facts', 'Predicts the next piece of text, again and again', 'Copies answers from Wikipedia', 'Runs rules written by programmers'], a: 1, w: 'Everything it writes comes from repeated next-token prediction.' },
-      { q: 'A long chat starts ignoring instructions you gave at the very beginning. The most likely reason is:', o: ['The model is tired', 'The conversation has gone past the context window, so early parts dropped out', 'Your internet is slow', 'The model was updated mid-chat'], a: 1, w: 'The context window is limited working memory. Restate key instructions or start a fresh chat.' },
-      { q: 'Which request carries the highest hallucination risk?', o: ['Summarise the document I pasted', 'Fix the grammar in my paragraph', 'List three research papers with authors and years on a niche topic', 'Turn my notes into bullet points'], a: 2, w: 'Specific citations on niche topics are where models most often invent things.' },
-      { q: 'What does "open-weight" mean?', o: ['The model is free to use for any purpose', 'The trained model is published so you can run it yourself', 'The model has no safety training', 'The model is made by a non-profit'], a: 1, w: 'You can download and run it, but licences and training data still vary.' },
+      { q: 'At its core, what does a large language model do?', o: ['Searches a database of verified facts and quotes them', 'Predicts the next piece of text, again and again', 'Copies the closest matching answer from the web', 'Runs rules that programmers wrote for each topic'], a: 1, w: 'Everything it writes comes from repeated next-token prediction.' },
+      { q: 'A long chat starts ignoring instructions you gave at the very beginning. The most likely reason is:', o: ['The model gets tired after many messages and starts to lose focus', 'The chat is longer than the context window, so early parts fell out', 'Your internet connection dropped some of your earlier messages', 'The model was quietly updated by the provider in the middle of your chat'], a: 1, w: 'The context window is limited working memory. Restate key instructions or start a fresh chat.' },
+      { q: 'Which request carries the highest hallucination risk?', o: ['Summarise the 10-page vendor contract I pasted into key points', 'Fix the grammar and spelling in the paragraph I wrote below', 'Name three papers on a niche topic, with authors and years', 'Turn my meeting notes into a numbered list of action items'], a: 2, w: 'Specific citations on niche topics are where models most often invent things.' },
+      { q: 'What does "open-weight" mean?', o: ['The model is free to use for any purpose, including commercial', 'The trained model is published so you can run it yourself', 'The model, its training data and its code are all published', 'The model was built by a non-profit research lab'], a: 1, w: 'You can download and run it, but licences and training data still vary.' },
     ],
   },
   {
@@ -231,7 +231,7 @@ export const PART1: Module[] = [
       {
         id: 'a3l1',
         title: 'Brief it like a smart new colleague',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Most bad AI output comes from a bad brief. Imagine handing a task to a sharp new joiner who knows nothing about your company, your customer or your standards. That is the model. "Write a reply to this customer" gets you something generic. A proper brief gets you something you can send.</p>
 <h3>The five parts of a good prompt</h3>
@@ -259,7 +259,7 @@ export const PART1: Module[] = [
       {
         id: 'a3l2',
         title: 'Roles, system prompts and step-by-step',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>Roles</h3>
 <p>Telling the model who to be ("You are an experienced claims manager reviewing a junior's reply") points it at the right knowledge and standards. Roles help most when they set a perspective and a bar for quality. They do not make the model know things it does not know: "You are a senior lawyer" will not make its legal citations real.</p>
@@ -287,7 +287,7 @@ export const PART1: Module[] = [
       {
         id: 'a3l3',
         title: 'Check, push back, improve',
-        mins: 7,
+        mins: 5,
         html: `
 <p>The first answer is a draft. Professionals who get great results from AI treat it as a conversation: they question, correct and refine. Ethan Mollick, a Wharton professor who studies AI at work, puts it as one of his rules: be "the human in the loop".</p>
 <h3>Five follow-ups that improve almost any answer</h3>
@@ -323,10 +323,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which three prompt parts matter most for anything important?', o: ['Emojis, length and a role', 'Task, context and constraints', 'Politeness, examples and speed', 'Format, a role and the word "please"'], a: 1, w: 'Without the task, the situation and the limits, the model has to guess.' },
-      { q: 'Giving the model two examples of the output you want is called:', o: ['Fine-tuning', 'Few-shot prompting', 'Retrieval', 'Hallucination'], a: 1, w: 'Examples are "shots". No training happens; they sit in the prompt.' },
-      { q: 'You prompt "You are a senior tax lawyer" and ask for relevant court judgments. What should you expect?', o: ['Accurate citations, because of the role', 'Better tone and structure, but the citations still need checking', 'The model will refuse', 'Real-time access to court records'], a: 1, w: 'A role shapes perspective and style. It does not make invented citations real.' },
-      { q: 'An AI report you are sending your director contains a market-size figure. Before sending you should:', o: ['Ask the AI if it is sure', 'Find the figure in a real source or remove it', 'Round it to look less precise', 'Add "approximately"'], a: 1, w: 'Only a real source settles it. Asking the model again does not.' },
+      { q: 'Which three prompt parts matter most for anything important?', o: ['Task, a role and a polite tone', 'Task, context and constraints', 'Examples, format and length', 'A role, format and the word "please"'], a: 1, w: 'Without the task, the situation and the limits, the model has to guess.' },
+      { q: 'Giving the model two examples of the output you want is called:', o: ['Fine-tuning', 'Few-shot prompting', 'Retrieval-augmented generation', 'Prompt chaining'], a: 1, w: 'Examples are "shots". No training happens; they sit in the prompt.' },
+      { q: 'You prompt "You are a senior tax lawyer" and ask for relevant court judgments. What should you expect?', o: ['Accurate citations, because the role unlocks its legal training data', 'Better tone and structure, but citations still need checking', 'A refusal, because models will not give legal advice', 'Live access to court records through the role'], a: 1, w: 'A role shapes perspective and style. It does not make invented citations real.' },
+      { q: 'An AI report you are sending your director contains a market-size figure. Before sending you should:', o: ['Ask the AI to confirm the figure and its source', 'Find the figure in a real source, or remove it', 'Round it so it looks less precise', 'Add "approximately" before the number'], a: 1, w: 'Only a real source settles it. Asking the model again does not.' },
     ],
   },
 ];

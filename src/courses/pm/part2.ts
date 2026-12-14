@@ -9,7 +9,7 @@ export const PART2: Module[] = [
       {
         id: 'm4l1',
         title: 'Writing a problem statement',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Picture a vague request landing on an engineer's desk: "Customers want automatic backups." The engineer's honest answer is: "I can't picture that. Just tell me exactly what to build." Now try a personal version: "Priya, a receptionist, wants patients reminded automatically. Today she spends two hours every morning on calls, and still about one patient in five does not come." Suddenly the engineer can see it, and usually wants to solve it.</p>
 <p>A good problem statement answers six questions:</p>
@@ -36,9 +36,9 @@ export const PART2: Module[] = [
       {
         id: 'm4l2',
         title: 'Personas: who exactly are we building for?',
-        mins: 9,
+        mins: 5,
         html: `
-<p>A <strong>persona</strong> is a short, realistic profile of a typical person in your market, built from interviews. It lets a whole team picture the same human being when they make decisions. A famous example: Ferrero's founder reportedly tested every product against an imagined average customer named Valeria. If Valeria would not like it, it did not launch.</p>
+<p>A <strong>persona</strong> is a short, realistic profile of a typical person in your market, built from interviews. It lets a whole team picture the same human being when they make decisions. A famous example: Michele Ferrero, the man behind Nutella, used to talk about "Valeria", the ordinary shopper buying groceries for her family. He called her the real boss, because she alone decided whether a product succeeded.</p>
 <h3>User persona vs buyer persona</h3>
 <ul>
 <li><b>User persona:</b> uses the product every day. Design and engineering solve problems for them.</li>
@@ -55,7 +55,7 @@ export const PART2: Module[] = [
 </ul>
 <p>Only include what changes decisions. Shoe size and favourite film rarely do. Keep to five personas at most, or the team stops using them.</p>
 <h3>Design for the middle</h3>
-<p>Product debates are usually driven by two groups: beginners, who call support, and experts, who demand advanced features. But most users are in the middle: they get on with the product without calling anyone. Alan Cooper, in <i>About Face</i>, calls them "perpetual intermediates": plotted, expertise follows a bell curve. Design for that middle, and make sure beginners are not stuck and experts are not blocked.</p>
+<p>Product debates are usually driven by two groups: beginners, who call support, and experts, who demand advanced features. But most users are in the middle: they get on with the product without calling anyone. Alan Cooper, in <i>The Inmates Are Running the Asylum</i> and <i>About Face</i>, calls them "perpetual intermediates": plotted, expertise looks roughly like a bell curve, with few beginners and experts at the edges. Design for that middle, and make sure beginners are not stuck and experts are not blocked.</p>
 <ul class="key"><li>Personas come from interviews, not imagination.</li><li>Separate users from buyers, especially in B2B.</li><li>Five personas at most. Design for normal users.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -74,7 +74,7 @@ export const PART2: Module[] = [
       {
         id: 'm4l3',
         title: 'Scenarios: when and where the problem happens',
-        mins: 6,
+        mins: 5,
         html: `
 <p>A persona says <em>who</em>. A <strong>use scenario</strong> says <em>when and where the problem shows up</em>, like describing the setup of a physics experiment. The more precisely you describe it, the fewer questions engineers and designers have later.</p>
 <p>A scenario answers:</p>
@@ -110,8 +110,8 @@ export const PART2: Module[] = [
     checkpoint: [
       { q: 'Which element should NOT be in a problem statement?', o: ['How often it happens', 'What it costs', 'The feature to build', 'Who has the problem'], a: 2, w: 'Leave the solution open for the team.' },
       { q: 'In a clinic buying software, the receptionist is typically the…', o: ['Buyer persona', 'User persona', 'Influencer only', 'Competitor'], a: 1, w: 'She uses it daily. The owner usually buys.' },
-      { q: 'Why design mainly for "normal users"?', o: ['They complain most', 'They are the largest group', 'They pay more', 'They are easiest to interview'], a: 1, w: 'Most users sit in the middle of the expertise curve.' },
-      { q: 'A use scenario mainly describes…', o: ['The product’s menu structure', 'When and where a persona hits the problem', 'The price', 'The tech stack'], a: 1, w: 'It is the setting of the problem.' },
+      { q: 'Why design mainly for "normal users"?', o: ['They complain the most often', 'They are the largest group', 'They pay more', 'They are easiest to interview'], a: 1, w: 'Most users sit in the middle of the expertise curve.' },
+      { q: 'A use scenario mainly describes…', o: ['The steps a persona takes in the product', 'When and where a persona hits the problem', 'The price each persona is willing to pay', 'The tech stack the engineers will use'], a: 1, w: 'It is the setting of the problem.' },
     ],
   },
   {
@@ -122,14 +122,14 @@ export const PART2: Module[] = [
       {
         id: 'm5l1',
         title: 'Segmenting and sizing a market',
-        mins: 9,
+        mins: 5,
         html: `
 <p>Leadership will ask one question before funding anything: <em>is it big enough?</em> You answer it with segmentation and market sizing.</p>
 <h3>Segment by problem</h3>
 <p>Classic segmentation splits people by age, city or company size. More useful for product work: split by <strong>problem</strong>. Clinics with a no-show problem behave alike whether they are in Pune or Patna. Then add the practical filters: who can you reach, who can pay, who buys the same way.</p>
 <h3>Size it bottom-up</h3>
 <p>Top-down numbers ("India's healthcare IT market is $X billion") impress nobody who has to sign a cheque. Build from the ground up:</p>
-<div class="note"><b>Market potential</b>Number of buyers who have the problem × share you can realistically win × annual price = yearly revenue potential.</div>
+<div class="note"><b>Market potential</b>Number of buyers who have the problem × share you can realistically win (the share you can reach × the share of those who buy) × annual price = yearly revenue potential.</div>
 <ul>
 <li><b>TAM (total addressable market):</b> everyone who has the problem × annual price.</li>
 <li><b>SAM (serviceable available market):</b> the part of TAM your product and channels can actually reach.</li>
@@ -139,13 +139,13 @@ export const PART2: Module[] = [
 <h3>Pick a target segment</h3>
 <p>Choose the segment with the best mix of size, urgency, willingness to pay and access. Then focus. A product that tries to serve every segment at once usually serves none of them well. You can expand once you lead the first one.</p>
 <div class="case"><b>ClinicEase</b>Start segment: single-doctor clinics in Maharashtra's top 10 cities. Interviews suggest most face no-shows. Try the calculator below with your own estimates.</div>
-<ul class="key"><li>Segment by shared problem first.</li><li>Size bottom-up: buyers × reach × price.</li><li>Win one segment before chasing the next.</li></ul>`,
+<ul class="key"><li>Segment by shared problem first.</li><li>Size bottom-up: buyers × realistic share × price.</li><li>Win one segment before chasing the next.</li></ul>`,
         exercise: { type: 'calc', id: 'potential', prompt: 'Estimate ClinicEase’s market potential. Change the numbers and watch the result.' },
       },
       {
         id: 'm5l2',
         title: 'Competitors, SWOT and win/loss',
-        mins: 9,
+        mins: 5,
         html: `
 <p>Competitors are not only other apps. For ClinicEase, the biggest competitor is the paper register plus a phone, because that is what most clinics use today. Always include "doing nothing" and "a workaround" in your competitor list.</p>
 <h3>Competitive analysis</h3>
@@ -181,12 +181,12 @@ export const PART2: Module[] = [
       {
         id: 'm5l3',
         title: 'Positioning and the business case',
-        mins: 9,
+        mins: 5,
         html: `
 <h3>The market message</h3>
 <p>Positioning is the one idea you want buyers to remember. It should state the problem you solve, for whom, and why you are the better choice, in their words, not yours.</p>
 <div class="note"><b>Positioning template</b> (adapted from Geoffrey Moore's <i>Crossing the Chasm</i>) For [target persona] who [problem], [product] is a [category] that [key benefit]. Unlike [main alternative], we [key difference].</div>
-<div class="case"><b>ClinicEase</b>For small clinics that lose money to no-shows, ClinicEase is an appointment assistant that confirms every visit on WhatsApp automatically. Unlike phone calls and a paper register, it frees up two hours of reception time a day and cut no-shows by 40% in pilot clinics.</div>
+<div class="case"><b>ClinicEase</b>For small clinics that lose money to no-shows, ClinicEase is an appointment assistant that confirms every visit on WhatsApp automatically. Unlike phone calls and a paper register, it frees up two hours of reception time a day, and in a two-week test at five clinics no-shows fell by 40%.</div>
 <p>Notice: benefit first, numbers where possible, a clear alternative, no feature list.</p>
 <h3>The business case</h3>
 <p>Leadership and investors need a decision, not a data dump. A good business case pulls together everything from your strategic work:</p>
@@ -200,7 +200,7 @@ export const PART2: Module[] = [
 <li><b>Risks and how you will reduce them</b></li>
 </ol>
 <p>Many companies approve products in stages separated by decision points called gates (Robert Cooper's Stage-Gate model is the best known): idea → business case → build → launch. Each gate asks "do we still believe this?" Treat the business case as a living document. Update it as new market facts arrive instead of writing it once and filing it.</p>
-<div class="apply"><b>Try it at work</b><ol><li>Estimate your market bottom-up: buyers with the problem × share you can reach × price per year.</li><li>Do a one-page SWOT for your product, then combine one strength with one opportunity into a strategy.</li><li>Write a one-line positioning statement that leads with the buyer's problem.</li></ol></div>
+<div class="apply"><b>Try it at work</b><ol><li>Estimate your market bottom-up: buyers with the problem × share you can realistically win × price per year.</li><li>Do a one-page SWOT for your product, then combine one strength with one opportunity into a strategy.</li><li>Write a one-line positioning statement that leads with the buyer's problem.</li></ol></div>
 <ul class="key"><li>Positioning is problem + persona + difference, in the buyer's language.</li><li>A business case ends in a clear decision request.</li><li>Keep it alive. Update it as facts change.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -213,10 +213,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Bottom-up market potential is calculated as…', o: ['Industry report total × 1%', 'Buyers with the problem × reachable share × annual price', 'Number of competitors × their revenue', 'Website visitors × 10'], a: 1, w: 'Build from real buyers and a real price.' },
-      { q: 'For most small clinics, ClinicEase’s biggest competitor is…', o: ['A large hospital system', 'The paper register and phone', 'Excel', 'There is no competition'], a: 1, w: 'The current workaround is the alternative to beat.' },
-      { q: 'Who should run win/loss interviews?', o: ['The salesperson on the deal', 'The product manager, after the decision is final', 'The CEO', 'An intern with a survey'], a: 1, w: 'PM gets more honest answers and turns them into product and messaging fixes.' },
-      { q: 'A good positioning statement leads with…', o: ['The technology', 'The buyer’s problem and the benefit', 'The founding story', 'The feature list'], a: 1, w: 'Buyers care about their problem first.' },
+      { q: 'Bottom-up market potential is calculated as…', o: ['Industry report total for India × an assumed 1% share', 'Buyers with the problem × winnable share × annual price', 'Number of competitors in the segment × their average revenue', 'Monthly website visitors × 10 × your average annual price'], a: 1, w: 'Build from real buyers and a real price.' },
+      { q: 'For most small clinics, ClinicEase’s biggest competitor is…', o: ['A large hospital management system', 'The paper register and phone', 'Excel spreadsheets on the reception PC', 'There is no competition yet'], a: 1, w: 'The current workaround is the alternative to beat.' },
+      { q: 'Who should run win/loss interviews?', o: ['The salesperson, while the deal is open', 'The product manager, after the decision is final', 'The CEO, at the quarterly business review', 'An intern, using an online survey of all leads'], a: 1, w: 'PM gets more honest answers and turns them into product and messaging fixes.' },
+      { q: 'A good positioning statement leads with…', o: ['The technology and architecture behind it', 'The buyer’s problem and the benefit', 'The founding story and the team behind it', 'The full list of features'], a: 1, w: 'Buyers care about their problem first.' },
     ],
   },
   {
@@ -227,7 +227,7 @@ export const PART2: Module[] = [
       {
         id: 'm6l1',
         title: 'From problem to requirement',
-        mins: 9,
+        mins: 5,
         html: `
 <p>A requirement hands a market problem to the people who will solve it. The best format is a short <strong>story card</strong>: persona, problem, scenario and frequency, under a title written as a question.</p>
 <div class="case"><b>Story card</b><b>Title:</b> How can Priya confirm tomorrow's patients without phoning each one?<br><b>Persona:</b> Priya, front-desk receptionist (normal user)<br><b>Problem:</b> She spends about 2 hours each morning phoning patients, and 1 in 5 still does not come.<br><b>Scenario:</b> Morning OPD, constant interruptions, paper register, personal phone.<br><b>Frequency:</b> Every working day, for 30 to 40 patients.<br><b>Evidence:</b> 9 of 10 interviews (links attached)</div>
@@ -240,7 +240,7 @@ export const PART2: Module[] = [
 <li><b>Numbers:</b> "fast" → "list loads in under 1 second on a 4G phone"; "scalable" → "handles 500 appointments a day per clinic"</li>
 <li><b>Comparisons:</b> "simple" → "as easy as sending a WhatsApp message"</li>
 </ul>
-<p>Also note any context engineers need: laws (data privacy, medical records rules), standards, languages, integrations. Explain edge cases. But first ask: would the persona really do this?</p>
+<p>Also note any context engineers need: laws (for example India's Digital Personal Data Protection Act, 2023, which governs how patients' phone numbers and health details may be used, and medical records rules), standards, languages, integrations. Explain edge cases. But first ask: would the persona really do this?</p>
 <div class="note"><b>Keep the chain</b>Link each requirement to its interviews, and each engineering ticket to its requirement. When someone is unsure, they can trace back to the source, and if needed, to the customer.</div>
 <ul class="key"><li>Persona + problem + scenario + frequency, with a question as the title.</li><li>Replace vague words with numbers or comparisons.</li><li>Link requirements back to the evidence.</li></ul>`,
         exercise: {
@@ -255,7 +255,7 @@ export const PART2: Module[] = [
       {
         id: 'm6l2',
         title: 'Prioritising with market facts',
-        mins: 10,
+        mins: 5,
         html: `
 <p>Every product has more requests than capacity: from sales, support, management, partners and engineering. Without a fair method, prioritisation becomes a contest of who shouts loudest, and meetings drag on for weeks.</p>
 <h3>Step 1: count, but do not stop there</h3>
@@ -269,6 +269,7 @@ export const PART2: Module[] = [
 <tr><td>Existing customers</td><td>1</td><td>Improvement. Valuable, but they have already paid.</td></tr>
 <tr><td>Outside target segment / nice to have</td><td>0</td><td>Not your market.</td></tr></tbody></table>
 <div class="note"><b>Priority</b>Number of reports × customer-type weight. Start with this simple formula. Add criteria such as effort or strategic fit only if you can score every item objectively.</div>
+<p>These weights are a starting convention from the Open Product Management Workflow, not a law, and the scores are only as good as the reports behind them. Adjust them to your business and write the reason down. In a subscription product, existing customers can cancel any month, so a problem that drives churn deserves a higher weight than 1.</p>
 <h3>Other methods you will hear about</h3>
 <ul>
 <li><b>RICE</b> (popularised by Intercom): Reach × Impact × Confidence ÷ Effort. Good when effort varies a lot.</li>
@@ -293,7 +294,7 @@ export const PART2: Module[] = [
       {
         id: 'm6l3',
         title: 'Work packages and roadmaps',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Even a perfectly ranked list causes trouble if engineers simply work top to bottom until the deadline. Two things go wrong:</p>
 <ol>
@@ -321,9 +322,9 @@ export const PART2: Module[] = [
     ],
     checkpoint: [
       { q: 'Which word should be replaced in a requirement?', o: ['"within 2 seconds"', '"user-friendly"', '"for Priya"', '"every working day"'], a: 1, w: 'Vague adjectives mean different things to different people.' },
-      { q: 'Using reports × weight (evaluating 3, potential 2, existing 1), which scores highest?', o: ['20 reports from existing customers', '8 reports from evaluating customers', '9 reports from potential customers', '40 nice-to-have reports'], a: 1, w: '8 × 3 = 24 beats 20 × 1 = 20, 9 × 2 = 18 and 40 × 0 = 0.' },
-      { q: 'What defines a good work package?', o: ['All tasks one engineer can do', 'A set of requirements that together fully solve one problem for a persona', 'Everything due this month', 'The top 10 items on the list'], a: 1, w: 'Complete problem-solving is the point.' },
-      { q: 'A roadmap’s "Later" column should contain…', o: ['Firm release dates', 'Problems being explored', 'Bug fixes', 'Nothing'], a: 1, w: 'Keep flexibility for the distant future.' },
+      { q: 'Using reports × weight (evaluating 3, potential 2, existing 1), which scores highest?', o: ['20 reports from existing paying customers', '8 reports from evaluating customers', '9 reports from potential customers', '40 reports from outside the target segment'], a: 1, w: '8 × 3 = 24 beats 20 × 1 = 20, 9 × 2 = 18 and 40 × 0 = 0.' },
+      { q: 'What defines a good work package?', o: ['All the tasks that one engineer can finish in a single sprint', 'Requirements that together fully solve one problem for a persona', 'Everything that is due for delivery before the end of this month', 'The top 10 items on the ranked list, whatever their dependencies'], a: 1, w: 'Complete problem-solving is the point.' },
+      { q: 'A roadmap’s "Later" column should contain…', o: ['Firm release dates for each feature', 'Problems being explored', 'Bug fixes not yet scheduled', 'Nothing until Now is finished'], a: 1, w: 'Keep flexibility for the distant future.' },
     ],
   },
 ];

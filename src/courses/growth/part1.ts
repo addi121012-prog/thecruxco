@@ -10,7 +10,7 @@ export const PART1: Module[] = [
       {
         id: 'g1l1',
         title: 'The ideal customer profile',
-        mins: 7,
+        mins: 4,
         html: `
 <p>"Our product is for everyone" means your marketing reaches no one. Growth starts by deciding who you serve best, and saying no to the rest for now.</p>
 <h3>An ideal customer profile (ICP)</h3>
@@ -36,9 +36,9 @@ export const PART1: Module[] = [
       {
         id: 'g1l2',
         title: 'Jobs to be done',
-        mins: 7,
+        mins: 4,
         html: `
-<p>Clayton Christensen and colleagues popularised a simple question: what <em>job</em> is the customer hiring your product to do? People do not want a quarter-inch drill; they want a quarter-inch hole, in a line marketing professor Theodore Levitt made famous (and really they want the shelf on the wall).</p>
+<p>Clayton Christensen and colleagues popularised a simple question: what <em>job</em> is the customer hiring your product to do? People do not want a quarter-inch drill; they want a quarter-inch hole, in a line marketing professor Theodore Levitt made famous (he credited it to an adman, Leo McGivena) (and really they want the shelf on the wall).</p>
 <h3>Three layers of a job</h3>
 <table class="tbl"><thead><tr><th>Layer</th><th>TaxTidy example</th></tr></thead><tbody>
 <tr><td><b>Functional</b></td><td>Send GST-compliant invoices and file returns on time</td></tr>
@@ -64,7 +64,7 @@ export const PART1: Module[] = [
       {
         id: 'g1l3',
         title: 'Product-market fit before growth',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Spending on growth before people genuinely want your product pours water into a leaking bucket: you pay to acquire customers who leave. First check for product-market fit.</p>
 <h3>The 40% test</h3>
@@ -78,7 +78,7 @@ export const PART1: Module[] = [
 <h3>Without fit</h3>
 <p>Narrow the segment, talk to the users who would be "very disappointed", and improve the product for them. Growth tactics cannot fix a product people do not need.</p>
 <div class="case"><b>Neha</b>Across all users, 24% would be very disappointed. Among freelance designers billing foreign clients, it is 52%. Neha narrows her launch ICP to that group, and focuses her first three months of growth there.</div>
-<div class="apply"><b>Try it at work</b><ol><li>List your ten best customers (or the ten you would most like). Write what they share: who, situation, trigger, where they gather.</li><li>Interview two recent buyers about the moment they switched to you.</li><li>Run the Sean Ellis survey with at least 40 active users and compare answers by segment.</li></ol><em>No product yet? Do this for a product you use and love, from the customer's side.</em></div>
+<div class="apply"><b>Try it at work</b><ol><li>List your ten best customers (or the ten you would most like). Write what they share: who, situation, trigger, where they gather.</li><li>Interview two recent buyers about the moment they switched to you.</li><li>Run the Sean Ellis survey with active users (aim for at least 40 responses, more if you want to compare segments) and compare answers by segment.</li></ol><em>No product yet? Do this for a product you use and love, from the customer's side.</em></div>
 <ul class="key"><li>Check product-market fit before spending on growth.</li><li>Ellis’s test: 40%+ "very disappointed" signals strong fit.</li><li>Look for flattening retention and organic word of mouth; narrow to the segment that loves it.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -91,10 +91,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Why choose a narrow beachhead segment first?', o: ['It is cheaper to design logos', 'Winning one segment completely builds references and word of mouth before expanding', 'Regulators require it', 'Big markets are always bad'], a: 1, w: 'Moore’s Crossing the Chasm argument.' },
-      { q: 'For many new products, the main competitor is:', o: ['The biggest rival app', 'The customer’s current habit or workaround', 'Nothing', 'Government services'], a: 1, w: 'You must beat the status quo.' },
-      { q: 'In Sean Ellis’s test, what share answering "very disappointed" signals strong fit?', o: ['10% or more', '25% or more', '40% or more', '90% or more'], a: 2, w: 'The 40% benchmark.' },
-      { q: 'What should you do before scaling growth spend?', o: ['Hire a big sales team', 'Confirm product-market fit in a target segment', 'Buy a new logo', 'Expand to every city'], a: 1, w: 'Otherwise you pay to acquire customers who leave.' },
+      { q: 'Why choose a narrow beachhead segment first?', o: ['A narrow segment lets you skip checking product-market fit', 'Winning one segment fully builds references for the next', 'Narrow segments always pay higher prices than broad markets', 'Investors will not fund start-ups that target broad markets'], a: 1, w: 'Moore’s Crossing the Chasm argument.' },
+      { q: 'For many new products, the main competitor is:', o: ['The biggest rival app in the same category', 'The customer’s current habit or workaround', 'A well-funded start-up entering next year', 'The cheapest product showing up in search results'], a: 1, w: 'You must beat the status quo.' },
+      { q: 'In Sean Ellis’s test, what share answering "very disappointed" signals strong fit?', o: ['10% or more', '25% or more', '40% or more', '60% or more'], a: 2, w: 'The 40% benchmark.' },
+      { q: 'What should you do before scaling growth spend?', o: ['Hire a sales team so every lead gets a quick call', 'Confirm product-market fit in a target segment', 'Expand to more cities to find a bigger audience', 'Raise prices so each new customer is worth more'], a: 1, w: 'Otherwise you pay to acquire customers who leave.' },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const PART1: Module[] = [
       {
         id: 'g2l1',
         title: 'Positioning: the context that makes you obvious',
-        mins: 8,
+        mins: 4,
         html: `
 <p>April Dunford's <i>Obviously Awesome</i> (2019) defines positioning as the context that makes your product's value obvious to the right customers. Positioning comes before messaging, ads or a website.</p>
 <h3>Her five components, in order</h3>
@@ -140,7 +140,7 @@ export const PART1: Module[] = [
       {
         id: 'g2l2',
         title: 'Value propositions that land',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A value proposition says, in one breath, who it is for, what it does and why it is better than the alternative.</p>
 <h3>A simple template</h3>
@@ -170,7 +170,7 @@ export const PART1: Module[] = [
       {
         id: 'g2l3',
         title: 'Messaging in the customer’s words',
-        mins: 6,
+        mins: 4,
         html: `
 <p>The best copy is often lifted from customers. Words they use to describe their pain land far better than words a marketing team invents.</p>
 <h3>Where to find their words</h3>
@@ -202,10 +202,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In Dunford’s method, which component comes first?', o: ['Market category', 'Competitive alternatives', 'Logo', 'Pricing'], a: 1, w: 'Start from what customers would use without you.' },
-      { q: 'Which headline is strongest?', o: ['"The future of invoicing"', '"GST-ready invoices in 30 seconds, from your phone"', '"Smart. Simple. Secure."', '"AI-first platform"'], a: 1, w: 'Specific, provable and in customer terms.' },
-      { q: 'A message house organises:', o: ['Office seating', 'A core promise, supporting pillars and proof', 'Ad budgets', 'Social media passwords'], a: 1, w: 'Consistency across channels.' },
-      { q: 'What is the right role for AI in messaging?', o: ['Write and publish claims without review', 'Cluster customer language and draft options, with claims checked and options tested', 'Replace customer research', 'Choose the brand name alone'], a: 1, w: 'AI speeds drafting; proof and testing stay human.' },
+      { q: 'In Dunford’s method, which component comes first?', o: ['Market category and relevant trends', 'Competitive alternatives', 'Target customers who care most', 'Unique attributes of your product'], a: 1, w: 'Start from what customers would use without you.' },
+      { q: 'Which headline is strongest?', o: ['"The future of invoicing, built for India"', '"GST-ready invoices in 30 seconds, from your phone"', '"Smart, simple and secure invoicing for every business"', '"The AI-first platform for modern finance teams"'], a: 1, w: 'Specific, provable and in customer terms.' },
+      { q: 'A message house organises:', o: ['A content calendar mapping posts to each channel', 'A core promise, supporting pillars and proof', 'A budget split showing spend for each channel', 'A style guide covering colours, fonts and logos'], a: 1, w: 'Consistency across channels.' },
+      { q: 'What is the right role for AI in messaging?', o: ['Replace customer interviews, as AI has read every review', 'Cluster customer words and draft options to check and test', 'Write final claims, since AI copy is neutral and needs no review', 'Pick the winning headline by predicting which will convert'], a: 1, w: 'AI speeds drafting; proof and testing stay human.' },
     ],
   },
   {
@@ -216,7 +216,7 @@ export const PART1: Module[] = [
       {
         id: 'g3l1',
         title: 'Sales-led, product-led or marketing-led?',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Your go-to-market (GTM) motion is the main engine that turns strangers into paying customers. Price and deal size usually decide it.</p>
 <table class="tbl"><thead><tr><th>Motion</th><th>How customers buy</th><th>Fits</th><th>Example</th></tr></thead><tbody>
@@ -242,7 +242,7 @@ export const PART1: Module[] = [
       {
         id: 'g3l2',
         title: 'Choosing channels: the Bullseye method',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Gabriel Weinberg and Justin Mares's <i>Traction</i> (2014) lists 19 channels for acquiring customers, from SEO and content to sales, partnerships, events and community. Their key observation: most companies that grow have one dominant channel. Their <b>Bullseye framework</b> helps find it:</p>
 <ol>
@@ -274,7 +274,7 @@ export const PART1: Module[] = [
       {
         id: 'g3l3',
         title: 'Launching to early adopters',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Moore's technology adoption life cycle, built on Everett Rogers's diffusion of innovations research, divides buyers into innovators, early adopters, early majority, late majority and laggards. The "chasm" is the gap between early adopters, who love new things, and the pragmatic early majority, who want proof, references and a complete solution.</p>
 <h3>Early adopters need</h3>
@@ -308,10 +308,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'A ₹500-a-month tool with fast time to value most likely suits:', o: ['Field sales', 'A product-led motion', 'Trade shows only', 'Enterprise RFPs'], a: 1, w: 'Low price cannot carry a high cost of sale.' },
-      { q: 'The Bullseye framework recommends:', o: ['Using every channel at once', 'Brainstorming all channels, testing a few cheaply, then doubling down on the best', 'Only paid ads', 'Copying competitors exactly'], a: 1, w: 'Find the one channel that works.' },
-      { q: 'What do early-majority buyers need most?', o: ['The newest features', 'References from similar customers and a complete, low-risk solution', 'Founder access only', 'A beta label'], a: 1, w: 'They are pragmatists.' },
-      { q: 'Before messaging people on WhatsApp, a business should:', o: ['Buy a phone list', 'Have their opt-in and follow WhatsApp Business policies', 'Message everyone in a group', 'Use personal numbers'], a: 1, w: 'Consent and platform rules apply.' },
+      { q: 'A ₹500-a-month tool with fast time to value most likely suits:', o: ['Field sales with in-person demos', 'A product-led, self-serve motion', 'Enterprise tenders and formal RFPs', 'A network of reseller partners only'], a: 1, w: 'Low price cannot carry a high cost of sale.' },
+      { q: 'The Bullseye framework recommends:', o: ['Spreading budget evenly across every channel at once', 'Brainstorm all channels, test a few cheaply, double down', 'Starting with paid ads, since they are easiest to measure', 'Copying the channels your biggest competitor uses well'], a: 1, w: 'Find the one channel that works.' },
+      { q: 'What do early-majority buyers need most?', o: ['The newest features before anyone else has them', 'References from similar customers and a full solution', 'Direct access to founders and a say in the roadmap', 'A big launch discount for tolerating rough edges early'], a: 1, w: 'They are pragmatists.' },
+      { q: 'Before messaging people on WhatsApp, a business should:', o: ['Collect numbers from public groups it has joined', 'Have each person’s opt-in and follow WhatsApp’s policies', 'Buy a verified list from a reputable data vendor', 'Send from personal numbers to avoid business rules'], a: 1, w: 'Consent and platform rules apply.' },
     ],
   },
 ];
