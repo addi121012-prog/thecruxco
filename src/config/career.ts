@@ -179,7 +179,7 @@ export const COURSES: Course[] = [
   {
     slug: 'ai-engineering',
     title: "AI Engineering: Build with LLMs, RAG and AI Agents",
-    tagline: "Build real AI products: model APIs, retrieval, tool-using agents, evaluation and cost control.",
+    tagline: "Build and test small, working AI features: model APIs, retrieval, tool-using agents, evaluation and cost control.",
     tier: 'major',
     status: 'live',
     level: "Hands-on, with code",

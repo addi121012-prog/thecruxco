@@ -12,4 +12,13 @@ export interface Lesson { id: string; title: string; mins: number; html: string;
 
 export interface Module { id: string; title: string; summary: string; lessons: Lesson[]; checkpoint: Question[] }
 
-export interface CourseContent { slug: string; title: string; intro: string; modules: Module[]; credits: string }
+export interface Capstone {
+  title: string;
+  brief: string; // trusted HTML
+  steps: string[];
+  deliverable: string;
+  dims: { name: string; levels: [string, string, string, string] }[]; // Beginning, Developing, Proficient, Exemplary
+  resources?: { label: string; href: string }[];
+}
+
+export interface CourseContent { slug: string; title: string; intro: string; modules: Module[]; credits: string; capstone?: Capstone }

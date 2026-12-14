@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'c4l1',
         title: 'Fast and slow thinking',
-        mins: 4,
+        mins: 5,
         html: `
 <p>Psychologist Daniel Kahneman, in <i>Thinking, Fast and Slow</i> (2011), describes two modes of thinking:</p>
 <ul>
@@ -25,6 +25,9 @@ export const PART2: Module[] = [
 <li>The answer is exactly what you hoped for.</li>
 <li>You are under time pressure or emotionally involved.</li>
 </ul>
+<h3>Worked example: a demo that feels right</h3>
+<div class="case"><b>Meera</b>The vendor's live demo catches an obvious fake claim in seconds. Everyone in the room is impressed, and Meera feels a strong pull to say yes. That is the moment to slow down: the demo uses a case chosen to work, she has no idea how often the tool misses fraud, and the feeling is coming from one vivid example. She writes down two questions for the vendor and a list of five of her own real, messy claims to run through the tool before any decision.</div>
+<p>A quick System 2 check you can do in two minutes: write down what you would need to see to change your mind, and who could check your reasoning.</p>
 <ul class="key"><li>System 1 is fast and intuitive; System 2 is slow and deliberate.</li><li>Intuition is useful but predictably biased.</li><li>Slow down for costly, unfamiliar or emotionally charged decisions.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -41,7 +44,7 @@ export const PART2: Module[] = [
       {
         id: 'c4l2',
         title: 'The biases that matter most at work',
-        mins: 4,
+        mins: 5,
         html: `
 <table class="tbl"><thead><tr><th>Bias</th><th>What happens</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Confirmation bias</b></td><td>We seek and favour information that supports what we already believe</td><td>Meera likes the vendor, so she reads its successes closely and skims the complaints</td></tr>
@@ -52,6 +55,8 @@ export const PART2: Module[] = [
 <tr><td><b>Automation bias</b></td><td>We over-trust answers from automated systems, including AI</td><td>Accepting an AI-generated figure without checking because it "came from the system"</td></tr></tbody></table>
 <h3>Automation bias and AI</h3>
 <p>Automation bias is well documented in aviation and healthcare: people miss errors when a system usually works. AI assistants are fluent and confident even when wrong, which makes this bias especially dangerous. Fluency is not accuracy.</p>
+<h3>Spot the biases</h3>
+<div class="case"><b>In a meeting</b>The director says: "I think Vendor B is the one." The first number on the table, a vendor's opening quote of ₹4 crore, is repeated by everyone (<b>anchoring</b>). One analyst recalls a recent news story about a data leak at another insurer and wants to rule out all vendors (<b>availability</b>). Two people have doubts but stay quiet because the director has spoken (<b>groupthink</b>). Meera asks each person to write down a fair price and one concern before anyone speaks again. Three biases are visible in five minutes. One simple process change tackles two of them and brings the third into the open.</div>
 <ul class="key"><li>Watch for confirmation, anchoring, availability, overconfidence and groupthink.</li><li>Automation bias makes us over-trust AI and systems.</li><li>A confident, fluent answer is not evidence that it is correct.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -108,7 +113,7 @@ export const PART2: Module[] = [
       {
         id: 'c5l1',
         title: 'How AI gets things wrong',
-        mins: 4,
+        mins: 5,
         html: `
 <p>AI language models generate text by predicting likely next words based on patterns in their training data. That makes them very good at fluent, plausible text, and it also explains their typical errors.</p>
 <h3>Common failure modes</h3>
@@ -121,6 +126,9 @@ export const PART2: Module[] = [
 <li><b>Bias from training data:</b> reflecting stereotypes or over-representing some regions, often the US and Europe.</li>
 </ul>
 <div class="note"><b>Real consequences</b>In 2023 a US federal court in New York fined two lawyers and their firm for filing a brief that cited court cases ChatGPT had invented (Mata v. Avianca). The cases looked convincing, but the lawyers had not verified them, and the judge found they ignored warning signs that the citations were fake.</div>
+<h3>Worked example: a confident answer that does not exist</h3>
+<div class="case"><b>Meera</b>She asks an assistant which regulator circular covers the use of AI in claims. It replies with a circular number, a date and a one-line summary, all in a confident tone. When Meera searches the regulator's website, nothing matches. The assistant produced something that looks like a typical answer. It had no source to check. She treats the whole answer as unverified and goes to the regulator's site herself.</div>
+<p>The risk is highest when you ask for specifics (numbers, citations, names) on a topic the model may not know well. Fluent wording hides the gaps.</p>
 <ul class="key"><li>AI predicts plausible text, so errors are fluent and convincing.</li><li>Watch for fabrication, stale facts, maths slips, misread context and false premises.</li><li>You are responsible for anything you pass on.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -171,7 +179,7 @@ export const PART2: Module[] = [
       {
         id: 'c5l3',
         title: 'Prompt for scrutiny',
-        mins: 4,
+        mins: 5,
         html: `
 <p>How you ask affects how reliable the answer is, and you can use AI to help check its own work, as long as you still verify.</p>
 <h3>Prompts that improve reliability</h3>
@@ -186,6 +194,8 @@ export const PART2: Module[] = [
 <h3>Cross-checking</h3>
 <p>Asking a second AI tool, or the same tool in a fresh chat, can surface disagreements worth investigating. Agreement between AI tools is not proof, though: they can share the same mistakes.</p>
 <div class="note"><b>Confidentiality</b>Only paste company or customer data into AI tools your organisation has approved for that kind of data.</div>
+<h3>A prompt template for scrutiny</h3>
+<div class="case"><b>Meera</b>"Here is Vendor B's proposal (pasted below). Answer only from this text. List every cost, with the page or section it came from. Then list claims in the proposal that have no evidence in it. Mark anything you are unsure about. Do not use outside knowledge." She then checks each cost against the proposal herself. The prompt does not make the answer safe, but it makes errors easier to find because every point points back to a place in the document.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Take one AI answer you used this week and classify its stakes.</li><li>For a high-stakes answer, list every factual claim and verify each at an original source.</li><li>Give your AI tool three questions you already know the answer to and note its accuracy.</li></ol></div>
 <ul class="key"><li>Ground answers in provided sources; ask for working, uncertainty and counterarguments.</li><li>Avoid loaded questions.</li><li>Cross-check, but treat AI agreement as a hint, not proof.</li></ul>`,
         exercise: {
@@ -215,7 +225,7 @@ export const PART2: Module[] = [
       {
         id: 'c6l1',
         title: 'The weighted decision matrix',
-        mins: 4,
+        mins: 5,
         html: `
 <p>When options differ on several criteria, a weighted decision matrix makes your reasoning explicit and harder to bias.</p>
 <h3>Steps</h3>
@@ -234,6 +244,9 @@ export const PART2: Module[] = [
 <tr><td>Data privacy and compliance (20%)</td><td>3</td><td>4</td><td>5</td></tr>
 <tr><td><b>Weighted score</b></td><td><b>2.90</b></td><td><b>3.45</b></td><td><b>3.45</b></td></tr></tbody></table>
 <p>Vendor A: 4×0.35 + 2×0.25 + 2×0.20 + 3×0.20 = 1.40 + 0.50 + 0.40 + 0.60 = 2.90. Vendor B and in-house tie at 3.45. A tie is useful information: it tells Meera which assumptions to test next, such as running Vendor B on real claims.</p>
+<h3>Test whether the ranking is stable</h3>
+<p>Weights are judgement calls, so change them and see what happens. Meera raises "real fraud caught" from 35% to 45% and cuts "false-alarm workload" from 25% to 15%, leaving the others at 20%. Vendor A scores 3.10, Vendor B 3.35 and the in-house option 3.35. The tie at the top survives, and Vendor A is still last. When the ranking holds across a range of reasonable weights, you can trust it more. When it flips with a small change, say so and decide on other grounds.</p>
+<p>Also watch for gaming: if someone sets weights after seeing which option they want to win, the matrix only dresses up a decision already made. That is why you fix the criteria and weights before scoring.</p>
 <ul class="key"><li>Fix criteria and weights before scoring.</li><li>Include “do nothing” or “improve what we have”.</li><li>Use the result to structure thinking, not to replace judgement.</li></ul>`,
         exercise: {
           type: 'rank',
