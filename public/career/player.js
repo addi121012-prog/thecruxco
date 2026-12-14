@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var D = JSON.parse(document.getElementById('cx-data').textContent);
-  var P = Object.assign({ done: {}, ex: {}, quiz: {}, last: '' }, D.progress || {});
-  ['done', 'ex', 'quiz'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+  var P = Object.assign({ done: {}, ex: {}, quiz: {}, cap: {}, last: '' }, D.progress || {});
+  ['done', 'ex', 'quiz', 'cap'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
   var side = document.getElementById('lx-side');
   var view = document.getElementById('lx-view');
   var welcome = /[?&]welcome=1/.test(location.search);
@@ -29,6 +29,8 @@
   function passNeed(m) { return Math.ceil(m.checkpoint.length * 0.75); }
   function quizPassed(m) { return (P.quiz[m.id] || 0) >= passNeed(m); }
   function modDone(m) { return m.lessons.every(function (l) { return P.done[l.id]; }) && quizPassed(m); }
+  function capScores() { var s = P.cap.s || {}; return D.capstone ? D.capstone.dims.map(function (_, i) { return s[i]; }) : []; }
+  function capDone() { return D.capstone && capScores().every(function (v) { return typeof v === 'number'; }); }
   function allDone() { return D.modules.every(modDone); }
   function pct() {
     var tot = 0, got = 0;
@@ -66,7 +68,8 @@
       h += '<li><a href="#' + m.id + '-check" class="' + (quizPassed(m) ? 'ok ' : '') + (cur === m.id + '-check' ? 'on' : '') + '"><span class="t"></span><span>Module checkpoint</span></a></li></ul></div>';
     });
     h += '<div class="lx-final"><a href="#exam" class="' + (allDone() ? '' : 'locked ') + (cur === 'exam' ? 'on' : '') + '">' + (D.cert ? '✓ Final exam passed' : (allDone() ? 'Final exam →' : '🔒 Final exam')) + '</a>' +
-      (D.cert ? '<a href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/" style="margin-top:8px">View certificate</a>' : '') + '</div>';
+      (D.cert ? '<a href="/career/certificate/' + encodeURIComponent(D.cert.code) + '/" style="margin-top:8px">View certificate</a>' : '') +
+      (D.capstone ? '<a href="#capstone" class="' + (cur === 'capstone' ? 'on' : '') + '" style="margin-top:8px">' + (capDone() ? '✓ ' : '') + 'Capstone project</a>' : '') + '</div>';
     side.innerHTML = h;
     var p = pct();
     document.getElementById('lx-bar').style.width = p + '%';
@@ -209,11 +212,14 @@
       },
     },
     tokens: {
-      fields: [['req', 'Requests per day', 5000], ['tin', 'Input tokens per request', 1500], ['tout', 'Output tokens per request', 300], ['pin', 'Price per million input tokens (₹)', 250], ['pout', 'Price per million output tokens (₹)', 1250], ['cache', 'Share of input served from cache (%)', 0], ['cdisc', 'Discount on cached input (%)', 90]],
+      fields: [['req', 'Requests per day', 5000], ['tin', 'Input tokens per request', 1500], ['tout', 'Output tokens per request', 300], ['pin', 'Price per million input tokens (₹)', 180], ['pout', 'Price per million output tokens (₹)', 900], ['rd', 'Share of input read from cache (%)', 0], ['wr', 'Share of input written to cache (%)', 0], ['rdp', 'Cache read price, as % of normal input (Sonnet 5.5: 5)', 5], ['wrp', 'Cache write price, as % of normal input (5-minute cache: 125)', 125]],
       run: function (v) {
-        var inCost = v.tin * v.pin / 1e6 * (1 - (v.cache / 100) * (v.cdisc / 100)), outCost = v.tout * v.pout / 1e6, per = inCost + outCost, day = per * v.req, share = per ? outCost / per * 100 : 0;
-        return { out: [['Cost per request', '₹' + per.toFixed(3)], ['Cost per day', inr(day)], ['Cost per month (30 days)', inr(day * 30)], ['Share of cost from output', share.toFixed(0) + '%']],
-          verdict: 'Try three levers: a shorter prompt (input), a tighter answer length (output), and caching the fixed part of the prompt. Then try a cheaper model price.' };
+        var rd = Math.min(Math.max(v.rd, 0), 100) / 100, wr = Math.min(Math.max(v.wr, 0), 100 - rd * 100) / 100;
+        var factor = (1 - rd - wr) + rd * (v.rdp / 100) + wr * (v.wrp / 100);
+        var inCost = v.tin * v.pin / 1e6 * factor, outCost = v.tout * v.pout / 1e6, per = inCost + outCost, day = per * v.req, share = per ? outCost / per * 100 : 0;
+        var noCache = v.tin * v.pin / 1e6 + outCost;
+        return { out: [['Cost per request', '₹' + per.toFixed(3)], ['Cost per day', inr(day)], ['Cost per month (30 days)', inr(day * 30)], ['Share of cost from output', share.toFixed(0) + '%'], ['Saving from caching', noCache ? ((1 - per / noCache) * 100).toFixed(0) + '%' : '—']],
+          verdict: 'Prices shown are Sonnet 5.5 list prices of $2 and $10 per million tokens at about ₹90 to the dollar, as checked in December 2026. Check the current price and exchange rate before you rely on this. Try three levers: a shorter prompt, a tighter answer length, and caching the fixed part of the prompt. A cache write costs more than normal input, so caching only pays when the same prefix is read many times before it expires.' };
       },
     },
     unit: {
@@ -411,6 +417,41 @@
     draw();
   }
 
+
+  function showCapstone() {
+    renderSide('capstone');
+    var C = D.capstone;
+    if (!C) { location.replace('#'); return; }
+    var LV = ['Beginning', 'Developing', 'Proficient', 'Exemplary'];
+    P.cap.s = P.cap.s || {}; P.cap.st = P.cap.st || {};
+    function draw() {
+      var h = plainHero('Capstone project · practical', esc(C.title), 'Do this on real work, then score it against the rubric. Takes a few hours over a week.', 5) +
+        '<div class="lx-content">' + C.brief +
+        '<h3>Your steps</h3><ol class="cap-steps">' + C.steps.map(function (s, i) { return '<li><label><input type="checkbox" data-step="' + i + '"' + (P.cap.st[i] ? ' checked' : '') + '> <span>' + esc(s) + '</span></label></li>'; }).join('') + '</ol>' +
+        '<div class="note"><b>Deliverable</b>' + esc(C.deliverable) + '</div>' +
+        (C.resources && C.resources.length ? '<h3>Practice files</h3><ul>' + C.resources.map(function (r) { return '<li><a href="' + esc(r.href) + '" download>' + esc(r.label) + '</a></li>'; }).join('') + '</ul>' : '') +
+        '<h3>Score yourself</h3><p>Pick the description that honestly matches your work, one row at a time. If you can, ask a colleague to score it too and compare. We do not review capstones, and passing the exam is what earns your certificate. The capstone is for you: it shows whether you can do the job, not just answer questions.</p></div>';
+      h += '<div class="cap-rub">' + C.dims.map(function (d, di) {
+        return '<div class="cap-dim"><div class="cap-dim__n">' + esc(d.name) + '</div><div class="cap-lv">' + d.levels.map(function (t, li) {
+          return '<button type="button" class="cap-opt' + (P.cap.s[di] === li ? ' on' : '') + '" data-d="' + di + '" data-l="' + li + '"><b>' + LV[li] + '</b><span>' + esc(t) + '</span></button>';
+        }).join('') + '</div></div>';
+      }).join('') + '</div>';
+      var sc = capScores(), done = capDone(), tot = sc.reduce(function (a, v) { return a + (typeof v === 'number' ? v + 1 : 0); }, 0), max = C.dims.length * 4;
+      var avg = done ? tot / C.dims.length : 0;
+      h += '<div class="lx-result ' + (done && avg >= 3 ? 'pass' : '') + '" id="cap-res" style="margin-top:18px">' + (done
+        ? '<h2>' + tot + ' out of ' + max + '</h2><p style="margin:0">' + (avg >= 3.75 ? 'Exemplary work. Show it to someone who can use it.' : avg >= 3 ? 'Proficient. Fix your lowest row and this is ready to show.' : avg >= 2 ? 'Developing. Improve your lowest-scoring rows, then score again.' : 'Beginning. Re-read the lessons behind the lowest rows, redo the task, then score again.') + '</p>'
+        : '<p style="margin:0">' + sc.filter(function (v) { return typeof v === 'number'; }).length + ' of ' + C.dims.length + ' rows scored.</p>') + '</div>';
+      view.innerHTML = h;
+    }
+    view.onclick = function (e) {
+      var b = e.target.closest('[data-d]');
+      if (b) { P.cap.s[b.dataset.d] = Number(b.dataset.l); save(); draw(); renderSide('capstone'); return; }
+      var c = e.target.closest('[data-step]');
+      if (c) { if (c.checked) P.cap.st[c.dataset.step] = 1; else delete P.cap.st[c.dataset.step]; save(); }
+    };
+    draw();
+  }
+
   // ---------- router ----------
   var cleanup = null;
   function route() {
@@ -421,6 +462,7 @@
     if (x && x.kind === 'lesson') showLesson(x);
     else if (x && x.kind === 'check') showCheck(x);
     else if (id === 'exam') showExam();
+    else if (id === 'capstone') showCapstone();
     else showHome();
     if (x && P.last !== id) { P.last = id; save(); }
     window.scrollTo(0, 0);

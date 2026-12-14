@@ -23,7 +23,7 @@ const cert: any = await first(db, 'SELECT code, score FROM career_certificates W
 const exam = (EXAMS[slug] || []).map((q) => ({ q: q.q, o: q.o })); // no answers
 const data = {
   slug, title: content.title, intro: content.intro, credits: content.credits,
-  modules: content.modules, exam, passMark: CAREER.passMark,
+  modules: content.modules, capstone: content.capstone || null, exam, passMark: CAREER.passMark,
   progress: prog ? JSON.parse(prog.data) : null,
   user: { name: user.name || '', email: user.email },
   cert: cert ? { code: cert.code, score: cert.score } : null,

@@ -212,3 +212,17 @@
 .lx-content pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; background: #0B1A14; color: #DDEFE5; border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 1.1em 0; white-space: pre; }
 .lx-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); padding: .08em .35em; border-radius: 5px; }
 .lx-content pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+
+/* Capstone project */
+.cap-steps { list-style: none; padding: 0; margin: 0 0 18px; counter-reset: s; }
+.cap-steps li { counter-increment: s; margin: 0 0 8px; }
+.cap-steps label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+.cap-steps input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--ink); }
+.cap-rub { display: grid; gap: 18px; }
+.cap-dim__n { font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+.cap-lv { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+.cap-opt { text-align: left; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); padding: 10px 12px; font: 14px/1.45 var(--sans); cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 44px; }
+.cap-opt b { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cap-opt:hover { border-color: var(--ink); }
+.cap-opt.on { border-color: var(--ink); background: color-mix(in srgb, var(--hl, #FFD84A) 28%, transparent); box-shadow: inset 0 0 0 1px var(--ink); }
+.cap-opt.on b { color: var(--ink); }

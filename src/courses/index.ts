@@ -11,7 +11,9 @@ import { PROJECT_COURSE } from './project';
 import { DATA_COURSE } from './data';
 import { PEOPLE_COURSE } from './people';
 
-export const COURSE_CONTENT: Record<string, CourseContent> = {
+import { CAPSTONES } from './capstones';
+
+const RAW: Record<string, CourseContent> = {
   'product-management': PM_COURSE,
   'ai-for-professionals': AI_COURSE,
   'people-management-leadership': PEOPLE_COURSE,
@@ -23,6 +25,11 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
   'stakeholder-communication': STAKE_COURSE,
   'critical-thinking-ai': CRITICAL_COURSE,
 };
+
+// Each course gets its capstone project (practical task and rubric) from capstones.ts.
+export const COURSE_CONTENT: Record<string, CourseContent> = Object.fromEntries(
+  Object.entries(RAW).map(([slug, c]) => [slug, { ...c, capstone: CAPSTONES[slug] }]),
+);
 
 // Certificate ID prefix per course, e.g. CRUX-AI-7KQ2-M9PX.
 export const CERT_PREFIX: Record<string, string> = {
