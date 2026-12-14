@@ -10,7 +10,7 @@ export const PART1: Module[] = [
       {
         id: 'c1l1',
         title: 'Claims, evidence and reasons',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Every day at work you receive claims: "This vendor is the industry leader", "Customers want a dark mode", "The new process cut errors by 30%". Some come from colleagues, some from reports, and more and more from AI tools. Critical thinking is the habit of asking what a claim rests on before you act on it.</p>
 <h3>Three parts of an argument</h3>
@@ -38,14 +38,14 @@ export const PART1: Module[] = [
             ['"Our tool is the most trusted fraud solution in India."', 0, 'An assertion with nothing behind it yet.'],
             ['"In a 12-month audit at a named insurer, flagged claims rose from 1.1% to 1.6% of volume, with 40% confirmed as fraud."', 1, 'Specific, checkable data.'],
             ['"You will save crores."', 0, 'A promise, not evidence.'],
-            ['"An independent audit report, available on request, describes the method."', 1, 'A source you can check.'],
+            ['"The attached independent audit report shows 40% of flagged claims were confirmed fraud."', 1, 'Data you can read and check.'],
           ],
         },
       },
       {
         id: 'c1l2',
         title: 'Reasoning errors that sound convincing',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Some arguments are persuasive because of how they are framed, not because they are true. Learn to name the common patterns.</p>
 <table class="tbl"><thead><tr><th>Error</th><th>What it looks like at work</th></tr></thead><tbody>
@@ -74,7 +74,7 @@ export const PART1: Module[] = [
       {
         id: 'c1l3',
         title: 'Make claims testable',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Vague claims can never be wrong, which is exactly why they are useless for decisions. Turn them into something you could check.</p>
 <table class="tbl"><thead><tr><th>Vague</th><th>Testable</th></tr></thead><tbody>
@@ -96,10 +96,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'The three parts of an argument are:', o: ['Title, body, ending', 'Claim, evidence, reasoning', 'Data, chart, slide', 'Opinion, fact, feeling'], a: 1, w: 'Check each one.' },
-      { q: '"We launched an ad and sales rose, so the ad worked" is an example of:', o: ['Straw man', 'Post hoc reasoning', 'Sunk cost', 'False dilemma'], a: 1, w: 'After is not the same as because of.' },
-      { q: 'Which claim is testable?', o: ['"AI makes us better."', '"Average report drafting time falls from 3 hours to 1.5 hours within a quarter."', '"Customers love us."', '"We are innovative."'], a: 1, w: 'Measurable and time-bound.' },
-      { q: 'A good way to challenge a false dilemma in a meeting is to ask:', o: ['"Isn’t that a logical fallacy?"', '"Are there options besides these two?"', '"Who said that?"', 'Nothing'], a: 1, w: 'A question works better than a label.' },
+      { q: 'The three parts of an argument are:', o: ['Title, body and a clear ending', 'Claim, evidence, reasoning', 'Data, a chart and a summary slide', 'Opinion, fact, feeling'], a: 1, w: 'Check each one.' },
+      { q: '"We launched an ad and sales rose, so the ad worked" is an example of:', o: ['A straw man', 'Post hoc reasoning', 'Sunk cost reasoning', 'A false dilemma'], a: 1, w: 'After is not the same as because of.' },
+      { q: 'Which claim is testable?', o: ['"AI will make our whole team far more productive."', '"Drafting time falls from 3 to 1.5 hours by March."', '"Customers will love the redesigned claims app."', '"We will be seen as the most innovative insurer."'], a: 1, w: 'Measurable and time-bound.' },
+      { q: 'A good way to challenge a false dilemma in a meeting is to ask:', o: ['"Isn’t that a classic logical fallacy, though?"', '"What other options do we have here?"', '"Who came up with these two?"', '"Can we just vote on it now?"'], a: 1, w: 'A question works better than a label.' },
     ],
   },
   {
@@ -110,9 +110,9 @@ export const PART1: Module[] = [
       {
         id: 'c2l1',
         title: 'SIFT: four moves',
-        mins: 7,
+        mins: 4,
         html: `
-<p>You don't have time to research every claim deeply. Mike Caulfield, a digital literacy researcher, developed <b>SIFT</b>: four quick moves that catch most unreliable information in a few minutes.</p>
+<p>You don't have time to research every claim deeply. Mike Caulfield, a digital literacy researcher, developed <b>SIFT</b>: four quick moves that let you judge most claims and sources in a few minutes, before deciding whether deeper research is needed.</p>
 <ol>
 <li><b>Stop.</b> Before you share or act, pause. Do you know this source? Is your reaction strong? Strong emotion is a cue to slow down.</li>
 <li><b>Investigate the source.</b> Who is behind it? What is their expertise and their agenda?</li>
@@ -136,9 +136,9 @@ export const PART1: Module[] = [
       {
         id: 'c2l2',
         title: 'Read laterally, like a fact-checker',
-        mins: 7,
+        mins: 4,
         html: `
-<p>Researchers at the Stanford History Education Group (Sam Wineburg and Sarah McGrew; the group is now the independent Digital Inquiry Group) compared how professional fact-checkers, historians and university students judged unfamiliar websites. The fact-checkers were faster and more accurate. Their secret: they barely read the site itself. They opened new tabs to see what <i>others</i> said about the source. This is <b>lateral reading</b>.</p>
+<p>Researchers at the Stanford History Education Group (Sam Wineburg and Sarah McGrew; the group is now the independent Digital Inquiry Group) compared how professional fact-checkers, historians and university students judged unfamiliar websites. The fact-checkers were faster and more accurate. Their secret: they spent little time on the site itself. They quickly opened new tabs to see what <i>others</i> said about the source. This is <b>lateral reading</b>.</p>
 <h3>Vertical versus lateral</h3>
 <table class="tbl"><thead><tr><th>Vertical (weak)</th><th>Lateral (strong)</th></tr></thead><tbody>
 <tr><td>Read the "About us" page and judge the design</td><td>Search the organisation's name with words like "funding", "review" or "criticism"</td></tr>
@@ -159,7 +159,7 @@ export const PART1: Module[] = [
       {
         id: 'c2l3',
         title: 'Judge source quality',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Not all sources are equal. For a work decision, rank them by how close they are to the original evidence and how independent they are.</p>
 <table class="tbl"><thead><tr><th>Stronger</th><th>Weaker</th></tr></thead><tbody>
@@ -188,10 +188,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'SIFT stands for:', o: ['Search, Index, Filter, Trust', 'Stop, Investigate the source, Find better coverage, Trace to the original', 'Scan, Identify, Fix, Test', 'Source, Impact, Facts, Truth'], a: 1, w: 'Mike Caulfield’s four moves.' },
-      { q: 'Lateral reading means:', o: ['Reading every word of a site', 'Leaving the site to see what other sources say about it', 'Reading sideways', 'Reading only headlines'], a: 1, w: 'What fact-checkers do.' },
-      { q: 'Which source is strongest for industry fraud figures?', o: ['A vendor brochure', 'Official regulator data', 'A forwarded WhatsApp message', 'An undated blog'], a: 1, w: 'Original and independent.' },
-      { q: 'A strong emotional reaction to a headline should make you:', o: ['Share it fast', 'Slow down and check', 'Ignore all news', 'Trust it more'], a: 1, w: 'Stop is the first move.' },
+      { q: 'SIFT stands for:', o: ['Search, Investigate, Filter, Trust the best source', 'Stop, Investigate, Find better coverage, Trace', 'Scan, Identify the author, Fact-check, Test it', 'Source, Intent, Facts, Timeliness of the content'], a: 1, w: 'Mike Caulfield’s four moves.' },
+      { q: 'Lateral reading means:', o: ['Reading every page of a site before judging it', 'Leaving the site to see what others say about it', 'Reading the site’s About page and references closely', 'Scanning headlines across several sites'], a: 1, w: 'What fact-checkers do.' },
+      { q: 'Which source is strongest for industry fraud figures?', o: ['A vendor brochure with charts', 'Official data published by the regulator', 'A widely forwarded WhatsApp message with a chart', 'An undated industry blog post'], a: 1, w: 'Original and independent.' },
+      { q: 'A strong emotional reaction to a headline should make you:', o: ['Share it quickly while it is news', 'Slow down and check before acting', 'Stop reading that outlet altogether', 'Trust it more, as it feels true'], a: 1, w: 'Stop is the first move.' },
     ],
   },
   {
@@ -202,7 +202,7 @@ export const PART1: Module[] = [
       {
         id: 'c3l1',
         title: 'Correlation is not causation',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Two things moving together does not mean one causes the other. There are three common alternatives:</p>
 <ul>
@@ -231,7 +231,7 @@ export const PART1: Module[] = [
       {
         id: 'c3l2',
         title: 'Base rates and false alarms',
-        mins: 8,
+        mins: 4,
         html: `
 <p>A test that sounds accurate can still be wrong most of the time when the thing it detects is rare. This is the <b>base rate</b> problem, and it matters a lot for fraud, medical tests and security alerts.</p>
 <h3>Worked example</h3>
@@ -249,14 +249,14 @@ export const PART1: Module[] = [
           prompt: 'Work through the base rate.',
           questions: [
             { q: 'In the example above, 2% of claims are fraudulent instead of 1% (tool still catches 90% and wrongly flags 5% of genuine claims). Out of 10,000 claims, how many flags are real fraud?', o: ['90', '180', '490', '9,000'], a: 1, w: '200 fraudulent × 90% = 180 real flags (plus 490 false alarms from 9,800 genuine).' },
-            { q: 'Why does a "90% accurate" fraud tool still produce mostly false alarms?', o: ['The tool is broken', 'Fraud is rare, so even a small false-alarm rate on the many genuine claims outnumbers the real cases', 'Investigators are slow', 'Fraudsters are clever'], a: 1, w: 'Base rates drive the result.' },
+            { q: 'Why does a fraud tool that catches 90% of fraud still produce mostly false alarms?', o: ['The tool is broken', 'Fraud is rare, so even a small false-alarm rate on the many genuine claims outnumbers the real cases', 'Investigators are slow', 'Fraudsters are clever'], a: 1, w: 'Base rates drive the result.' },
           ],
         },
       },
       {
         id: 'c3l3',
         title: 'Relative change, small samples and survivors',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Relative versus absolute</h3>
 <p>"Risk halved!" sounds dramatic. If it fell from 2% to 1%, that is a 50% <b>relative</b> fall but only a 1 percentage point <b>absolute</b> fall. Always ask for both. Marketing usually quotes whichever sounds bigger.</p>
@@ -273,7 +273,7 @@ export const PART1: Module[] = [
           prompt: 'Which trap is this?',
           buckets: ['Relative vs absolute', 'Small sample', 'Survivorship bias', 'Average hides the story'],
           items: [
-            ['"Our tool cut fraud losses by 60%!" (from ₹5 lakh to ₹2 lakh in one small branch over one month)', 1, 'One branch, one month: too small to trust.'],
+            ['"The pilot proves the tool works: fraud cases fell from 3 to 1" (one small branch, 40 claims, one month)', 1, 'A handful of cases in one branch and one month can swing by chance.'],
             ['"Customer complaints doubled" (from 0.1% to 0.2% of policies)', 0, 'Doubled relative, tiny absolute change.'],
             ['"Every company in our case studies saw growth"', 2, 'Failures aren’t in the case studies.'],
             ['"Average settlement time is fine at 12 days" (but 5% of claims take over 60 days)', 3, 'The tail matters to those customers.'],
@@ -282,10 +282,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Teams using a tool perform better. Which is NOT a possible alternative explanation?', o: ['Better teams adopt tools first', 'A third factor affects both', 'Chance', 'The data was published'], a: 3, w: 'Reverse causation, confounders and chance are the alternatives.' },
-      { q: '0.5% of transactions are fraud. A tool catches 100% of fraud and wrongly flags 2% of genuine ones. Of 10,000 transactions, roughly what share of flags are real?', o: ['About 20%', 'About 50%', 'About 98%', '100%'], a: 0, w: '50 real flags; 2% × 9,950 ≈ 199 false. 50 ÷ 249 ≈ 20%.' },
-      { q: 'A risk falling from 4% to 2% is:', o: ['A 2% relative fall', 'A 50% relative fall and a 2 percentage point absolute fall', 'A 4 point fall', 'No change'], a: 1, w: 'Give both.' },
-      { q: '"All successful startups use this method" may suffer from:', o: ['Survivorship bias', 'Base rate accuracy', 'Lateral reading', 'Precision'], a: 0, w: 'The failures who used it aren’t counted.' },
+      { q: 'Teams using a tool perform better. Which is NOT a possible alternative explanation?', o: ['Better teams adopt tools first', 'A third factor drives both', 'Chance variation in the data', 'The results were published'], a: 3, w: 'Reverse causation, confounders and chance are the alternatives.' },
+      { q: '0.5% of transactions are fraud. A tool catches 100% of fraud and wrongly flags 2% of genuine ones. Of 10,000 transactions, roughly what share of flags are real?', o: ['Roughly 20%', 'About 50%', 'About 98%', 'Exactly 100%'], a: 0, w: '50 real flags; 2% × 9,950 ≈ 199 false. 50 ÷ 249 ≈ 20%.' },
+      { q: 'A risk falling from 4% to 2% is:', o: ['A 2% relative fall and a 2% absolute fall', 'A 50% relative and 2-point absolute fall', 'A 4 percentage point absolute fall', 'A 2-point relative and 50% absolute fall'], a: 1, w: 'Give both.' },
+      { q: '"All successful startups use this method" may suffer from:', o: ['Survivorship bias', 'Anchoring on a number', 'Automation bias', 'Groupthink in the team'], a: 0, w: 'The failures who used it aren’t counted.' },
     ],
   },
 ];

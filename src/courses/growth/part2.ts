@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'g4l1',
         title: 'The funnel and its biggest leak',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Dave McClure's 2007 "pirate metrics" framework names five stages, <b>AARRR</b> (he listed referral before revenue; many teams swap them, as here):</p>
 <table class="tbl"><thead><tr><th>Stage</th><th>Question</th><th>TaxTidy metric</th></tr></thead><tbody>
@@ -36,7 +36,7 @@ export const PART2: Module[] = [
       {
         id: 'g4l2',
         title: 'Activation: the moment of value',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Activation is when a new user first experiences the core value, the "aha" moment. Many growth teams find that users who reach a specific early action are far more likely to stay.</p>
 <h3>Finding your activation event</h3>
@@ -70,7 +70,7 @@ export const PART2: Module[] = [
       {
         id: 'g4l3',
         title: 'Retention and cohorts',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Retention is the foundation of growth. If customers leave as fast as they arrive, growth stalls whatever you spend.</p>
 <h3>Cohort analysis</h3>
@@ -99,10 +99,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'What does AARRR stand for?', o: ['Awareness, Action, Return, Revenue, Rating', 'Acquisition, Activation, Retention, Revenue, Referral', 'Ads, Analytics, Reach, Retargeting, Revenue', 'Attract, Assess, Retain, Renew, Refer'], a: 1, w: 'Dave McClure’s pirate metrics.' },
-      { q: 'Where should you usually focus first?', o: ['The stage with the most traffic', 'The biggest leak between stages', 'Brand colours', 'Social media'], a: 1, w: 'Fix the leak before adding more traffic.' },
-      { q: 'A good activation event:', o: ['Reflects the first experience of real value, within a time window', 'Is any click', 'Is the sign-up itself', 'Is a page view'], a: 0, w: 'Value, not activity.' },
-      { q: 'A retention curve that flattens means:', o: ['Everyone leaves eventually', 'A core group keeps getting value', 'Tracking is broken', 'Prices are too low'], a: 1, w: 'A sign of product-market fit.' },
+      { q: 'What does AARRR stand for?', o: ['Awareness, Acquisition, Activation, Retention, Revenue', 'Acquisition, Activation, Retention, Revenue, Referral', 'Acquisition, Activation, Reach, Retargeting, Revenue', 'Attention, Activation, Retention, Recommendation, Revenue'], a: 1, w: 'Dave McClure’s pirate metrics.' },
+      { q: 'Where should you usually focus first?', o: ['The stage with the most traffic', 'The biggest leak between stages', 'The top of the funnel, to bring in more visitors', 'The stage your team finds easiest to change'], a: 1, w: 'Fix the leak before adding more traffic.' },
+      { q: 'A good activation event:', o: ['Marks the first real value, within a time window', 'Is the sign-up itself, because it shows clear intent', 'Is the first login, since it is easy to track daily', 'Is any page view in the first session after sign-up'], a: 0, w: 'Value, not activity.' },
+      { q: 'A retention curve that flattens means:', o: ['Everyone leaves eventually; it is just slower', 'A core group keeps getting value', 'Tracking has stopped counting new users', 'Prices are too low for people to bother leaving'], a: 1, w: 'A sign of product-market fit.' },
     ],
   },
   {
@@ -113,7 +113,7 @@ export const PART2: Module[] = [
       {
         id: 'g5l1',
         title: 'CAC, LTV and payback',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Growth that loses money on every customer is not growth; it is a countdown. Unit economics tells you whether each customer is worth what you pay to get them.</p>
 <table class="tbl"><thead><tr><th>Metric</th><th>Formula</th><th>Rule of thumb (subscription businesses)</th></tr></thead><tbody>
@@ -129,13 +129,13 @@ export const PART2: Module[] = [
         exercise: {
           type: 'calc',
           id: 'unit',
-          prompt: 'TaxTidy’s month is filled in. Try doubling churn, halving new customers, or raising the price, and see which lever moves LTV:CAC and payback the most.',
+          prompt: 'An early TaxTidy month is filled in, when most spend still went on Instagram ads (CAC ₹2,500). Try doubling churn, halving new customers, or raising the price, and see which lever moves LTV:CAC and payback the most.',
         },
       },
       {
         id: 'g5l2',
         title: 'Blended versus channel CAC',
-        mins: 7,
+        mins: 4,
         html: `
 <p><b>Blended CAC</b> divides all spend by all new customers, including those who came for free (word of mouth, organic search). It can look healthy while a paid channel quietly loses money.</p>
 <h3>Example</h3>
@@ -161,7 +161,7 @@ export const PART2: Module[] = [
       {
         id: 'g5l3',
         title: 'Pricing basics',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Price is the most powerful growth lever most start-ups ignore. A modest price increase with little churn can improve unit economics more than months of channel optimisation.</p>
 <h3>Price on value, not cost</h3>
@@ -178,7 +178,7 @@ export const PART2: Module[] = [
 <li><b>Free plans or trials</b> lower risk for new users; decide which features drive upgrades.</li>
 </ul>
 <h3>Test carefully</h3>
-<p>Talk to customers about value before changing prices, test new prices on new customers first, protect existing customers with notice or grandfathering, and show prices including GST where your buyers expect it.</p>
+<p>Talk to customers about value before changing prices, test new prices on new customers first, protect existing customers with notice or grandfathering, and show consumers the full price including GST up front (India's 2023 dark-patterns guidelines prohibit drip pricing); business buyers often expect a price plus GST, so say which it is.</p>
 <div class="apply"><b>Try it at work</b><ol><li>Calculate fully loaded CAC for your two biggest channels.</li><li>Calculate LTV using gross profit, then LTV:CAC and payback for each channel.</li><li>Write down the value your product delivers per month and compare it with your price.</li></ol></div>
 <ul class="key"><li>Price on value delivered, not cost or competitors alone.</li><li>Tiers, a value metric, annual plans and well-designed free plans.</li><li>Test on new customers first; treat existing ones fairly.</li></ul>`,
         exercise: {
@@ -194,10 +194,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'CAC is calculated as:', o: ['Revenue ÷ customers', 'Sales and marketing spend ÷ new customers in the period', 'Profit ÷ spend', 'Churn × price'], a: 1, w: 'What it costs to win one customer.' },
-      { q: 'Gross profit per customer ₹500/month, monthly churn 4%. LTV is about:', o: ['₹2,000', '₹12,500', '₹20,000', '₹50,000'], a: 1, w: '1 ÷ 0.04 = 25 months × ₹500 = ₹12,500.' },
-      { q: 'Why can blended CAC mislead?', o: ['It is always too high', 'Free organic customers can hide an expensive paid channel', 'It ignores revenue', 'It counts churn twice'], a: 1, w: 'Decide channel spend using channel CAC.' },
-      { q: 'Value-based pricing starts from:', o: ['Your costs', 'The value the customer gets', 'The cheapest competitor', 'A round number'], a: 1, w: 'Price to the value delivered.' },
+      { q: 'CAC is calculated as:', o: ['Revenue ÷ total customers in the period', 'Sales and marketing spend ÷ new customers', 'Ad spend ÷ all sign-ups, paying or free', 'Marketing spend ÷ all active customers today'], a: 1, w: 'What it costs to win one customer.' },
+      { q: 'Gross profit per customer ₹500/month, monthly churn 4%. LTV is about:', o: ['₹2,000', '₹12,500', '₹20,000', '₹6,000'], a: 1, w: '1 ÷ 0.04 = 25 months × ₹500 = ₹12,500.' },
+      { q: 'Why can blended CAC mislead?', o: ['It always overstates the cost of each customer', 'Free organic customers can hide a costly paid channel', 'It leaves out salaries, so it is always far too low', 'It double-counts customers who churn and come back'], a: 1, w: 'Decide channel spend using channel CAC.' },
+      { q: 'Value-based pricing starts from:', o: ['Your costs plus a target margin', 'The value the customer gets', 'The price of the main competitor', 'What it costs you to acquire a customer'], a: 1, w: 'Price to the value delivered.' },
     ],
   },
   {
@@ -208,7 +208,7 @@ export const PART2: Module[] = [
       {
         id: 'g6l1',
         title: 'Brand and activation: the long and the short of it',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Performance marketing (ads that drive an immediate click or sale) is easy to measure, so many start-ups spend everything there. Research by Les Binet and Peter Field, using the IPA's database of advertising effectiveness case studies, argues this is a mistake over time.</p>
 <h3>Their findings, in brief</h3>
@@ -236,7 +236,7 @@ export const PART2: Module[] = [
       {
         id: 'g6l2',
         title: 'A content engine with AI',
-        mins: 8,
+        mins: 4,
         html: `
 <p>AI makes producing content cheap. That is exactly why generic content no longer stands out. The winners use AI for speed and humans for insight, accuracy and voice.</p>
 <h3>A practical workflow</h3>
@@ -254,7 +254,7 @@ export const PART2: Module[] = [
 <ul>
 <li>Never publish unchecked AI claims about tax, law, health or money.</li>
 <li>Disclose paid partnerships and follow ASCI's guidelines for influencer advertising.</li>
-<li>Label realistic AI-generated images or video where platform rules or India's 2026 IT Rules amendments require it.</li>
+<li>Declare and label realistic AI-generated images or video: since February 2026, India's amended IT Rules require platforms to label such content and large platforms to ask uploaders to declare it.</li>
 </ul>
 <ul class="key"><li>AI for research, drafts and repurposing; humans for angle, accuracy and voice.</li><li>People-first, experience-rich content earns visibility, including in AI answers.</li><li>Check facts, disclose partnerships and label synthetic media.</li></ul>`,
         exercise: {
@@ -272,7 +272,7 @@ export const PART2: Module[] = [
       {
         id: 'g6l3',
         title: 'Community and word of mouth',
-        mins: 6,
+        mins: 4,
         html: `
 <p>The cheapest customer is the one a happy customer brings. Referral and community compound over time.</p>
 <h3>Make referral easy and worth it</h3>
@@ -298,10 +298,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Binet and Field found that brand building, compared with short-term activation:', o: ['Has no effect', 'Grows demand more slowly but more durably', 'Only works for B2B', 'Always beats activation within a week'], a: 1, w: 'Both matter; the balance varies.' },
-      { q: 'Byron Sharp argues brands grow mainly by:', o: ['Targeting only loyal heavy buyers', 'Reaching more category buyers and building mental and physical availability', 'Changing logos often', 'Discounting constantly'], a: 1, w: 'Reach and availability, with consistent distinctive assets.' },
-      { q: 'What should a human always do before publishing AI-drafted content about tax?', o: ['Add emojis', 'Check every fact against an authoritative source', 'Make it longer', 'Remove the author name'], a: 1, w: 'Accuracy is non-negotiable.' },
-      { q: 'Two-sided referral rewards mean:', o: ['Only the referrer gets a reward', 'Both the referrer and the new user get something', 'Rewards for staff', 'No rewards'], a: 1, w: 'Both sides have a reason to act.' },
+      { q: 'Binet and Field found that brand building, compared with short-term activation:', o: ['Produces bigger sales spikes in the first week', 'Grows demand more slowly but more durably', 'Matters only for B2B firms with long sales cycles', 'Works only when combined with heavy discounts'], a: 1, w: 'Both matter; the balance varies.' },
+      { q: 'Byron Sharp argues brands grow mainly by:', o: ['Building deeper loyalty among existing heavy buyers', 'Wider reach plus mental and physical availability', 'Refreshing the logo and look often to stay modern', 'Running frequent discounts to win share from rivals'], a: 1, w: 'Reach and availability, with consistent distinctive assets.' },
+      { q: 'What should a human always do before publishing AI-drafted content about tax?', o: ['Run it through a second AI tool to confirm it', 'Check every fact against an authoritative source', 'Add a disclaimer so readers verify facts themselves', 'Ask the AI to cite sources and trust those it lists'], a: 1, w: 'Accuracy is non-negotiable.' },
+      { q: 'Two-sided referral rewards mean:', o: ['Only the person who refers gets a reward', 'Both the referrer and the new user get something', 'The reward is paid in two instalments over time', 'The new user is rewarded only if they refer someone too'], a: 1, w: 'Both sides have a reason to act.' },
     ],
   },
 ];

@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'a4l1',
         title: 'Embeddings: how AI finds meaning, not just words',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A general model knows nothing about your company's policies, products or customers. To make it useful on your own material, tools first need a way to find the right pieces of that material. That is what embeddings do.</p>
 <h3>Meaning as a set of numbers</h3>
@@ -39,7 +39,7 @@ export const PART2: Module[] = [
       {
         id: 'a4l2',
         title: 'RAG: let the AI look it up before it answers',
-        mins: 8,
+        mins: 5,
         html: `
 <p><strong>Retrieval-augmented generation (RAG)</strong> is the most common way companies make AI answer from their own information. The name is a mouthful; the idea is simple: look it up first, then answer.</p>
 <h3>How RAG works</h3>
@@ -79,7 +79,7 @@ export const PART2: Module[] = [
       {
         id: 'a4l3',
         title: 'RAG, fine-tuning or just a better prompt?',
-        mins: 8,
+        mins: 5,
         html: `
 <p>People often say "we need to train the AI on our data". Usually they do not. There are four ways to bring your knowledge into AI, from cheapest to most expensive.</p>
 <table class="tbl"><thead><tr><th>Approach</th><th>What it is</th><th>Best for</th><th>Effort</th></tr></thead><tbody>
@@ -104,10 +104,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'An embedding is best described as:', o: ['A summary of a document', 'A list of numbers that captures the meaning of text', 'A type of chatbot', 'A password for an AI tool'], a: 1, w: 'Similar meanings get similar numbers, which makes search by meaning possible.' },
-      { q: 'What are the steps of RAG, in order?', o: ['Generate, then retrieve', 'Retrieve relevant passages, add them to the prompt, then generate the answer', 'Train the model, then deploy it', 'Search the web, then translate'], a: 1, w: 'Look it up first, then answer from what was found.' },
-      { q: 'Your RAG assistant gives an answer based on last year’s policy. The most likely cause is:', o: ['The model is too small', 'Old document versions are still in the library and got retrieved', 'The prompt was too polite', 'Embeddings do not work in India'], a: 1, w: 'RAG answers are only as good as the documents behind them.' },
-      { q: 'The best use of fine-tuning is:', o: ['Teaching the model this quarter’s prices', 'Making a model consistently follow a specific style or format at scale', 'Letting the model browse the web', 'Fixing hallucinations about facts'], a: 1, w: 'Facts go to RAG. Behaviour and format go to fine-tuning.' },
+      { q: 'An embedding is best described as:', o: ['A short summary of a document, made by the model', 'A list of numbers that captures the meaning of text', 'An index of the exact keywords that appear in a text', 'A saved set of instructions for a custom assistant'], a: 1, w: 'Similar meanings get similar numbers, which makes search by meaning possible.' },
+      { q: 'What are the steps of RAG, in order?', o: ['Generate a draft answer, then retrieve sources to support it', 'Retrieve passages, add them to the prompt, then generate', 'Retrain the model on the documents, then answer questions', 'Search the web, translate the results, then summarise them'], a: 1, w: 'Look it up first, then answer from what was found.' },
+      { q: 'Your RAG assistant gives an answer based on last year’s policy. The most likely cause is:', o: ['The model is too small to handle policy documents', 'Old versions are still in the library and got retrieved', 'The embeddings were made in the wrong language', 'The prompt asked for a friendly tone, which changed the facts'], a: 1, w: 'RAG answers are only as good as the documents behind them.' },
+      { q: 'The best use of fine-tuning is:', o: ['Teaching the model this quarter’s prices and product changes', 'Making a model follow a set style or format at scale', 'Letting the model look up the latest version of your documents', 'Stopping the model from inventing facts'], a: 1, w: 'Facts go to RAG. Behaviour and format go to fine-tuning.' },
     ],
   },
   {
@@ -118,7 +118,7 @@ export const PART2: Module[] = [
       {
         id: 'a5l1',
         title: 'From chatbot to agent',
-        mins: 8,
+        mins: 5,
         html: `
 <p>A chatbot answers. An <strong>agent</strong> acts. That is the shift behind every "agentic AI" headline.</p>
 <h3>What makes something an agent</h3>
@@ -152,7 +152,7 @@ export const PART2: Module[] = [
       {
         id: 'a5l2',
         title: 'Workflows versus agents',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Not everything with AI inside needs to be an agent. In a widely read 2024 guide, <i>Building Effective Agents</i>, Anthropic separates two designs, and the difference will save you money and headaches.</p>
 <table class="tbl"><thead><tr><th></th><th>Workflow</th><th>Agent</th></tr></thead><tbody>
@@ -188,7 +188,7 @@ export const PART2: Module[] = [
       {
         id: 'a5l3',
         title: 'Where agents fail, and how to stay in control',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Agents can save hours. They can also send the wrong email to 500 customers. Knowing how they fail is what lets you use them safely.</p>
 <h3>Five ways agents go wrong</h3>
@@ -220,10 +220,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'What most clearly separates an agent from a chatbot?', o: ['A friendlier tone', 'It pursues a goal by choosing steps and using tools in a loop', 'It uses a bigger model', 'It works on a phone'], a: 1, w: 'Plan, act with tools, observe, repeat: that loop is the agent.' },
-      { q: 'MCP (Model Context Protocol) is:', o: ['A new AI model from Google', 'An open standard for connecting AI apps to tools and data', 'An Indian AI regulation', 'A type of embedding'], a: 1, w: 'It works like a universal plug between AI and other software.' },
-      { q: 'A process runs the same five steps for 90% of cases. What design fits best?', o: ['A fully autonomous multi-agent system', 'A workflow with AI inside some steps', 'No automation', 'Fine-tuning'], a: 1, w: 'Predictable steps call for a workflow: cheaper, easier to test, easier to audit.' },
-      { q: 'An agent is 90% accurate at each step of a 5-step task. Roughly how often does it get every step right?', o: ['90%', 'About 59%', '50%', '99%'], a: 1, w: '0.9 multiplied by itself five times is about 0.59. Errors compound.' },
+      { q: 'What most clearly separates an agent from a chatbot?', o: ['It replies in a friendlier, more human tone', 'It pursues a goal by choosing steps and using tools', 'It runs on a bigger, newer model with a longer memory', 'It can talk to you by voice as well as text'], a: 1, w: 'Plan, act with tools, observe, repeat: that loop is the agent.' },
+      { q: 'MCP (Model Context Protocol) is:', o: ['A family of AI models that Anthropic released in late 2024', 'An open standard for connecting AI apps to tools and data', 'An EU rule on how AI apps may collect and use personal data', 'A type of embedding used for semantic search'], a: 1, w: 'It works like a universal plug between AI and other software.' },
+      { q: 'A process runs the same five steps for 90% of cases. What design fits best?', o: ['A fully autonomous multi-agent system', 'A workflow with AI inside some steps', 'A single agent that decides each step', 'A fine-tuned model for the whole process'], a: 1, w: 'Predictable steps call for a workflow: cheaper, easier to test, easier to audit.' },
+      { q: 'An agent is 90% accurate at each step of a 5-step task. Roughly how often does it get every step right?', o: ['90%', 'About 59%', 'About 50%', 'About 72%'], a: 1, w: '0.9 multiplied by itself five times is about 0.59. Errors compound.' },
     ],
   },
   {
@@ -234,7 +234,7 @@ export const PART2: Module[] = [
       {
         id: 'a6l1',
         title: 'Audit your week: what to hand to AI',
-        mins: 8,
+        mins: 5,
         html: `
 <p>The biggest wins from AI rarely come from a grand plan. They come from noticing which of your own tasks it can take over. Start with your calendar and your to-do list, not with a tool.</p>
 <h3>The task audit</h3>
@@ -270,11 +270,11 @@ export const PART2: Module[] = [
       {
         id: 'a6l2',
         title: 'The jagged frontier',
-        mins: 7,
+        mins: 5,
         html: `
 <p>AI is brilliant at some tasks and surprisingly bad at others that look just as easy. Researchers call this the <strong>jagged frontier</strong>.</p>
 <h3>The evidence</h3>
-<p>In a 2023 field experiment, researchers from Harvard, Wharton (including Ethan Mollick) and other universities worked with Boston Consulting Group and gave consultants GPT-4. On tasks that fell inside AI's strengths, consultants using AI finished more tasks, worked faster and produced clearly higher-quality work, with the biggest boost for the less experienced. On a task chosen to sit just outside AI's abilities, consultants using AI were noticeably <em>more</em> likely to get the answer wrong than those working without it. They trusted a confident, wrong answer.</p>
+<p>In a 2023 field experiment, researchers from Harvard, Wharton (including Ethan Mollick) and other universities worked with Boston Consulting Group and gave consultants GPT-4. On tasks that fell inside AI's strengths, consultants using AI finished more tasks, worked faster and produced clearly higher-quality work, with the biggest boost for those who had scored lowest on a baseline task. On a task chosen to sit just outside AI's abilities, consultants using AI were <em>less</em> likely to get the answer right, by about 19 percentage points than those working without it. They trusted a confident, wrong answer.</p>
 <h3>What this means for you</h3>
 <ul>
 <li>You cannot guess which side of the frontier a task is on from how hard it looks. Test it.</li>
@@ -297,7 +297,7 @@ export const PART2: Module[] = [
       {
         id: 'a6l3',
         title: 'Automate a workflow and become an agent boss',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Once you know which tasks to hand over, you can connect the steps so they run with less effort, often without writing code.</p>
 <h3>No-code automation</h3>
@@ -311,7 +311,7 @@ export const PART2: Module[] = [
 </ol>
 <p>Map it on paper first. Mark each step as person, rule or AI. Mark where a mistake could reach a customer, and put a person in front of that point.</p>
 <h3>The agent boss</h3>
-<p>Microsoft's 2025 Work Trend Index, based on a survey of 31,000 workers in 31 countries, predicts a new role for everyone: the <strong>agent boss</strong>, someone who builds, delegates to and manages AI agents to multiply their impact. It is a vendor's report, so read the forecasts with care, but the skills it points to are already useful:</p>
+<p>Microsoft's 2025 Work Trend Index, based on a survey of 31,000 workers in 31 markets, predicts a new role for everyone: the <strong>agent boss</strong>, someone who builds, delegates to and manages AI agents to multiply their impact. It is a vendor's report, so read the forecasts with care, but the skills it points to are already useful:</p>
 <ul>
 <li><b>Delegating clearly:</b> the prompting skills from Module 3, applied to longer jobs.</li>
 <li><b>Reviewing work:</b> checking output as you would a junior colleague's.</li>
@@ -319,7 +319,7 @@ export const PART2: Module[] = [
 <li><b>Owning the result:</b> the agent does the work; you are still accountable.</li>
 </ul>
 <div class="case"><b>Kavya</b>Kavya automates the complaint intake flow above. In the first month, the team checks every draft and logs errors. When drafts need only light edits 9 times out of 10, she lets routine "where is my claim" replies go out after a quick skim, and keeps full review for anything involving money or a dispute.</div>
-<div class="apply"><b>Try it at work</b><ol><li>Do the task audit on last week: frequency, time, type of work and cost of a mistake.</li><li>Choose one task to move to "AI drafts, you decide" and use it for two weeks.</li><li>Start a frontier log: note every time AI surprises you, good or bad.</li></ol></div>
+<div class="apply"><b>Try it at work</b><ol><li>Do the task audit on last week: frequency, time, type of work and cost of a mistake.</li><li>Choose one task to move to "AI drafts, you decide". If your company allows a no-code tool, build its trigger, AI step and human check; otherwise run it by hand for two weeks.</li><li>Start a frontier log: note every time AI surprises you, good or bad.</li></ol></div>
 <ul class="key"><li>No-code tools chain triggers, AI steps, actions and human checks.</li><li>Put a person in front of every point where an error reaches a customer.</li><li>An agent boss delegates, reviews and stays accountable.</li></ul>`,
         exercise: {
           type: 'rank',
@@ -336,10 +336,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which task is the best first candidate to hand to AI?', o: ['A one-off strategic decision', 'A daily, 20-minute drafting task where errors are easy to spot', 'Firing a vendor', 'Approving payments'], a: 1, w: 'Frequent, time-consuming, language-based and easy to check: the sweet spot.' },
-      { q: 'What does the "jagged frontier" describe?', o: ['AI is equally good at all tasks', 'AI excels at some tasks and fails at others that look similar, so you must test', 'AI only works in English', 'A type of no-code tool'], a: 1, w: 'Ability is uneven and hard to predict from how difficult a task looks.' },
-      { q: 'In the consultant study, what happened on the task just outside AI’s abilities?', o: ['AI users did better', 'AI users were more likely to give a wrong answer', 'Nobody finished', 'Results were identical'], a: 1, w: 'They trusted confident, wrong output. That is the core risk.' },
-      { q: 'In an automated workflow, where should a person review?', o: ['Nowhere, to save time', 'At points where a mistake would reach a customer or be hard to undo', 'Only at the very start', 'Only when the AI asks'], a: 1, w: 'Put human review in front of the irreversible and customer-facing steps.' },
+      { q: 'Which task is the best first candidate to hand to AI?', o: ['A one-off decision on next year’s strategy and budget', 'A daily 20-minute draft where errors are easy to spot', 'Approving supplier payments above ₹1 lakh each week', 'Deciding which vendor to drop after a service failure'], a: 1, w: 'Frequent, time-consuming, language-based and easy to check: the sweet spot.' },
+      { q: 'What does the "jagged frontier" describe?', o: ['AI is now equally good at every task in a typical office', 'AI excels at some tasks and fails at similar-looking ones', 'AI is reliable on easy tasks and unreliable on hard ones', 'The legal limit on which tasks companies may give to AI'], a: 1, w: 'Ability is uneven and hard to predict from how difficult a task looks.' },
+      { q: 'In the consultant study, what happened on the task just outside AI’s abilities?', o: ['AI users did better, just as they did on the other tasks', 'AI users were more likely to give a wrong answer', 'AI users finished faster with the same accuracy', 'Results were the same with or without AI'], a: 1, w: 'They trusted confident, wrong output. That is the core risk.' },
+      { q: 'In an automated workflow, where should a person review?', o: ['Nowhere, once the workflow has passed its first month of testing', 'Where a mistake would reach a customer or be hard to undo', 'Only at the very start, when the input arrives', 'Only when the AI flags that it is unsure of its own answer'], a: 1, w: 'Put human review in front of the irreversible and customer-facing steps.' },
     ],
   },
 ];

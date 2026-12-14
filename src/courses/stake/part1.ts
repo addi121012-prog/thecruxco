@@ -10,9 +10,9 @@ export const PART1: Module[] = [
       {
         id: 'k1l1',
         title: 'Find every stakeholder, early',
-        mins: 7,
+        mins: 5,
         html: `
-<p>Projects and proposals rarely fail on the merits. They fail because someone important was not consulted, felt ignored, or heard about it second-hand. Stakeholder management starts by finding everyone who can affect, or is affected by, your work.</p>
+<p>Many projects and proposals fail not on the merits but because someone important was not consulted, felt ignored, or heard about it second-hand. Stakeholder management starts by finding everyone who can affect, or is affected by, your work.</p>
 <h3>Questions that surface stakeholders</h3>
 <ul>
 <li>Who decides? Who approves the budget? Who can veto?</li>
@@ -21,10 +21,12 @@ export const PART1: Module[] = [
 <li>Who will be blamed if this goes wrong? Who gets credit if it goes right?</li>
 <li>Who is usually consulted on things like this, formally or informally?</li>
 </ul>
+<h3>Pin down decision rights</h3>
+<p>For each decision your work needs (budget, go-live, vendor choice), write down who holds which role. A common tool is a RACI chart: <b>Responsible</b> (does the work), <b>Accountable</b> (owns the outcome and makes the final call; exactly one person per decision), <b>Consulted</b> (gives input before the decision) and <b>Informed</b> (told after). If nobody, or two people, think they are Accountable, fix that before you ask for a yes. Variants such as DACI or RAPID use different letters for the same idea.</p>
 <h3>Ask the network</h3>
 <p>End every early conversation with: "Who else should I talk to about this?" The names that keep coming up are your real stakeholders.</p>
 <div class="case"><b>Running case: Farah</b>Throughout this course you will follow Farah, a programme lead at a Chennai logistics company (a made-up company, built from real situations). She wants approval for ₹2.4 crore to roll out route-planning software across 14 warehouses. She has a strong business case, but last year a similar proposal from another team died in the leadership meeting. She needs to understand why.</div>
-<ul class="key"><li>Find everyone who decides, approves, can veto, or is affected.</li><li>Ask who controls what you need, and who carries the risk.</li><li>Ask each person who else you should talk to.</li></ul>`,
+<ul class="key"><li>Find everyone who decides, approves, can veto, or is affected; name the one Accountable decider.</li><li>Ask who controls what you need, and who carries the risk.</li><li>Ask each person who else you should talk to.</li></ul>`,
         exercise: {
           type: 'sort',
           prompt: 'Is this person a stakeholder in Farah’s proposal?',
@@ -41,19 +43,19 @@ export const PART1: Module[] = [
       {
         id: 'k1l2',
         title: 'Power, interest and salience',
-        mins: 8,
+        mins: 5,
         html: `
 <h3>The power-interest grid</h3>
-<p>The power-interest grid, which grew out of Aubrey Mendelow's stakeholder-mapping work (first presented in 1981, often cited as 1991), is the most widely used mapping tool. The quadrant labels below are the ones most textbooks now use:</p>
+<p>The power-interest grid grew out of Aubrey Mendelow's stakeholder-mapping work (a 1981 conference paper, often cited as 1991, which mapped stakeholder power against how fast their environment changes). It is one of the most widely used mapping tools. The quadrant labels below are common in project-management guides; other sources word them differently:</p>
 <table class="tbl"><thead><tr><th></th><th>Low interest</th><th>High interest</th></tr></thead><tbody>
 <tr><td><b>High power</b></td><td><b>Keep satisfied:</b> concise updates, consult on what affects them, no surprises</td><td><b>Manage closely:</b> involve in shaping the proposal and key decisions</td></tr>
 <tr><td><b>Low power</b></td><td><b>Monitor:</b> light updates</td><td><b>Keep informed:</b> regular updates, listen, use their insight</td></tr></tbody></table>
 <h3>The salience model</h3>
-<p>Mitchell, Agle and Wood (1997) add nuance with three attributes: <b>power</b> (can they make it happen or stop it?), <b>legitimacy</b> (is their claim valid?) and <b>urgency</b> (does it need attention now?). Stakeholders with all three demand immediate attention. A stakeholder with urgency and legitimacy but little power today, such as a union whose members are affected, can gain power quickly if ignored.</p>
+<p>Mitchell, Agle and Wood (1997) add nuance with three attributes: <b>power</b> (can they make it happen or stop it?), <b>legitimacy</b> (is their claim valid?) and <b>urgency</b> (does it need attention now?). Stakeholders with all three have the strongest claim on immediate attention. Salience changes over time: a group with an urgent, legitimate claim but little power today, such as a union whose members are affected, can gain power, for example through allies, regulators or collective action, and become a stakeholder you cannot ignore.</p>
 <h3>Map attitude too</h3>
 <p>Add each person's current stance: champion, supporter, neutral, sceptic or blocker. Then note where you need them to be. The gap is your engagement plan.</p>
 <div class="case"><b>Farah</b>Farah maps the CFO as high power, low interest (keep satisfied), the COO as high power, high interest (manage closely), and the drivers' union as rising power because the change affects shift timings. Last year's proposal ignored the union and the COO heard objections second-hand. Farah plans to meet both first.</div>
-<ul class="key"><li>Power-interest decides how closely to engage each stakeholder.</li><li>Salience adds legitimacy and urgency; ignored groups can gain power.</li><li>Map current attitude and the attitude you need.</li></ul>`,
+<ul class="key"><li>Power-interest decides how closely to engage each stakeholder.</li><li>Salience adds legitimacy and urgency; it changes, and groups with valid claims can gain power.</li><li>Map current attitude and the attitude you need.</li></ul>`,
         exercise: {
           type: 'sort',
           prompt: 'Where does each stakeholder sit on the grid?',
@@ -69,7 +71,7 @@ export const PART1: Module[] = [
       {
         id: 'k1l3',
         title: 'The informal network',
-        mins: 6,
+        mins: 4,
         html: `
 <p>The organisation chart shows who reports to whom. It does not show who listens to whom. Decisions are often shaped before the formal meeting by trusted advisers, long-serving experts and informal leaders.</p>
 <h3>Spot the influencers</h3>
@@ -94,10 +96,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'A high-power, high-interest stakeholder should be:', o: ['Monitored', 'Kept informed', 'Managed closely', 'Ignored'], a: 2, w: 'Involve them in shaping key decisions.' },
-      { q: 'In the salience model, the three attributes are:', o: ['Age, rank and tenure', 'Power, legitimacy and urgency', 'Budget, time and scope', 'Interest, influence and income'], a: 1, w: 'Mitchell, Agle and Wood (1997).' },
-      { q: 'Which question best uncovers hidden stakeholders?', o: ['"Is this approved?"', '"Who else should I talk to about this?"', '"What is the budget?"', '"When is the deadline?"'], a: 1, w: 'The network tells you who matters.' },
-      { q: 'Why engage a decision-maker’s trusted adviser early?', o: ['To go around the decision-maker', 'Their concerns often mirror the decision-maker’s, so you can address them first', 'Advisers have formal authority', 'It saves printing'], a: 1, w: 'Respectful early engagement, never going around.' },
+      { q: 'A high-power, high-interest stakeholder should be:', o: ['Monitored with light, occasional updates', 'Kept satisfied with brief updates', 'Managed closely and involved in key decisions', 'Kept informed through regular newsletters and reports'], a: 2, w: 'Involve them in shaping key decisions.' },
+      { q: 'In the salience model, the three attributes are:', o: ['Power, interest and attitude', 'Power, legitimacy and urgency', 'Influence, interest and impact', 'Authority, budget and timing'], a: 1, w: 'Mitchell, Agle and Wood (1997).' },
+      { q: 'In a RACI chart for the pilot go/no-go decision, which set-up is healthiest?', o: ['COO and CFO both Accountable, to share ownership of the call', 'COO Accountable; CFO and IT head Consulted; warehouses Informed', 'Everyone Consulted and Accountable, so that nobody feels left out', 'Farah Accountable because she prepared most of the proposal'], a: 1, w: 'Exactly one Accountable decider; input from those Consulted; others Informed. Doing the work makes Farah Responsible, not Accountable.' },
+      { q: 'Why engage a decision-maker’s trusted adviser early?', o: ['So the adviser can approve it on the decision-maker’s behalf', 'Their concerns often mirror the decision-maker’s', 'So the decision-maker does not need to see the full proposal', 'Because advisers usually hold the budget for such proposals'], a: 1, w: 'Respectful early engagement, never going around.' },
     ],
   },
   {
@@ -108,7 +110,7 @@ export const PART1: Module[] = [
       {
         id: 'k2l1',
         title: 'What’s in it for them?',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Every stakeholder evaluates your proposal through their own goals and risks. Before you present, write down for each key person:</p>
 <table class="tbl"><thead><tr><th>Question</th><th>CFO</th><th>COO</th><th>Warehouse heads</th></tr></thead><tbody>
@@ -133,7 +135,7 @@ export const PART1: Module[] = [
       {
         id: 'k2l2',
         title: 'Communicate in their style',
-        mins: 6,
+        mins: 4,
         html: `
 <p>The same message lands differently depending on how it is delivered. Ask, or observe, how each stakeholder likes to receive information.</p>
 <table class="tbl"><thead><tr><th>Preference</th><th>Adjust by</th></tr></thead><tbody>
@@ -160,7 +162,7 @@ export const PART1: Module[] = [
       {
         id: 'k2l3',
         title: 'Build trust before you need it',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Trust is hard to build in the moment you need a favour. It accumulates through many small interactions beforehand.</p>
 <h3>The trust equation</h3>
@@ -186,10 +188,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Before presenting, you should know each key stakeholder’s:', o: ['Favourite food', 'Measures, potential gains, fears and what they need to say yes', 'Home address', 'Salary'], a: 1, w: 'Their lens decides how they judge your proposal.' },
-      { q: 'Phasing spend into a pilot before full rollout mainly addresses:', o: ['The design team’s preferences', 'A finance stakeholder’s fear of a large unproven commitment', 'Office politics', 'Marketing timelines'], a: 1, w: 'Smaller, evidence-based decisions.' },
-      { q: 'A big-picture executive prefers:', o: ['A 40-page appendix', 'One page with the decision and headline numbers', 'No communication', 'Daily long emails'], a: 1, w: 'Detail on request.' },
-      { q: 'Trust is best built:', o: ['When you urgently need help', 'Through small, consistent actions before you need it', 'With gifts', 'By agreeing with everything'], a: 1, w: 'It accumulates over time.' },
+      { q: 'Before presenting, which set of facts about each key stakeholder matters most?', o: ['Their job title, team size and reporting line', 'Their measures, gains, fears and what they need to say yes', 'Their past positions on every proposal from your team', 'Their preferred meeting rooms, time slots and slide templates'], a: 1, w: 'Their lens decides how they judge your proposal.' },
+      { q: 'Phasing spend into a pilot before full rollout mainly addresses:', o: ['The IT team’s wish to test the software before buying it', 'A finance fear of a large, unproven commitment', 'The warehouse heads’ worry about extra training time', 'The vendor’s preference for a smaller first order'], a: 1, w: 'Smaller, evidence-based decisions.' },
+      { q: 'A big-picture executive prefers:', o: ['The full data pack in advance, with every assumption', 'One page: the decision and headline numbers', 'A conversation first, with the documents sent after', 'A detailed deck walking through the whole analysis'], a: 1, w: 'Detail on request.' },
+      { q: 'Trust is best built:', o: ['Mainly in the weeks just before a big decision', 'Through small, consistent actions before you need it', 'By agreeing with senior stakeholders whenever possible', 'By keeping in touch only when you have good news'], a: 1, w: 'It accumulates over time.' },
     ],
   },
   {
@@ -200,7 +202,7 @@ export const PART1: Module[] = [
       {
         id: 'k3l1',
         title: 'Answer first, then support',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Senior leaders manage many decisions a day. They want your conclusion first, the reasons second and the detail only if needed. This is the core of Barbara Minto's <i>The Pyramid Principle</i>, developed at McKinsey.</p>
 <h3>Top-down structure</h3>
@@ -231,7 +233,7 @@ export const PART1: Module[] = [
       {
         id: 'k3l2',
         title: 'The executive summary',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Many senior readers read only the executive summary. Write it so that it could stand alone.</p>
 <h3>A five-part executive summary</h3>
@@ -263,7 +265,7 @@ export const PART1: Module[] = [
       {
         id: 'k3l3',
         title: 'Cut it to what matters',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Executive communication is mostly editing. The first draft is for you; the final draft is for them.</p>
 <h3>An editing checklist</h3>
@@ -293,10 +295,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In the Pyramid Principle, what comes first?', o: ['Background', 'The governing thought: your answer or recommendation', 'Methodology', 'Appendix'], a: 1, w: 'Answer first.' },
-      { q: 'SCQA stands for:', o: ['Scope, Cost, Quality, Approval', 'Situation, Complication, Question, Answer', 'Summary, Context, Questions, Actions', 'Strategy, Change, Quality, Audit'], a: 1, w: 'Minto’s opening structure.' },
-      { q: 'Which number is best for an executive summary?', o: ['₹2,41,37,500', '₹2.4 crore, against ₹2.9 crore of extra fuel spend this year', '"A lot"', 'Only in the attachment'], a: 1, w: 'Rounded and in context.' },
-      { q: 'When using AI to shorten an executive summary, you must check:', o: ['The font', 'That no number, caveat or commitment was changed or dropped', 'Word count only', 'Nothing'], a: 1, w: 'Accuracy remains your responsibility.' },
+      { q: 'In the Pyramid Principle, what comes first?', o: ['The background and history of the problem', 'The governing thought: your answer', 'The analysis and method you used', 'The evidence, grouped into key points'], a: 1, w: 'Answer first.' },
+      { q: 'SCQA stands for:', o: ['Scope, Cost, Quality, Approval', 'Situation, Complication, Question, Answer', 'Summary, Context, Questions, Actions', 'Situation, Challenge, Quantification, Action'], a: 1, w: 'Minto’s opening structure.' },
+      { q: 'Which number is best for an executive summary?', o: ['₹2,41,37,500, exact to the rupee for accuracy', '₹2.4 crore, against ₹2.9 crore of extra fuel spend', '₹2.41 crore, to two decimals so it looks precise', 'About ₹2 to 3 crore, depending on the final vendor terms'], a: 1, w: 'Rounded and in context.' },
+      { q: 'When using AI to shorten an executive summary, you must check:', o: ['That it fits the word limit and reads smoothly', 'That no number, caveat or commitment was dropped', 'That the tone sounds senior and confident enough', 'That the AI tool has kept your original headings'], a: 1, w: 'Accuracy remains your responsibility.' },
     ],
   },
 ];

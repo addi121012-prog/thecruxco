@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'c4l1',
         title: 'Fast and slow thinking',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Psychologist Daniel Kahneman, in <i>Thinking, Fast and Slow</i> (2011), describes two modes of thinking:</p>
 <ul>
@@ -41,7 +41,7 @@ export const PART2: Module[] = [
       {
         id: 'c4l2',
         title: 'The biases that matter most at work',
-        mins: 8,
+        mins: 4,
         html: `
 <table class="tbl"><thead><tr><th>Bias</th><th>What happens</th><th>Example</th></tr></thead><tbody>
 <tr><td><b>Confirmation bias</b></td><td>We seek and favour information that supports what we already believe</td><td>Meera likes the vendor, so she reads its successes closely and skims the complaints</td></tr>
@@ -68,7 +68,7 @@ export const PART2: Module[] = [
       {
         id: 'c4l3',
         title: 'Habits that reduce bias',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Knowing about biases doesn't stop them; Kahneman admitted that decades of studying them had done little for his own intuition. What helps is building habits and processes that catch them.</p>
 <h3>Practical debiasing</h3>
@@ -94,10 +94,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In Kahneman’s model, System 2 is:', o: ['Fast and automatic', 'Slow and deliberate', 'Emotional only', 'A computer'], a: 1, w: 'Switch it on for important decisions.' },
+      { q: 'In Kahneman’s model, System 2 is:', o: ['Fast and automatic', 'Slow and deliberate', 'Driven mainly by emotion', 'Intuitive and effortless'], a: 1, w: 'Switch it on for important decisions.' },
       { q: 'Over-trusting an AI’s answer because it came from a system is:', o: ['Availability bias', 'Automation bias', 'Survivorship bias', 'Anchoring'], a: 1, w: 'Fluency is not accuracy.' },
-      { q: 'To avoid being anchored by a vendor’s opening price, you should:', o: ['Accept it', 'Estimate a fair price yourself before seeing theirs', 'Halve it', 'Ignore price'], a: 1, w: 'Set your own anchor first.' },
-      { q: 'Collecting views in writing before discussion helps reduce:', o: ['Groupthink and anchoring on senior voices', 'Costs', 'Base rates', 'Precision'], a: 0, w: 'Independent views first.' },
+      { q: 'To avoid being anchored by a vendor’s opening price, you should:', o: ['Accept it as the market rate', 'Write your own fair estimate first', 'Counter at exactly half of it', 'Ignore price and focus only on the features'], a: 1, w: 'Set your own anchor first.' },
+      { q: 'Collecting views in writing before discussion helps reduce:', o: ['Groupthink and anchoring on senior voices', 'Meeting costs and meeting time', 'Base-rate neglect in the data', 'Precision of the final vote count in the meeting'], a: 0, w: 'Independent views first.' },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const PART2: Module[] = [
       {
         id: 'c5l1',
         title: 'How AI gets things wrong',
-        mins: 7,
+        mins: 4,
         html: `
 <p>AI language models generate text by predicting likely next words based on patterns in their training data. That makes them very good at fluent, plausible text, and it also explains their typical errors.</p>
 <h3>Common failure modes</h3>
@@ -120,7 +120,7 @@ export const PART2: Module[] = [
 <li><b>Agreeing too readily:</b> going along with a false premise in your question.</li>
 <li><b>Bias from training data:</b> reflecting stereotypes or over-representing some regions, often the US and Europe.</li>
 </ul>
-<div class="note"><b>Real consequences</b>In 2023 a US federal court in New York fined two lawyers and their firm for filing a brief that cited court cases ChatGPT had invented (Mata v. Avianca). The cases looked convincing; the lawyers never checked them in a legal database.</div>
+<div class="note"><b>Real consequences</b>In 2023 a US federal court in New York fined two lawyers and their firm for filing a brief that cited court cases ChatGPT had invented (Mata v. Avianca). The cases looked convincing, but the lawyers had not verified them, and the judge found they ignored warning signs that the citations were fake.</div>
 <ul class="key"><li>AI predicts plausible text, so errors are fluent and convincing.</li><li>Watch for fabrication, stale facts, maths slips, misread context and false premises.</li><li>You are responsible for anything you pass on.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -137,7 +137,7 @@ export const PART2: Module[] = [
       {
         id: 'c5l2',
         title: 'A verification routine',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Not every AI answer needs the same checking. Match the effort to the stakes.</p>
 <table class="tbl"><thead><tr><th>Stakes</th><th>Examples</th><th>Check</th></tr></thead><tbody>
@@ -149,9 +149,10 @@ export const PART2: Module[] = [
 <li><b>List the factual claims</b> in the answer: names, numbers, dates, rules, quotes.</li>
 <li><b>Verify each against an original source,</b> using SIFT. Open every reference; check it exists and says what is claimed.</li>
 <li><b>Recalculate</b> numbers yourself, in a spreadsheet or calculator.</li>
-<li><b>Check it answered your actual question,</b> with your context.</li>
+<li><b>Check it answered your actual question,</b> with your context, and that nothing material in the source was left out.</li>
 <li><b>Note what you couldn't verify</b> and either remove it or label it.</li>
 </ol>
+<div class="case"><b>Meera checks an AI summary</b>She asks an assistant to summarise Vendor B's proposal and runs the routine. <b>Wrong:</b> it gives the three-year fee as ₹1.5 crore, but the proposal's ₹60 lakh a year adds up to ₹1.8 crore. <b>Incomplete:</b> it leaves out a one-time integration fee in the annexure. <b>Outdated:</b> it describes data-protection rules that have since been replaced. <b>Unsupported:</b> it says Vendor B "cut false alarms by 40% at a large insurer", but the proposal says no such thing and no source is given. She corrects the first three and deletes the fourth.</div>
 <h3>Test it on what you know</h3>
 <p>Before trusting a tool on a new task, give it a few questions where you already know the answer. Its accuracy there is a rough guide to how carefully you must check the rest.</p>
 <ul class="key"><li>Match checking effort to stakes.</li><li>High stakes: list claims, verify each at the source, recalculate, check fit, label the unverified.</li><li>Test tools on questions you already know.</li></ul>`,
@@ -161,7 +162,7 @@ export const PART2: Module[] = [
           buckets: ['Low: read and judge', 'Medium: spot-check', 'High: verify everything'],
           items: [
             ['Ten title ideas for an internal newsletter', 0, 'Low stakes.'],
-            ['A summary of a 40-page vendor contract for the team to discuss', 1, 'Spot-check key terms against the contract.'],
+            ['A summary of a 40-page internal training deck for the team to discuss', 1, 'Spot-check key points against the deck.'],
             ['Fraud-loss figures going into a board paper', 2, 'Leaders will act on them.'],
             ['A customer letter explaining why a claim was rejected under a policy clause', 2, 'Customer-facing and regulatory.'],
           ],
@@ -170,7 +171,7 @@ export const PART2: Module[] = [
       {
         id: 'c5l3',
         title: 'Prompt for scrutiny',
-        mins: 7,
+        mins: 4,
         html: `
 <p>How you ask affects how reliable the answer is, and you can use AI to help check its own work, as long as you still verify.</p>
 <h3>Prompts that improve reliability</h3>
@@ -193,15 +194,17 @@ export const PART2: Module[] = [
           questions: [
             { q: 'Which prompt is least likely to produce a misleading answer?', o: ['"Why did our fraud losses double last year?"', '"Using only the attached annual report, did fraud losses rise or fall last year, and by how much? Quote the supporting lines."', '"Tell me about fraud."', '"Confirm that fraud doubled."'], a: 1, w: 'Grounded in a source, neutral and asks for quotes.' },
             { q: 'Two different AI tools give the same statistic. What should Meera conclude?', o: ['It must be true', 'It is a useful hint, but she still needs to verify it at an original source', 'Both tools are wrong', 'Use the average'], a: 1, w: 'AI tools can share the same errors.' },
+            { q: 'An AI summary says Vendor B "cut false alarms by 40% at a large insurer". The proposal says nothing about this and no source is given. What should Meera do?', o: ['Keep it, because it sounds specific', 'Ask the AI if it is sure, and keep it if it says yes', 'Remove it, or label it unverified until she finds an original source', 'Soften it to "about 30%" to be safe'], a: 2, w: 'An unsupported claim stays out until a source confirms it. Asking the AI again is not verification.' },
+            { q: 'The same summary gets Vendor B’s annual fee right but leaves out a one-time integration fee in an annexure. Which check catches this?', o: ['Recalculating the figures the summary gives', 'Comparing the summary with the whole source, annexures included, for anything material left out', 'Asking a second AI tool for a summary', 'Checking the summary’s spelling and tone'], a: 1, w: 'Recalculating tests only what is there; omissions show up when you compare with the full source.' },
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'Why are AI errors hard to spot?', o: ['They are written in capitals', 'AI produces fluent, confident text even when wrong', 'They only occur in maths', 'They are always obvious'], a: 1, w: 'Fluency hides errors.' },
-      { q: 'Which AI output needs the most verification?', o: ['Brainstormed slogans', 'Figures in a board paper', 'A rewording of a casual note', 'A list of meeting snacks'], a: 1, w: 'High stakes, high checking.' },
-      { q: 'The first step in verifying a high-stakes AI answer is:', o: ['Share it', 'List its factual claims: names, numbers, dates, rules, quotes', 'Ask the AI if it’s sure', 'Format it'], a: 1, w: 'Then check each one.' },
-      { q: '"Why did sales fall?" when sales actually rose is a:', o: ['Neutral question', 'Loaded premise that AI may go along with', 'Calibrated question', 'Good prompt'], a: 1, w: 'Ask neutrally.' },
+      { q: 'Why are AI errors hard to spot?', o: ['They only happen with free AI tools', 'Wrong answers read as fluently as right ones', 'They are limited to maths questions', 'The tools flag their own errors'], a: 1, w: 'Fluency hides errors.' },
+      { q: 'Which AI output needs the most verification?', o: ['Brainstormed slogans for a campaign', 'Figures going into a board paper', 'A rewording of a casual team note', 'Ideas for a team offsite agenda'], a: 1, w: 'High stakes, high checking.' },
+      { q: 'The first step in verifying a high-stakes AI answer is:', o: ['Ask the AI whether it is confident', 'List every factual claim it makes', 'Share it with a colleague for review', 'Reformat it for the audience'], a: 1, w: 'Then check each one.' },
+      { q: '"Why did sales fall?" when sales actually rose is a:', o: ['A neutral, open question', 'A loaded premise AI may accept', 'A well-calibrated question', 'A grounded, sourced prompt'], a: 1, w: 'Ask neutrally.' },
     ],
   },
   {
@@ -212,7 +215,7 @@ export const PART2: Module[] = [
       {
         id: 'c6l1',
         title: 'The weighted decision matrix',
-        mins: 8,
+        mins: 4,
         html: `
 <p>When options differ on several criteria, a weighted decision matrix makes your reasoning explicit and harder to bias.</p>
 <h3>Steps</h3>
@@ -248,14 +251,14 @@ export const PART2: Module[] = [
       {
         id: 'c6l2',
         title: 'Expected value and honest confidence',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Expected value</h3>
 <p>When outcomes are uncertain, weigh each by its probability. Expected value = sum of (probability × outcome).</p>
 <p>Meera estimates Vendor B will either save ₹1.2 crore a year (60% likely) or ₹20 lakh a year (40% likely, if false alarms swamp investigators). Expected annual saving = 0.6 × 1.2 crore + 0.4 × 0.2 crore = 0.72 + 0.08 = <b>₹80 lakh</b>. If Vendor B's annual cost is ₹60 lakh, the expected net benefit is ₹20 lakh, positive but with a real chance of losing money in a bad year. That argues for a pilot before a long contract.</p>
 <p>The estimates are uncertain too, so test what happens if the probabilities change. If the good outcome is only 40% likely, expected saving falls to ₹60 lakh, which merely breaks even.</p>
 <h3>Say how confident you are</h3>
-<p>Words like "likely" mean very different things to different people. Where it matters, give a rough number or range: "I'm about 70% confident the pilot will meet its target" or "between ₹60 lakh and ₹1 crore a year". Philip Tetlock and Dan Gardner's <i>Superforecasting</i> (2015) shows that people who express calibrated probabilities, and update them as evidence arrives, make better forecasts.</p>
+<p>Words like "likely" mean very different things to different people. Where it matters, give a rough number or range: "I'm about 70% confident the pilot will meet its target" or "between ₹60 lakh and ₹1 crore a year". Philip Tetlock and Dan Gardner's <i>Superforecasting</i> (2015) describes a large forecasting tournament in which the most accurate forecasters gave precise probabilities and updated them in small steps as new evidence arrived.</p>
 <ul class="key"><li>Expected value weighs outcomes by probability.</li><li>Test how the answer changes if your estimates are wrong.</li><li>Give numbers or ranges for confidence, and update them.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -269,7 +272,7 @@ export const PART2: Module[] = [
       {
         id: 'c6l3',
         title: 'Explain your reasoning',
-        mins: 7,
+        mins: 5,
         html: `
 <p>A good decision is only half the job. Others need to understand and trust it, and to be able to spot where you might be wrong.</p>
 <h3>A structure for explaining a decision</h3>
@@ -281,7 +284,7 @@ export const PART2: Module[] = [
 <li><b>Uncertainty and risks:</b> what you are unsure of and what would change your mind.</li>
 <li><b>How AI was used:</b> what it did and how its output was checked.</li>
 </ol>
-<div class="case"><b>Meera's recommendation</b>"I recommend a 3-month pilot of Vendor B on 20% of motor claims, at ₹15 lakh, rather than a 3-year contract now. Vendor B and improving our own rules scored equally (3.45 of 5); the pilot tells us which is better on our real claims. The main uncertainty is false alarms: with fraud at about 1% of claims, a tool that wrongly flags 5% of genuine claims would see only about 15% of its flags confirmed. We will stop if fewer than 1 in 5 flags are confirmed fraud. I used an AI assistant to summarise vendor documents; every figure here was checked against the original documents and regulator data."</div>
+<div class="case"><b>Meera's recommendation</b>"I recommend a 3-month pilot of Vendor B on 20% of motor claims, at ₹15 lakh, rather than a 3-year contract now. Vendor B and improving our own rules scored equally (3.45 of 5); the pilot tells us which is better on our real claims. The main uncertainty is false alarms: with fraud at about 1% of claims, a tool that wrongly flags 5% of genuine claims would see only about 15% of its flags confirmed. We will stop if fewer than 1 in 5 of Vendor B's flags are confirmed fraud. I used an AI assistant to summarise vendor documents; every figure here was checked against the original documents and regulator data."</div>
 <h3>Invite challenge</h3>
 <p>End by asking what others see that you've missed. Good critical thinkers want their reasoning tested; it is the fastest way to find errors before they become expensive.</p>
 <div class="apply"><b>Try it at work</b><ol><li>Pick a decision with at least three options, including improving what you have.</li><li>Build a weighted matrix, setting criteria and weights before scoring.</li><li>Write a six-part explanation and ask one colleague to challenge it.</li></ol></div>
@@ -293,17 +296,17 @@ export const PART2: Module[] = [
           items: [
             ['"A 3-month pilot of Vendor B on 20% of motor claims"', 0, 'What she proposes.'],
             ['"Regulator data and our own records show fraud at about 1% of claims"', 1, 'A sourced fact.'],
-            ['"We will stop if fewer than 1 in 5 flags are confirmed fraud"', 2, 'What would change her mind.'],
+            ['"The main uncertainty is false alarms: a 5% error rate would leave only about 15% of flags confirmed"', 2, 'What could go wrong or is not yet known.'],
             ['"AI summarised vendor documents; every figure was checked against originals"', 3, 'Transparent AI use.'],
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'In a weighted decision matrix, criteria and weights should be set:', o: ['After scoring', 'Before scoring', 'By the vendor', 'Never'], a: 1, w: 'Otherwise you can tune them to a favourite.' },
-      { q: 'Weights 60% and 40%; an option scores 4 and 2. Its weighted score is:', o: ['3.0', '3.2', '2.8', '6.0'], a: 1, w: '4 × 0.6 + 2 × 0.4 = 2.4 + 0.8 = 3.2.' },
+      { q: 'In a weighted decision matrix, criteria and weights should be set:', o: ['After scoring, to fit the results', 'Before any option has been scored', 'By the vendor, who knows the tool best', 'Whenever the totals look wrong'], a: 1, w: 'Otherwise you can tune them to a favourite.' },
+      { q: 'Weights 60% and 40%; an option scores 4 and 2. Its weighted score is:', o: ['3.0', '3.2', '2.8', '6'], a: 1, w: '4 × 0.6 + 2 × 0.4 = 2.4 + 0.8 = 3.2.' },
       { q: 'A 50% chance of ₹40 lakh and a 50% chance of a ₹10 lakh loss has an expected value of:', o: ['₹15 lakh', '₹25 lakh', '₹30 lakh', '₹50 lakh'], a: 0, w: '0.5 × 40 + 0.5 × (−10) = 20 − 5 = ₹15 lakh.' },
-      { q: 'A good decision explanation includes:', o: ['Only the recommendation', 'Recommendation, evidence, reasoning, options, uncertainty and AI use', 'Only the data', 'Only the AI output'], a: 1, w: 'So others can check it.' },
+      { q: 'A good decision explanation includes:', o: ['Only the recommendation, kept brief', 'Recommendation, evidence, options, risks, AI use', 'The data tables and charts, without comment', 'The final AI output, attached in full'], a: 1, w: 'So others can check it.' },
     ],
   },
 ];

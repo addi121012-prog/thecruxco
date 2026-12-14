@@ -10,7 +10,7 @@ export const PART3: Module[] = [
       {
         id: 'g7l1',
         title: 'Hypotheses and ICE prioritisation',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Growth teams run a steady rhythm of experiments. The discipline is in choosing what to test and learning from every result.</p>
 <h3>Write a hypothesis</h3>
@@ -43,7 +43,7 @@ export const PART3: Module[] = [
       {
         id: 'g7l2',
         title: 'A/B tests you can trust',
-        mins: 8,
+        mins: 4,
         html: `
 <p>An A/B test randomly splits users between the current version (A) and a change (B), then compares a metric. Randomisation is what lets you say the change caused the difference.</p>
 <h3>Rules for trustworthy tests</h3>
@@ -71,7 +71,7 @@ export const PART3: Module[] = [
       {
         id: 'g7l3',
         title: 'Growth loops, not just funnels',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A funnel is linear: you put money in at the top, customers come out the bottom, and when you stop spending it stops. A <strong>growth loop</strong> is a system where the output of one cycle feeds the next.</p>
 <h3>Common loops</h3>
@@ -104,9 +104,9 @@ export const PART3: Module[] = [
     ],
     checkpoint: [
       { q: 'In ICE scoring, "C" stands for:', o: ['Cost', 'Confidence', 'Channel', 'Conversion'], a: 1, w: 'Impact, Confidence, Ease.' },
-      { q: 'Why shouldn’t you stop an A/B test as soon as B looks better?', o: ['It is against the rules of the platform', 'Early results are noisy; stopping early inflates false positives', 'Tests must run a year', 'B always loses later'], a: 1, w: 'Decide sample size and duration in advance.' },
-      { q: 'Statistical significance tells you:', o: ['The change is large and important', 'The result is unlikely to be due to random noise alone', 'Revenue will rise', 'The test was easy'], a: 1, w: 'Significance is not size or importance.' },
-      { q: 'What distinguishes a growth loop from a funnel?', o: ['Loops are cheaper to draw', 'A loop’s output feeds its next cycle, so growth compounds', 'Funnels have more stages', 'Loops do not need customers'], a: 1, w: 'Funnels stop when spending stops.' },
+      { q: 'Why shouldn’t you stop an A/B test as soon as B looks better?', o: ['Testing platforms require a minimum test length', 'Early results are noisy, so false positives rise', 'The losing version usually catches up in week two', 'Results only count once each group has 1,000 users'], a: 1, w: 'Decide sample size and duration in advance.' },
+      { q: 'Statistical significance tells you:', o: ['The change is large enough to matter to the business', 'The result is unlikely to be random noise alone', 'Rolling out the change will raise revenue next month', 'There is a 95% chance the new version is truly better'], a: 1, w: 'Significance is not size or importance.' },
+      { q: 'What distinguishes a growth loop from a funnel?', o: ['Loops use paid ads, while funnels rely on organic traffic', 'A loop’s output feeds its next cycle, so it compounds', 'Funnels track five stages while loops track only one', 'Loops need no marketing spend once they are designed'], a: 1, w: 'Funnels stop when spending stops.' },
     ],
   },
   {
@@ -117,7 +117,7 @@ export const PART3: Module[] = [
       {
         id: 'g8l1',
         title: 'Discovery: sell by understanding',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Even product-led companies sell to larger customers through conversations. The best salespeople talk less and ask better questions.</p>
 <h3>SPIN questions</h3>
@@ -146,7 +146,7 @@ export const PART3: Module[] = [
       {
         id: 'g8l2',
         title: 'Pipeline, CRM and AI-assisted outreach',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>A simple pipeline</h3>
 <p>Track every opportunity through clear stages with entry criteria: <b>Lead → Qualified → Demo done → Proposal sent → Negotiation → Won / Lost</b>. For each deal record the value, next step and date. A deal with no next step is not really in the pipeline.</p>
@@ -166,7 +166,7 @@ export const PART3: Module[] = [
 <h3>Rules you must follow in India</h3>
 <ul>
 <li>Under the <b>DPDP Act 2023</b> and DPDP Rules 2025, using someone's personal data for marketing needs their clear, informed consent, which they can withdraw as easily as they gave it. The duties are being phased in, with the core consent and notice rules due by May 2027 at the latest: build for them now, and do not buy or scrape contact lists.</li>
-<li>Promotional SMS and calls are governed by TRAI's rules on unsolicited commercial communication, including registration and do-not-disturb preferences.</li>
+<li>Promotional SMS and calls are governed by TRAI's commercial communication regulations (TCCCPR 2018, tightened in 2025 and 2026): senders register on telecom operators' DLT platforms, use approved headers and templates, and must respect do-not-disturb preferences and recorded consent. WhatsApp falls outside these rules but has its own opt-in policy.</li>
 <li>Mass, generic AI-written emails damage your sender reputation and brand. Fewer, relevant messages win.</li>
 </ul>
 <ul class="key"><li>Stages with entry criteria; every deal has a next step and date.</li><li>Track stage conversion, cycle length, win rate and coverage.</li><li>Use AI for research and drafts, with consent and compliance; never spam.</li></ul>`,
@@ -182,7 +182,7 @@ export const PART3: Module[] = [
       {
         id: 'g8l3',
         title: 'Grow the customers you have',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Acquiring a new customer usually costs far more than keeping or expanding an existing one. For subscription businesses, revenue from current customers is often the biggest growth engine.</p>
 <h3>Net revenue retention (NRR)</h3>
@@ -194,7 +194,7 @@ export const PART3: Module[] = [
 <li><b>Expansion:</b> more seats, higher tiers or add-ons that fit growing needs, such as a team plan when a freelancer hires.</li>
 <li><b>Voice of the customer:</b> regular check-ins and quick follow-up on feedback show you listen.</li>
 </ul>
-<div class="case"><b>Neha, one year on</b>TaxTidy now has 4,200 paying users. CA partnerships bring most new customers at a healthy LTV:CAC, activation sits at 48%, and month-6 retention has risen to 58%. A team plan for agencies lifts NRR above 105%. Neha's next decision: whether to enter a second segment, small e-commerce sellers, using the same playbook.</div>
+<div class="case"><b>Neha, one year on</b>TaxTidy now has 4,200 paying users. CA partnerships bring most new customers at a healthy LTV:CAC, activation sits at 48%, and month-6 retention has risen to 58%. A team plan for agencies lifts NRR from about 80% to 92%. For a low-priced product sold to freelancers, staying above 100% is rare (in SaaS Capital's 2025 survey, even firms with contracts under $12,000 a year had a median of 98%), so she tracks it monthly. Neha's next decision: whether to enter a second segment, small e-commerce sellers, using the same playbook.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Write five SPIN questions for your next customer conversation.</li><li>Review your pipeline: every deal gets a next step and a date, or is closed as lost.</li><li>Calculate NRR for last year's customers and list your three biggest expansion opportunities.</li></ol></div>
 <ul class="key"><li>Keeping and expanding customers is usually cheaper than acquiring new ones.</li><li>NRR above 100% means the existing base grows on its own.</li><li>Onboarding, health signals, expansion paths and listening.</li></ul>`,
         exercise: {
@@ -208,10 +208,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In SPIN selling, an implication question:', o: ['Asks for background facts', 'Explores the consequences of a problem', 'Closes the deal', 'Describes your product'], a: 1, w: 'It makes the cost of the problem clear.' },
-      { q: 'A deal without a next step and date is:', o: ['Fine', 'Not really progressing and should be reviewed', 'Already won', 'Lost'], a: 1, w: 'Every live deal needs a next step.' },
-      { q: 'Before sending promotional SMS in India, a business must consider:', o: ['Only the cost', 'Consent under the DPDP Act and TRAI’s commercial communication rules', 'Nothing', 'Only the emoji choice'], a: 1, w: 'Compliance and trust come first.' },
-      { q: 'Net revenue retention above 100% means:', o: ['You are losing customers', 'Revenue from existing customers is growing even without new sales', 'Prices are falling', 'Churn is zero'], a: 1, w: 'Expansion outweighs churn and downgrades.' },
+      { q: 'In SPIN selling, an implication question:', o: ['Gathers background facts about the buyer', 'Explores the consequences of a problem', 'Asks the buyer to commit to a next step', 'Lets the buyer state the value of a fix'], a: 1, w: 'It makes the cost of the problem clear.' },
+      { q: 'A deal without a next step and date is:', o: ['Fine, as long as the buyer replies to emails', 'Not really progressing and should be reviewed', 'Likely to close if the demo went well', 'Best kept open to keep pipeline coverage high'], a: 1, w: 'Every live deal needs a next step.' },
+      { q: 'Before sending promotional SMS in India, a business must consider:', o: ['Only the cost per message and delivery rates', 'Consent under DPDP and TRAI’s commercial rules', 'Only whether the list vendor says it is legal', 'Only WhatsApp’s policies, which cover all channels'], a: 1, w: 'Compliance and trust come first.' },
+      { q: 'Net revenue retention above 100% means:', o: ['You are gaining more new customers than you lose', 'Existing customers’ revenue grows without new sales', 'No customer churned or downgraded during the year', 'Prices rose faster than inflation for every customer'], a: 1, w: 'Expansion outweighs churn and downgrades.' },
     ],
   },
 ];

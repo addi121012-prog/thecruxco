@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'e4l1',
         title: 'The two pipelines of RAG',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Retrieval-augmented generation (RAG), described in a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research, combines a retriever with a generator: find relevant text, then answer from it. In practice you build two pipelines.</p>
 <h3>1. Indexing (offline, whenever documents change)</h3>
@@ -49,7 +49,7 @@ export const PART2: Module[] = [
       {
         id: 'e4l2',
         title: 'Grounding and citations',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A RAG answer is only trustworthy if it sticks to the sources and shows them.</p>
 <h3>Instructions that ground the model</h3>
@@ -76,14 +76,15 @@ export const PART2: Module[] = [
       {
         id: 'e4l3',
         title: 'Measuring and fixing retrieval',
-        mins: 8,
+        mins: 5,
         html: `
 <p>When a RAG answer is wrong, first ask: did retrieval find the right passage? If not, no prompt will fix it.</p>
 <h3>Measure retrieval separately</h3>
 <p>Build a small test set: 50 to 200 real questions, each labelled with the chunk(s) that contain the answer. Then measure:</p>
 <ul>
-<li><b>Recall@k:</b> the share of questions where a correct chunk appears in the top k results. If recall@5 is 60%, four in ten questions never had a chance.</li>
-<li><b>MRR (mean reciprocal rank):</b> how high the first correct chunk ranks. Score 1 if it is first, ½ if second, ⅓ if third, and average over all questions. (<b>Precision@k</b> is different: the share of the top k results that are relevant.)</li>
+<li><b>Recall@k:</b> for one question, the share of its relevant chunks that appear in the top k results; then average over all questions. When each question has exactly one correct chunk (the simple case used in this course), this equals the share of questions with the correct chunk in the top k, also called <b>hit rate@k</b>. If recall@5 is 60%, four in ten questions never had a chance.</li>
+<li><b>MRR (mean reciprocal rank):</b> how high the first correct chunk ranks. Score 1 if it is first, ½ if second, ⅓ if third, 0 if it is not retrieved at all (within your cut-off), and average over all questions.</li>
+<li><b>Precision@k</b> is different: the share of the top k results that are relevant. With one correct chunk per question, precision@5 can be at most 20%, so watch recall and MRR instead.</li>
 </ul>
 <h3>Diagnose by layer</h3>
 <table class="tbl"><thead><tr><th>Symptom</th><th>Likely layer</th><th>Typical fix</th></tr></thead><tbody>
@@ -91,24 +92,24 @@ export const PART2: Module[] = [
 <tr><td>Right chunk retrieved but ranked low</td><td>Ranking</td><td>Add a reranker; tune k</td></tr>
 <tr><td>Right chunk in context, answer still wrong</td><td>Generation</td><td>Clearer instructions, examples, a stronger model</td></tr>
 <tr><td>Outdated answers</td><td>Index freshness</td><td>Re-index on document change; filter by effective date</td></tr></tbody></table>
-<div class="case"><b>Vikram</b>PolicyPal's recall@5 is 64% on 120 test questions. Section-based chunking takes it to 78%, hybrid search to 86%, and a reranker to 93%. Answer accuracy rises with it, without touching the model or the prompt.</div>
+<div class="case"><b>Vikram</b>In this illustrative example, PolicyPal's recall@5 is 64% on 100 test questions, each with one labelled answer chunk. Section-based chunking takes it to 78%, hybrid search to 86%, and a reranker to 93%. Answer accuracy rises with it, without touching the model or the prompt.</div>
 <div class="apply"><b>Try it at work</b><ol><li>Label 30 questions with the chunk that answers each, and measure recall@5.</li><li>Build the query pipeline with source tags and require citations.</li><li>Add a check in code that every cited source was actually provided.</li></ol></div>
 <ul class="key"><li>Test retrieval on its own with labelled questions.</li><li>Recall@k tells you whether the answer was even reachable.</li><li>Fix the right layer: chunking, ranking, generation or freshness.</li></ul>`,
         exercise: {
           type: 'choice',
           prompt: 'Diagnose the pipeline.',
           questions: [
-            { q: 'For 40 of 100 test questions, the chunk with the answer is not in the top 5 results. Recall@5 is:', o: ['40%', '60%', '95%', 'Cannot tell'], a: 1, w: '60 of 100 questions had a correct chunk in the top 5.' },
+            { q: 'Each of 100 test questions has one labelled answer chunk. For 40 of them, that chunk is not in the top 5 results. Recall@5 is:', o: ['40%', '60%', '95%', 'Cannot tell'], a: 1, w: '60 of 100 questions had a correct chunk in the top 5.' },
             { q: 'The correct chunk is in the context, but the model still answers wrongly. Which layer should you work on?', o: ['Chunking', 'Embedding model', 'Generation: instructions, examples or model choice', 'The vector index'], a: 2, w: 'Retrieval did its job; the problem is in how the model uses the context.' },
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'Where should access control be enforced in a RAG system?', o: ['In the system prompt only', 'In retrieval, so restricted chunks never reach the prompt', 'In the UI colours', 'In the embedding model'], a: 1, w: 'What is never retrieved cannot leak.' },
-      { q: 'What does recall@5 measure?', o: ['Answer length', 'The share of questions where a correct chunk is in the top 5 results', 'The cost per question', 'How many users return'], a: 1, w: 'Whether the answer was even reachable.' },
-      { q: 'A cited source ID that was not in the provided context suggests:', o: ['A correct answer', 'A likely fabricated citation that should be flagged', 'A slow database', 'Correct grounding'], a: 1, w: 'Verify citations in code.' },
-      { q: 'Answers quote an old policy version. The most likely fix is:', o: ['A bigger model', 'Re-index on document changes and filter by effective date', 'Higher temperature', 'Fewer chunks'], a: 1, w: 'Freshness is an indexing problem.' },
+      { q: 'Where should access control be enforced in a RAG system?', o: ['In the system prompt, as a firm rule to the model', 'In an output filter that scans every answer for names', 'In retrieval filters, before chunks reach the prompt', 'In the embedding model, fine-tuned for each customer'], a: 2, w: 'What is never retrieved cannot leak.' },
+      { q: 'Each test question has one labelled correct chunk. What does recall@5 measure?', o: ['The share of the top 5 results that are relevant', 'The average rank of the first correct chunk', 'Share of questions with the chunk in the top 5', 'The share of answers that cite at least 5 sources'], a: 2, w: 'Whether the answer was even reachable.' },
+      { q: 'A cited source ID that was not in the provided context suggests:', o: ['The reranker dropped it, so the answer is fine', 'A stale index that needs a rebuild only', 'A likely fabricated citation, to be flagged', 'The model used its training data correctly'], a: 2, w: 'Verify citations in code.' },
+      { q: 'Answers quote an old policy version. The most likely fix is:', o: ['Switch to a larger, more recent model for answers', 'Add a reranker over the top 30 retrieved results', 'Tell the model to prefer the latest wording it sees', 'Re-index on change; filter by effective date'], a: 3, w: 'Freshness is an indexing problem.' },
     ],
   },
   {
@@ -119,7 +120,7 @@ export const PART2: Module[] = [
       {
         id: 'e5l1',
         title: 'Tool calling in code',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Tool calling (also called function calling) lets the model ask your code to do something: look up a claim, check a hospital network, create a ticket. You describe each tool with a name, a description and a JSON schema for its inputs. The model decides when to call it; <b>your code</b> runs it.</p>
 <pre><code>tools = [{
@@ -159,7 +160,7 @@ export const PART2: Module[] = [
       {
         id: 'e5l2',
         title: 'The agent loop, and when not to use it',
-        mins: 8,
+        mins: 5,
         html: `
 <p>An <strong>agent</strong> is the tool round trip in a loop: the model keeps calling tools and reading results until it decides the task is done.</p>
 <pre><code># Sketch with the Anthropic SDK; helpers such as run_tool_safely are yours to write.
@@ -168,8 +169,10 @@ def run_agent(client, user, question, MAX_STEPS=8):
     for step in range(MAX_STEPS):                             # always cap the loop
         reply = client.messages.create(model=MODEL_NAME, max_tokens=2048,
                                        system=SYSTEM, tools=tools, messages=messages)
-        if reply.stop_reason != "tool_use":
+        if reply.stop_reason == "end_turn":
             return "".join(b.text for b in reply.content if b.type == "text")   # finished
+        if reply.stop_reason != "tool_use":   # e.g. max_tokens or refusal: not a finished answer
+            break
         messages.append({"role": "assistant", "content": reply.content})        # once per turn
         results = []
         for block in reply.content:
@@ -178,7 +181,7 @@ def run_agent(client, user, question, MAX_STEPS=8):
                 results.append({"type": "tool_result", "tool_use_id": block.id, "content": output})
         messages.append({"role": "user", "content": results})          # all results in one message
     return "Sorry, I couldn't finish that. An agent will follow up."</code></pre>
-<p>Two details trip people up: send the model's whole turn back once, then return <em>every</em> tool result together in the next message, each matched to its call's id.</p>
+<p>Details that trip people up: send the model's whole turn back once, then return <em>every</em> tool result together in the next message, each matched to its call's id, with the results first in that message. If a tool fails, return the error text with <code>"is_error": True</code> so the model can recover, and count retries. Any stop reason other than a finished turn or a tool request (hitting <code>max_tokens</code>, a refusal) should go to the fallback, not be shown as an answer. This is a prototype: production adds timeouts, logging of every step, per-user limits and approval for risky tools (Module 8).</p>
 <h3>Workflows before agents</h3>
 <p>Anthropic's guide <i>Building Effective Agents</i> (December 2024) recommends finding the simplest solution that works and adding agentic complexity only when needed. It describes workflow patterns where <b>your code</b> controls the path:</p>
 <table class="tbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody>
@@ -204,14 +207,14 @@ def run_agent(client, user, question, MAX_STEPS=8):
       {
         id: 'e5l3',
         title: 'MCP: plugging tools in once',
-        mins: 7,
+        mins: 5,
         html: `
 <p>The <strong>Model Context Protocol (MCP)</strong> is an open standard, introduced by Anthropic in November 2024, for connecting AI applications to tools and data. Instead of writing custom integrations for every app and every model, you build an <b>MCP server</b> once, and any MCP-capable client (Claude, ChatGPT, Copilot, IDEs and others) can use it. In December 2025 MCP was donated to the Agentic AI Foundation under the Linux Foundation.</p>
 <h3>The pieces</h3>
 <ul>
 <li><b>MCP server:</b> your program that exposes <b>tools</b> (actions), <b>resources</b> (data to read) and <b>prompts</b> (templates).</li>
 <li><b>MCP client:</b> lives inside the AI application and connects to servers.</li>
-<li><b>Transport:</b> local (standard input/output) or remote (over HTTP).</li>
+<li><b>Transport:</b> local (standard input/output, stdio) or remote (Streamable HTTP). Remote servers should use the authorisation flow the specification defines (based on OAuth 2.1), not a shared secret pasted into a prompt.</li>
 </ul>
 <pre><code># A tiny MCP server using the official Python SDK, version 2
 # (in v1 this class was FastMCP, imported from mcp.server.fastmcp)
@@ -241,10 +244,10 @@ if __name__ == "__main__":
       },
     ],
     checkpoint: [
-      { q: 'In tool calling, who executes the tool?', o: ['The model provider', 'Your application code', 'The user', 'The vector database'], a: 1, w: 'The model only requests; your code runs and checks.' },
-      { q: 'Why cap the number of steps in an agent loop?', o: ['Models need rest', 'To prevent runaway loops, cost and latency', 'It is required by MCP', 'To improve embeddings'], a: 1, w: 'Always bound loops and provide a fallback.' },
-      { q: 'Which is a workflow pattern rather than an agent?', o: ['An open-ended research task', 'Routing each message to one of several fixed handlers', 'A self-directed browser assistant', 'A coding agent fixing failing tests'], a: 1, w: 'In workflows, code controls the path.' },
-      { q: 'What does an MCP server expose?', o: ['Only embeddings', 'Tools, resources and prompts', 'Model weights', 'API keys'], a: 1, w: 'Actions, data and templates for AI clients.' },
+      { q: 'In tool calling, who executes the tool?', o: ['The model provider’s servers', 'The model, inside its reply', 'Your application code', 'The user’s browser'], a: 2, w: 'The model only requests; your code runs and checks.' },
+      { q: 'Why cap the number of steps in an agent loop?', o: ['The API rejects more than eight tool calls', 'To bound runaway loops, cost and delay', 'The MCP specification requires a step cap', 'Each step lowers the model’s accuracy'], a: 1, w: 'Always bound loops and provide a fallback.' },
+      { q: 'Which is a workflow pattern rather than an agent?', o: ['Routing each message to one of several fixed handlers', 'An assistant researching a topic across many sites', 'A coding assistant that fixes failing tests itself', 'A browser assistant that decides its next click'], a: 0, w: 'In workflows, code controls the path.' },
+      { q: 'What does an MCP server expose?', o: ['Models, weights and tokenizers', 'Keys, quotas and billing data', 'Embeddings, indexes and chunks', 'Tools, resources and prompts'], a: 3, w: 'Actions, data and templates for AI clients.' },
     ],
   },
   {
@@ -255,7 +258,7 @@ if __name__ == "__main__":
       {
         id: 'e6l1',
         title: 'Build a golden test set',
-        mins: 8,
+        mins: 4,
         html: `
 <p>"It looked good when I tried it" is not evaluation. Every serious AI feature needs a test set you run on every change: new prompt, new model, new retrieval settings.</p>
 <h3>What goes in it</h3>
@@ -287,7 +290,7 @@ if __name__ == "__main__":
       {
         id: 'e6l2',
         title: 'LLM-as-judge, carefully',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Using a model to grade outputs (<strong>LLM-as-judge</strong>) scales evaluation far beyond what people can read. It is useful, and it has known biases you must manage.</p>
 <h3>Making judges reliable</h3>
@@ -298,7 +301,7 @@ if __name__ == "__main__":
 <li><b>Calibrate against humans:</b> have people grade a sample and check the judge agrees with them most of the time before trusting it.</li>
 </ul>
 <h3>Known biases</h3>
-<p>Research on LLM judges (for example Zheng and colleagues' 2023 "Judging LLM-as-a-Judge" study) found issues such as <b>position bias</b> (preferring the first of two answers), <b>verbosity bias</b> (preferring longer answers) and <b>self-preference</b> (favouring outputs similar to their own). Mitigate by swapping answer order, scoring against a rubric rather than comparing styles, and using a different model as the judge where you can.</p>
+<p>Research on LLM judges (for example Zheng and colleagues' 2023 "Judging LLM-as-a-Judge" study) found issues such as <b>position bias</b> (favouring an answer because of where it appears, often the first of two), <b>verbosity bias</b> (preferring longer answers) and <b>self-enhancement</b> or self-preference bias (favouring answers the judge model itself produced). Mitigate by swapping answer order, scoring against a rubric rather than comparing styles, and using a different model as the judge where you can.</p>
 <div class="note"><b>Humans stay in the loop</b>Review a sample of real conversations every week. Judges and metrics tell you what you measured; people notice what you forgot to measure.</div>
 <ul class="key"><li>Narrow rubrics, one criterion at a time, with sources provided.</li><li>Calibrate the judge against human grades.</li><li>Watch for position, verbosity and self-preference bias.</li></ul>`,
         exercise: {
@@ -313,7 +316,7 @@ if __name__ == "__main__":
       {
         id: 'e6l3',
         title: 'Evaluating in production',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Offline tests tell you whether a change is safe to ship. Production tells you whether it actually works for users.</p>
 <h3>Signals to collect</h3>
@@ -345,10 +348,10 @@ if __name__ == "__main__":
       },
     ],
     checkpoint: [
-      { q: 'When should the golden test set be run?', o: ['Once, at launch', 'On every prompt, model or retrieval change', 'Only when users complain', 'Yearly'], a: 1, w: 'It catches regressions before users do.' },
-      { q: 'What should happen to a failure found in production?', o: ['Ignore it', 'Add it as a new test case', 'Delete the logs', 'Raise temperature'], a: 1, w: 'Each bug becomes a test so it cannot quietly return.' },
-      { q: 'Position bias in an LLM judge means:', o: ['Preferring longer answers', 'Preferring whichever answer appears first', 'Preferring its own outputs', 'Ignoring rubrics'], a: 1, w: 'Swap the order to control for it.' },
-      { q: 'Shadow mode means:', o: ['Running a new version alongside the old without showing users, to compare', 'Turning off logging', 'Hiding the UI', 'Running at night only'], a: 0, w: 'Safe comparison on real traffic.' },
+      { q: 'When should the golden test set be run?', o: ['Once before launch, then only after incidents', 'Monthly, on a sample of live conversations', 'On every prompt, model or retrieval change', 'Only when the provider releases a new model'], a: 2, w: 'It catches regressions before users do.' },
+      { q: 'What should happen to a failure found in production?', o: ['Patch the prompt and close the ticket', 'Add it to the golden set as a new test case', 'Raise it with the provider as a model bug', 'Add a line to the system prompt about it'], a: 1, w: 'Each bug becomes a test so it cannot quietly return.' },
+      { q: 'Position bias in an LLM judge means:', o: ['Preferring the longer of two answers given', 'Scoring answers higher later in a long batch', 'Favouring answers that its own model wrote', 'Favouring an answer for where it appears'], a: 3, w: 'Swap the order to control for it.' },
+      { q: 'Shadow mode means:', o: ['Testing the new version offline on the golden test set', 'Sending 10% of real users to the new version first', 'Running a new version on live traffic, unseen by users', 'Running the new version with request logging switched off'], a: 2, w: 'Safe comparison on real traffic.' },
     ],
   },
 ];

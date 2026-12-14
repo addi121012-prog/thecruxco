@@ -10,7 +10,7 @@ export const PART3: Module[] = [
       {
         id: 'a7l1',
         title: 'What never goes into a chatbot',
-        mins: 8,
+        mins: 5,
         html: `
 <p>The fastest way to turn a productivity win into a career problem is to paste the wrong thing into an AI tool. The rules are simple once you know where your text goes.</p>
 <h3>Where your prompt goes</h3>
@@ -48,11 +48,11 @@ export const PART3: Module[] = [
       {
         id: 'a7l2',
         title: 'The rules in India: data protection, deepfakes and governance',
-        mins: 8,
+        mins: 5,
         html: `
 <p>You do not need to be a lawyer, but you do need to know which rules your AI use touches. Here is the picture in India, as of late 2026.</p>
 <h3>The Digital Personal Data Protection Act, 2023 (DPDP Act)</h3>
-<p>India's main privacy law covers digital personal data: any information about an identifiable person. Its rules were notified in November 2025 and apply in phases. The core duties for organisations, such as clear notices, security safeguards, breach reporting and data-retention limits, take full effect 18 months after notification, on 13 May 2027. Penalties can reach ₹250 crore for failing to protect data. Key ideas for AI use:</p>
+<p>India's main privacy law covers digital personal data: any information about an identifiable person. Its rules were notified in November 2025 and apply in phases. The core duties for organisations, such as clear notices, security safeguards, breach reporting and data-retention limits, take full effect 18 months after notification, on 13 May 2027. MeitY floated shortening some deadlines in early 2026, but no change had been notified by December 2026, so check before relying on these dates. Penalties can reach ₹250 crore for failing to take reasonable security safeguards. Key ideas for AI use:</p>
 <ul>
 <li><b>Purpose:</b> personal data collected for one purpose (settling a claim) should not be reused for unrelated purposes without a valid basis.</li>
 <li><b>Consent and notice:</b> people should know what their data is used for.</li>
@@ -77,7 +77,7 @@ export const PART3: Module[] = [
       {
         id: 'a7l3',
         title: 'Bias, copyright and your company’s AI policy',
-        mins: 8,
+        mins: 5,
         html: `
 <h3>Bias</h3>
 <p>AI learns from data, and data reflects the past, including its unfairness. The best-known case: Amazon built an experimental hiring model that learned from ten years of mostly male CVs and began marking down CVs that mentioned "women's"; the company scrapped it, as Reuters reported in 2018. Generative models can also stereotype: ask for "a picture of a doctor" or "a CEO" and see who appears.</p>
@@ -89,7 +89,7 @@ export const PART3: Module[] = [
 <li><b>Who owns AI output:</b> the law is unsettled in many countries. For important work, a meaningful human contribution protects you and your company.</li>
 </ul>
 <h3>Your company's AI policy</h3>
-<p>Most mid-size and large companies now have an AI policy. If yours does not, these are the questions it should answer, and the ones to ask your manager:</p>
+<p>Many companies now have an AI policy. If yours does not, these are the questions it should answer, and the ones to ask your manager:</p>
 <ol>
 <li>Which AI tools are approved, and on which plan?</li>
 <li>Which types of data may go into each tool?</li>
@@ -111,10 +111,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'You want AI help drafting a reply about a specific customer’s claim, using a personal chatbot account. The safest approach is:', o: ['Paste the full customer record', 'Anonymise the details, then add the real specifics yourself', 'Paste only the Aadhaar number', 'Use a friend’s account instead'], a: 1, w: 'The AI rarely needs real personal data to produce a useful draft.' },
-      { q: 'Under India’s DPDP Act, who is responsible when personal data leaks through a tool the company uses?', o: ['Only the AI vendor', 'The company that holds the data (the data fiduciary)', 'Nobody', 'The customer'], a: 1, w: 'The organisation that decides how data is used stays accountable, including for its vendors.' },
-      { q: 'What do the February 2026 amendments to India’s IT Rules focus on?', o: ['Banning all AI tools', 'Labelling and acting on synthetically generated (AI-made) media', 'Taxing AI companies', 'Licensing prompt engineers'], a: 1, w: 'They define synthetic media and require platforms to label it and act on unlawful content.' },
-      { q: 'Where should you be most careful about AI bias?', o: ['Choosing a font', 'Decisions about people, such as hiring, lending and claims', 'Summarising your own notes', 'Translating a menu'], a: 1, w: 'Bias does the most harm when it shapes decisions about people’s lives.' },
+      { q: 'You want AI help drafting a reply about a specific customer’s claim, using a personal chatbot account. The safest approach is:', o: ['Paste the full record; the chat is private to your account', 'Anonymise the details, then add the specifics yourself', 'Paste it, then delete the chat from your history afterwards', 'Log in with a colleague’s company account to use the business plan'], a: 1, w: 'The AI rarely needs real personal data to produce a useful draft.' },
+      { q: 'Under India’s DPDP Act, who is responsible when personal data leaks through a tool the company uses?', o: ['Only the AI vendor, because the leak happened in its tool', 'The company that holds the data (the data fiduciary)', 'Only the employee who pasted the data into the tool', 'The customer, because they accepted the privacy notice'], a: 1, w: 'The organisation that decides how data is used stays accountable, including for its vendors.' },
+      { q: 'What do the February 2026 amendments to India’s IT Rules focus on?', o: ['Banning AI image and video tools in India', 'Labelling AI-made media and faster takedowns', 'Taxing AI companies that operate in India', 'Licensing companies that build AI models'], a: 1, w: 'They define synthetic media and require platforms to label it and act on unlawful content.' },
+      { q: 'Where should you be most careful about AI bias?', o: ['Translating product brochures into regional languages', 'Decisions about people, such as hiring and lending', 'Summarising your own meeting notes into action items', 'Generating chart colours and fonts for a presentation'], a: 1, w: 'Bias does the most harm when it shapes decisions about people’s lives.' },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const PART3: Module[] = [
       {
         id: 'a8l1',
         title: 'What AI can and cannot do (today)',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Two mistakes are equally expensive: believing AI can do everything, and assuming it can do nothing useful. The honest middle is where good decisions get made.</p>
 <table class="tbl"><thead><tr><th>Strong today</th><th>Weak or unreliable today</th></tr></thead><tbody>
@@ -155,7 +155,7 @@ export const PART3: Module[] = [
       {
         id: 'a8l2',
         title: 'Judging AI products and vendor claims',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Your company will be pitched AI products every month. You do not need to be technical to ask the questions that separate real value from a good demo.</p>
 <h3>Ten questions for any AI vendor</h3>
@@ -198,7 +198,7 @@ export const PART3: Module[] = [
       {
         id: 'a8l3',
         title: 'Does it pay for itself? Measuring AI’s return',
-        mins: 8,
+        mins: 5,
         html: `
 <p>"It feels faster" will not get budget approved. A simple, honest return-on-investment (ROI) estimate will, and it also tells you when a tool is not worth it.</p>
 <h3>The simple ROI model</h3>
@@ -222,15 +222,15 @@ export const PART3: Module[] = [
         exercise: {
           type: 'calc',
           id: 'roi',
-          prompt: 'Kavya’s numbers for AI-drafted complaint replies are filled in. Change them to match a task in your own job, and watch which numbers decide whether it pays off.',
+          prompt: 'Kavya’s numbers for AI-drafted complaint replies are filled in. Fold any setup or training cost into the monthly tool cost per person. Change them to match a task in your own job, and watch which numbers decide whether it pays off.',
         },
       },
     ],
     checkpoint: [
-      { q: 'Which is AI most reliable at today?', o: ['Predicting which employee will resign', 'Summarising a long document you supply', 'Guaranteeing a figure is correct without a source', 'Taking accountability for a decision'], a: 1, w: 'Summarising supplied text is a core strength. The others are weak spots.' },
-      { q: 'A vendor says "our AI is 98% accurate". The best response is:', o: ['Sign the contract', 'Ask what was measured, on which data, and run a pilot on your own cases', 'Ask for 99%', 'Ignore AI vendors'], a: 1, w: 'An accuracy number means nothing without the test behind it.' },
-      { q: 'When estimating time saved by an AI tool, what is most often left out?', o: ['The licence cost', 'Time spent checking and fixing AI output', 'The number of people', 'The tool’s name'], a: 1, w: 'Checking time is real work and must be subtracted.' },
-      { q: 'Why record a baseline before a pilot?', o: ['Vendors require it', 'So you can compare real time and quality before and after, instead of guessing', 'To slow the project down', 'It is a legal requirement'], a: 1, w: 'Without a baseline, any improvement is a guess.' },
+      { q: 'Which is AI most reliable at today?', o: ['Predicting which employee will resign next quarter', 'Summarising a long document you supply', 'Confirming a figure is correct without a source', 'Totalling a 2,000-row table in its head'], a: 1, w: 'Summarising supplied text is a core strength. The others are weak spots.' },
+      { q: 'A vendor says "our AI is 98% accurate". The best response is:', o: ['Sign quickly, since 98% is above most benchmarks', 'Ask what was measured and pilot it on your own cases', 'Ask them to guarantee 99% accuracy in the contract', 'Compare it with the accuracy other vendors quote'], a: 1, w: 'An accuracy number means nothing without the test behind it.' },
+      { q: 'When estimating time saved by an AI tool, what is most often left out?', o: ['The licence cost per user per month', 'Time spent checking and fixing AI output', 'How many people on the team will use it', 'The number of working weeks in a month'], a: 1, w: 'Checking time is real work and must be subtracted.' },
+      { q: 'Why record a baseline before a pilot?', o: ['Vendors require one before they agree to a pilot', 'So you can compare time and quality before and after', 'The DPDP Act requires a baseline before any AI tool is used', 'It fixes the price the vendor can charge after the pilot'], a: 1, w: 'Without a baseline, any improvement is a guess.' },
     ],
   },
 ];

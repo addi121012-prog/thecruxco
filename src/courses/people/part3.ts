@@ -10,7 +10,7 @@ export const PART3: Module[] = [
       {
         id: 'p7l1',
         title: 'Why someone is underperforming',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Before you act on poor performance, find the cause. The fix for someone who does not know how is completely different from the fix for someone who does not care, and very different again from someone dealing with a crisis at home.</p>
 <h3>A diagnostic checklist</h3>
@@ -39,7 +39,7 @@ export const PART3: Module[] = [
       {
         id: 'p7l2',
         title: 'Running the difficult conversation',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Most managers delay difficult conversations, hoping things improve. They rarely do. The longer you wait, the bigger the problem and the more surprised the person will be.</p>
 <h3>Prepare</h3>
@@ -76,7 +76,7 @@ export const PART3: Module[] = [
       {
         id: 'p7l3',
         title: 'Improvement plans and fair reviews',
-        mins: 7,
+        mins: 5,
         html: `
 <h3>Performance improvement plans (PIPs)</h3>
 <p>If coaching and clear conversations have not worked, many companies use a formal improvement plan. Done well, it is a genuine, documented chance to improve, not paperwork before an exit.</p>
@@ -87,7 +87,7 @@ export const PART3: Module[] = [
 <li><b>Regular reviews</b> with written notes.</li>
 <li><b>Clear consequences,</b> stated honestly and in line with company policy.</li>
 </ul>
-<p>Always involve HR before starting a formal plan. In India, no law requires a PIP, but the process that must be followed comes from company policy, the person's appointment letter (which usually sets the notice period) and labour law. The four labour codes have applied since 21 November 2025, and staff classed as "workers" have extra protections against dismissal. Never decide an exit on your own; HR and, where needed, legal advice come first.</p>
+<p>Always involve HR before starting a formal plan. In India, no law requires a PIP, but the process that must be followed comes from company policy, the person's appointment letter (which usually sets the notice period) and labour law. The four labour codes have applied since 21 November 2025. Under the Industrial Relations Code, staff classed as "workers" (broadly, everyone except managerial or administrative staff and supervisors earning over ₹18,000 a month) have extra protections, such as notice and compensation if retrenched. Dismissal for misconduct also needs a fair process: the specific charge in writing and a real chance to respond. Never decide an exit on your own; HR and, where needed, legal advice come first.</p>
 <h3>Fair performance reviews</h3>
 <p>Reviews feel unfair when they are based on memory and impressions. Common biases to guard against:</p>
 <table class="tbl"><thead><tr><th>Bias</th><th>What happens</th><th>Fix</th></tr></thead><tbody>
@@ -112,10 +112,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Before addressing poor performance, a manager should first:', o: ['Start a formal improvement plan', 'Diagnose the cause: expectations, skills, obstacles, fit, circumstances or motivation', 'Tell HR to handle it', 'Reduce their pay'], a: 1, w: 'The right fix depends on the cause.' },
-      { q: 'How should a difficult conversation start?', o: ['With long small talk', 'By getting to the point with a specific issue', 'In a group setting', 'By chat message'], a: 1, w: 'Clear and early, in private.' },
+      { q: 'Before addressing poor performance, a manager should first:', o: ['Start a formal improvement plan with HR so the issue is on record', 'Diagnose the cause, such as skills, clarity or obstacles', 'Give a written warning so it is on record', 'Set tighter targets to raise the urgency'], a: 1, w: 'The right fix depends on the cause.' },
+      { q: 'How should a difficult conversation start?', o: ['With some friendly small talk to put them at ease first', 'By getting to the point with a specific issue', 'By hinting at concerns and letting them raise it', 'With a chat message so they can prepare'], a: 1, w: 'Clear and early, in private.' },
       { q: 'Rating someone mainly on the last month of the year is:', o: ['Halo bias', 'Recency bias', 'Similarity bias', 'Fair practice'], a: 1, w: 'Use notes from the whole period.' },
-      { q: 'If an employee is surprised by a poor annual rating, this usually means:', o: ['They were not paying attention', 'Feedback was not given clearly during the year', 'The rating is wrong', 'HR made an error'], a: 1, w: 'Good managers give feedback as things happen.' },
+      { q: 'If an employee is surprised by a poor annual rating, this usually means:', o: ['They did not read their goals carefully', 'Feedback was not given clearly during the year', 'The rating scale is badly designed', 'Their self-review was too generous'], a: 1, w: 'Good managers give feedback as things happen.' },
     ],
   },
   {
@@ -126,11 +126,11 @@ export const PART3: Module[] = [
       {
         id: 'p8l1',
         title: 'Hiring: structured beats gut feel',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Every hire shapes your team for years. Yet many interviews are casual chats that test how likeable the candidate is, not whether they can do the job.</p>
 <h3>What the research says</h3>
-<p>Large reviews of decades of hiring research, from Frank Schmidt and John Hunter's influential 1998 analysis to an updated review by Paul Sackett and colleagues in 2022, consistently find that <strong>structured interviews</strong> predict job performance much better than unstructured ones. In the 2022 review, structured interviews came out as the strongest single predictor studied.</p>
+<p>Large reviews of decades of hiring research, from Frank Schmidt and John Hunter's influential 1998 analysis to an updated review by Paul Sackett and colleagues in 2022, consistently find that <strong>structured interviews</strong> predict job performance much better than unstructured ones. In the 2022 review, structured interviews ranked first among the methods re-examined, although it also found that most methods predict less well than older estimates suggested. No method is perfect, which is why structure matters.</p>
 <h3>What "structured" means</h3>
 <ol>
 <li><b>Define the job first:</b> the three to five skills or behaviours that matter most.</li>
@@ -163,7 +163,7 @@ export const PART3: Module[] = [
       {
         id: 'p8l2',
         title: 'Onboarding: the first 30 days',
-        mins: 6,
+        mins: 4,
         html: `
 <p>A great hire can still fail with a poor start. Onboarding is not the HR induction; it is how quickly a new person understands the work, the people and what success looks like.</p>
 <h3>Before day one</h3>
@@ -196,7 +196,7 @@ export const PART3: Module[] = [
       {
         id: 'p8l3',
         title: 'Managing up and growing as a leader',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Your relationship with your own manager shapes your team's resources, visibility and freedom. Managing up is not flattery; it is making it easy for your manager to support you and your team.</p>
 <h3>Five habits of managing up</h3>
@@ -229,10 +229,10 @@ export const PART3: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which hiring method predicts job performance best, according to the research reviews?', o: ['Unstructured chats', 'Structured interviews with job-linked questions and scoring', 'Brainteasers', 'Reading the CV only'], a: 1, w: 'Structure makes interviews far more predictive and fairer.' },
-      { q: 'Which interview question is appropriate?', o: ['"Do you plan to have children soon?"', '"Tell me about a time you handled a customer who was about to leave."', '"What is your religion?"', '"Are you married?"'], a: 1, w: 'Ask about job-relevant behaviour only.' },
-      { q: 'What is the most important thing to have ready before a new joiner’s first day?', o: ['A welcome cake', 'Working laptop, logins and a buddy', 'Their annual targets', 'A team outing'], a: 1, w: 'Without access and someone to ask, the first week is wasted.' },
-      { q: 'When you disagree with your manager’s non-ethical decision, you should:', o: ['Undermine it with your team', 'Raise it privately with evidence, then commit publicly once decided', 'Ignore it', 'Complain to peers'], a: 1, w: 'Disagree privately, commit publicly.' },
+      { q: 'Which hiring method predicts job performance best, according to the research reviews?', o: ['Unstructured interviews led by your most experienced hiring managers', 'Structured interviews with job-linked questions and scoring', 'Brainteasers that test quick problem-solving', 'Screening CVs carefully for top colleges and well-known companies'], a: 1, w: 'Structure makes interviews far more predictive and fairer.' },
+      { q: 'Which interview question is appropriate?', o: ['"Do you plan to have children in the next few years?"', '"Tell me about a time you kept a customer who was about to leave."', '"Which religion do you follow, and do you fast often?"', '"Are you married, or are you planning to get married in the next year or so?"'], a: 1, w: 'Ask about job-relevant behaviour only.' },
+      { q: 'What is the most important thing to have ready before a new joiner’s first day?', o: ['Their full annual targets', 'Working laptop, logins and a buddy', 'A welcome kit and team lunch', 'A day of HR induction slides'], a: 1, w: 'Without access and someone to ask, the first week is wasted.' },
+      { q: 'When you disagree with your manager’s non-ethical decision, you should:', o: ['Accept it silently to avoid looking difficult', 'Raise it privately with evidence, then commit to it', 'Tell your team you disagree with it, but that you will comply anyway', 'Escalate to your manager’s manager at once'], a: 1, w: 'Disagree privately, commit publicly.' },
     ],
   },
 ];

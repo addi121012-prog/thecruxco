@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 's4l1',
         title: 'Five ways to handle conflict',
-        mins: 7,
+        mins: 4,
         html: `
 <p>The Thomas-Kilmann model, developed by Kenneth Thomas and Ralph Kilmann in the 1970s, maps conflict styles on two dimensions: how much you push for your own concerns (assertiveness) and how much you consider the other person's (cooperativeness).</p>
 <table class="tbl"><thead><tr><th>Style</th><th>What it looks like</th><th>When it fits</th></tr></thead><tbody>
@@ -38,7 +38,7 @@ export const PART2: Module[] = [
       {
         id: 's4l2',
         title: 'Making difficult conversations safe',
-        mins: 8,
+        mins: 4,
         html: `
 <p>The authors of <i>Crucial Conversations</i> (Kerry Patterson, Joseph Grenny, Ron McMillan and Al Switzler, first published 2002) define a crucial conversation as one where stakes are high, opinions differ and emotions run strong. Their central advice: when people feel unsafe, they go to silence or to aggression, so restore safety before pushing content.</p>
 <h3>Signs safety is at risk</h3>
@@ -71,7 +71,7 @@ export const PART2: Module[] = [
       {
         id: 's4l3',
         title: 'Taking feedback well',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Douglas Stone and Sheila Heen's <i>Thanks for the Feedback</i> (2014) argues that receiving feedback is a skill, and that we tend to reject feedback for three kinds of reason:</p>
 <table class="tbl"><thead><tr><th>Trigger</th><th>What we think</th><th>A better move</th></tr></thead><tbody>
@@ -97,10 +97,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In the Thomas-Kilmann model, collaborating means:', o: ['Each side gives something up', 'Working together for a solution that fully meets both sides’ needs', 'Giving the other side what they want', 'Avoiding the issue'], a: 1, w: 'High assertiveness and high cooperativeness.' },
-      { q: 'In Crucial Conversations, when people feel unsafe they tend to:', o: ['Agree quickly', 'Move to silence or verbal aggression', 'Take notes', 'Ask for data'], a: 1, w: 'Restore safety before pushing content.' },
+      { q: 'In the Thomas-Kilmann model, collaborating means:', o: ['Each side gives up something so you reach a quick, fair middle ground', 'Working together for a solution that fully meets both sides’ needs', 'Giving the other side what they want to keep goodwill', 'Postponing the issue until emotions cool'], a: 1, w: 'High assertiveness and high cooperativeness.' },
+      { q: 'In Crucial Conversations, when people feel unsafe they tend to:', o: ['Ask for more data to slow things down', 'Move to silence or verbal aggression', 'Agree quickly to end the conversation', 'Escalate to a manager'], a: 1, w: 'Restore safety before pushing content.' },
       { q: '"I don’t mean your work was poor; I do mean the numbers need checking" is an example of:', o: ['Avoiding', 'Contrasting', 'Competing', 'Accommodating'], a: 1, w: 'It clears up a likely misunderstanding.' },
-      { q: 'Rejecting feedback because of who gave it is a:', o: ['Truth trigger', 'Relationship trigger', 'Identity trigger', 'Time trigger'], a: 1, w: 'Separate the message from the messenger.' },
+      { q: 'Rejecting feedback because of who gave it is a:', o: ['Truth trigger', 'Relationship trigger', 'Identity trigger', 'Appreciation–coaching mix-up'], a: 1, w: 'Separate the message from the messenger.' },
     ],
   },
   {
@@ -111,7 +111,7 @@ export const PART2: Module[] = [
       {
         id: 's5l1',
         title: 'Interests, options and your BATNA',
-        mins: 8,
+        mins: 4,
         html: `
 <p><i>Getting to Yes</i> by Roger Fisher and William Ury of the Harvard Negotiation Project (1981) set out "principled negotiation". Its core ideas still anchor most negotiation training.</p>
 <ol>
@@ -139,7 +139,7 @@ export const PART2: Module[] = [
       {
         id: 's5l2',
         title: 'Tactical empathy and calibrated questions',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Chris Voss's <i>Never Split the Difference</i> (2016), drawing on his FBI hostage-negotiation career, adds practical tools for the conversation itself:</p>
 <table class="tbl"><thead><tr><th>Tool</th><th>What it is</th><th>Example</th></tr></thead><tbody>
@@ -166,14 +166,14 @@ export const PART2: Module[] = [
       {
         id: 's5l3',
         title: 'Negotiating a job offer in India',
-        mins: 8,
+        mins: 6,
         html: `
 <h3>Understand the offer</h3>
 <p>Indian offers are often quoted as <b>CTC</b> (cost to company), which can include much more than take-home pay:</p>
 <table class="tbl"><thead><tr><th>Component</th><th>Note</th></tr></thead><tbody>
-<tr><td>Fixed pay</td><td>Basic, HRA and allowances: the part you reliably receive. Monthly take-home is lower: your own PF contribution (usually 12% of basic), professional tax and income tax (TDS) come out of it</td></tr>
+<tr><td>Fixed pay</td><td>Basic, HRA and allowances: the part you reliably receive. Monthly take-home is lower: your own PF contribution (12% of PF wages, broadly basic plus DA; many employers cap it at the statutory wage ceiling, ₹25,000 a month since September 2026, so ₹3,000), professional tax (only in states that levy it, such as Maharashtra and Karnataka; not Delhi or Haryana) and income tax deducted at source (TDS)</td></tr>
 <tr><td>Variable pay / bonus</td><td>Depends on performance; ask how much was actually paid out last year</td></tr>
-<tr><td>Employer PF and gratuity</td><td>Real benefits, but not monthly cash. Gratuity is paid only after five years' service (one year for fixed-term contracts under the labour codes in force since November 2025)</td></tr>
+<tr><td>Employer PF and gratuity</td><td>Real benefits, but not monthly cash. Gratuity generally needs five years' continuous service (not on death or disablement, and one year for fixed-term employees under the labour codes in force since 21 November 2025). The codes also count allowances above half of total pay as wages for benefits such as gratuity, which can change how CTC is split: ask for the full break-up</td></tr>
 <tr><td>Joining bonus</td><td>One-time; often has a clawback if you leave within a year</td></tr>
 <tr><td>Stock options (ESOPs)</td><td>Check vesting schedule and how much they might realistically be worth</td></tr>
 <tr><td>Notice period</td><td>Not pay, but part of the deal: Indian notice periods commonly run 30 to 90 days. Agree a realistic joining date, and ask whether the new employer will buy out part of your notice</td></tr></tbody></table>
@@ -200,10 +200,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'BATNA stands for:', o: ['Best Agreement To Negotiate After', 'Best Alternative To a Negotiated Agreement', 'Basic Annual Total Net Amount', 'Bargaining And Talking Notes Approach'], a: 1, w: 'Your walk-away option.' },
-      { q: 'Focusing on interests rather than positions means:', o: ['Ignoring what people ask for', 'Exploring why each side wants what it asks for', 'Always compromising', 'Avoiding numbers'], a: 1, w: 'Interests open up more options.' },
-      { q: '"What would it take to reach ₹16 lakh?" is a:', o: ['Mirror', 'Calibrated question', 'Position', 'Threat'], a: 1, w: 'Open "what" questions invite problem-solving.' },
-      { q: 'When comparing Indian job offers, focus first on:', o: ['Headline CTC', 'Fixed pay and the realistic value of variable and other components', 'Job title only', 'Office location'], a: 1, w: 'CTC can include items that are not monthly cash.' },
+      { q: 'BATNA stands for:', o: ['Best Available Terms in a New Agreement', 'Best Alternative To a Negotiated Agreement', 'Bargaining Approach To Negotiating Anchors', 'Baseline Agreement That Neither Abandons'], a: 1, w: 'Your walk-away option.' },
+      { q: 'Focusing on interests rather than positions means:', o: ['Splitting the difference between both sides’ opening demands', 'Exploring why each side wants what it asks for', 'Leaving numbers until all other terms are agreed', 'Asking for more than you need so you have room to move'], a: 1, w: 'Interests open up more options.' },
+      { q: '"What would it take to reach ₹16 lakh?" is a:', o: ['Mirror', 'Calibrated question', 'Statement of position', 'Veiled threat'], a: 1, w: 'Open "what" questions invite problem-solving.' },
+      { q: 'When comparing Indian job offers, focus first on:', o: ['Headline CTC, since it includes every benefit', 'Fixed pay and the realistic value of variable and other components', 'Job title and level, since pay follows later', 'The joining bonus, since it is paid upfront in cash'], a: 1, w: 'CTC can include items that are not monthly cash.' },
     ],
   },
   {
@@ -214,12 +214,12 @@ export const PART2: Module[] = [
       {
         id: 's6l1',
         title: 'Prioritising a crowded week',
-        mins: 7,
+        mins: 4,
         html: `
-<p>When everything feels urgent, the important work slips. The <strong>Eisenhower matrix</strong>, popularised by Stephen Covey in <i>The 7 Habits of Highly Effective People</i> (1989), separates urgency from importance:</p>
+<p>When everything feels urgent, the important work slips. The <strong>Eisenhower matrix</strong>, named after a 1954 remark by US President Dwight Eisenhower (who credited it to an unnamed college president) and popularised as the "time management matrix" in Stephen Covey's <i>The 7 Habits of Highly Effective People</i> (1989), separates urgency from importance. The action labels below are a common modern simplification:</p>
 <table class="tbl"><thead><tr><th></th><th>Urgent</th><th>Not urgent</th></tr></thead><tbody>
 <tr><td><b>Important</b></td><td><b>Do now:</b> client deadline today, a real crisis</td><td><b>Schedule:</b> skill-building, planning, relationships. Where careers are made</td></tr>
-<tr><td><b>Not important</b></td><td><b>Delegate or minimise:</b> many interruptions, some meetings</td><td><b>Drop:</b> busywork, endless scrolling</td></tr></tbody></table>
+<tr><td><b>Not important</b></td><td><b>Delegate, batch or minimise:</b> many interruptions, some meetings</td><td><b>Drop:</b> busywork, endless scrolling</td></tr></tbody></table>
 <h3>A weekly routine</h3>
 <ol>
 <li>Every Monday (or Friday afternoon), list your top three outcomes for the week.</li>
@@ -245,7 +245,7 @@ export const PART2: Module[] = [
       {
         id: 's6l2',
         title: 'Protect focus and say no well',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Deep work</h3>
 <p>Cal Newport's <i>Deep Work</i> (2016) argues that the ability to focus without distraction on demanding tasks is increasingly rare and valuable. Constant switching between messages and real work leaves your attention split; research on "attention residue" by Sophie Leroy suggests part of your mind stays on the previous task after you switch.</p>
@@ -273,7 +273,7 @@ export const PART2: Module[] = [
       {
         id: 's6l3',
         title: 'Visibility and your professional brand',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Promotions depend on the people deciding knowing what you have done and what you are capable of. Good work that nobody sees rarely counts.</p>
 <h3>Visibility inside the company</h3>
@@ -303,10 +303,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In the Eisenhower matrix, important but not urgent work should be:', o: ['Dropped', 'Scheduled and protected', 'Delegated always', 'Done only in emergencies'], a: 1, w: 'Careers are built here.' },
-      { q: 'What is attention residue?', o: ['Leftover meeting snacks', 'Part of your attention staying on the previous task after you switch', 'A type of report', 'Email backlog'], a: 1, w: 'Switching has a hidden cost.' },
-      { q: 'Your manager adds a task when you are already full. A good response is:', o: ['Silently work all weekend', '"Happy to. Which of my current tasks should I move to make room?"', 'Refuse outright', 'Accept and miss other deadlines'], a: 1, w: 'Make the trade-off a shared decision.' },
-      { q: 'Which habit builds healthy visibility?', o: ['Taking credit for team work', 'Short regular updates with results and credit to others', 'Speaking in every meeting regardless of value', 'Avoiding other teams'], a: 1, w: 'Visible, generous and concrete.' },
+      { q: 'In the Eisenhower matrix, important but not urgent work should be:', o: ['Done only once urgent tasks are cleared', 'Scheduled and protected', 'Delegated to someone with more time', 'Dropped unless your manager asks for it'], a: 1, w: 'Careers are built here.' },
+      { q: 'What is attention residue?', o: ['Mental tiredness that builds up steadily over a long day of back-to-back meetings', 'Part of your attention staying on the previous task after you switch', 'Unread messages and alerts that pile up while you are in a long focus block', 'Background noise that breaks concentration'], a: 1, w: 'Switching has a hidden cost.' },
+      { q: 'Your manager adds a task when you are already full. A good response is:', o: ['Accept it and work late all week to fit everything in', '"Happy to. Which of my current tasks should I move to make room?"', '"I\'m already full, so I can\'t take this on."', 'Accept it, then quietly let a lower-priority deadline slip without telling anyone'], a: 1, w: 'Make the trade-off a shared decision.' },
+      { q: 'Which habit builds healthy visibility?', o: ['Copying senior leaders on every small win', 'Short regular updates with results and credit to others', 'Speaking in every meeting, whatever the topic, so you are seen', 'Waiting for the annual review to list your achievements'], a: 1, w: 'Visible, generous and concrete.' },
     ],
   },
 ];

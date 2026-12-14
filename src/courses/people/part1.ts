@@ -10,7 +10,7 @@ export const PART1: Module[] = [
       {
         id: 'p1l1',
         title: 'Your job is now the team’s results',
-        mins: 7,
+        mins: 5,
         html: `
 <p>You were promoted because you were good at the work. That is exactly the trap. The habits that made you a star individual contributor, doing it yourself, doing it fast, doing it your way, are the habits that make new managers struggle.</p>
 <h3>The definition that changes everything</h3>
@@ -21,7 +21,7 @@ export const PART1: Module[] = [
 <tr><td><b>People</b></td><td>Are the right people in the right roles, growing and motivated?</td><td>Coaching, feedback, hiring, moving someone to work that suits them</td></tr>
 <tr><td><b>Process</b></td><td>Does the team work together smoothly?</td><td>Clear handovers, sensible meetings, a shared tracker</td></tr></tbody></table>
 <h3>Why it matters so much</h3>
-<p>Gallup's research finds that managers account for about 70% of the variance in team engagement, and engagement is linked to productivity, retention and quality. Put simply: the same company, the same pay, the same policies, and the team's experience still swings mostly on its manager.</p>
+<p>Gallup's research finds that managers account for at least 70% of the variance in team engagement, and engagement is linked to productivity, retention and quality. Put simply: the same company, the same pay, the same policies, and the team's experience still swings mostly on its manager.</p>
 <div class="case"><b>Running case: Rohan</b>Throughout this course you will follow Rohan, just promoted to lead a 7-person customer success team at a Hyderabad software company (a made-up company, built from real situations). Two of his team were his peers last week. One, Suresh, is 52 and has been there longer than anyone. Rohan's first instinct is to take the hardest customer accounts himself. By the end of the course he will run the team very differently.</div>
 <ul class="key"><li>A manager's output is the team's output.</li><li>Three levers: purpose, people, process.</li><li>Managers drive most of the difference in how engaged a team is.</li></ul>`,
         exercise: {
@@ -41,7 +41,7 @@ export const PART1: Module[] = [
       {
         id: 'p1l2',
         title: 'Stop doing, start multiplying',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Most new managers keep doing their old job and add the new one on top. They work late, become the bottleneck, and their team stops growing because the manager quietly takes the interesting work.</p>
 <h3>Leverage</h3>
@@ -67,7 +67,7 @@ export const PART1: Module[] = [
       {
         id: 'p1l3',
         title: 'Your first 90 days, former peers and older colleagues',
-        mins: 8,
+        mins: 5,
         html: `
 <h3>The first 90 days</h3>
 <ol>
@@ -104,10 +104,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'According to Andy Grove, a manager’s output is:', o: ['The manager’s own completed tasks', 'The output of their team and the teams they influence', 'The number of meetings they run', 'Their performance rating'], a: 1, w: 'Your results are now the team’s results.' },
-      { q: 'Which is the highest-leverage use of a manager’s hour?', o: ['Personally closing one ticket', 'Teaching two team members how to handle a common problem', 'Reading every email in the team inbox', 'Redoing a report silently'], a: 1, w: 'Teaching improves many future tasks, not just one.' },
-      { q: 'What should a new manager mostly do in the first two weeks?', o: ['Reorganise the team', 'Listen: one-on-ones with everyone', 'Set new targets without discussion', 'Change tools'], a: 1, w: 'Listening first builds trust and reveals the real problems.' },
-      { q: 'A former peer now reports to you. The best opening is to:', o: ['Pretend nothing changed', 'Name the change openly and ask what would make it work', 'Avoid them for a few weeks', 'Remind them who is boss'], a: 1, w: 'Naming the change protects the relationship and sets fair expectations.' },
+      { q: 'According to Andy Grove, a manager’s output is:', o: ['Their own completed tasks plus their reviews of others’ work', 'The output of their team and the teams they influence', 'The work they personally deliver to the biggest clients', 'Their own performance rating at the end of each year'], a: 1, w: 'Your results are now the team’s results.' },
+      { q: 'Which is the highest-leverage use of a manager’s hour?', o: ['Personally closing the hardest open ticket for a key client', 'Teaching two team members how to handle a common problem', 'Reading every email in the team inbox to spot issues early', 'Quietly redoing a report so it meets your own standard'], a: 1, w: 'Teaching improves many future tasks, not just one.' },
+      { q: 'What should a new manager mostly do in the first two weeks?', o: ['Announce a new team structure', 'Listen: one-on-ones with everyone', 'Set new targets for the quarter on day one', 'Switch the team to better tools'], a: 1, w: 'Listening first builds trust and reveals the real problems.' },
+      { q: 'A former peer now reports to you. The best opening is to:', o: ['Carry on exactly as before and let the change sink in quietly', 'Name the change openly and ask what would make it work', 'Make it clear that you now make the final decisions', 'Keep some distance for a few weeks to reset the relationship'], a: 1, w: 'Naming the change protects the relationship and sets fair expectations.' },
     ],
   },
   {
@@ -118,9 +118,9 @@ export const PART1: Module[] = [
       {
         id: 'p2l1',
         title: 'The meeting that belongs to them',
-        mins: 7,
+        mins: 4,
         html: `
-<p>If you do only one management practice well, make it the one-on-one. It is where you hear problems early, coach, give feedback and learn what motivates each person. Grove called it one of the highest-leverage activities a manager has: an hour of your time can improve weeks of someone's work.</p>
+<p>If you do only one management practice well, make it the one-on-one. It is where you hear problems early, coach, give feedback and learn what motivates each person. Grove called it one of the highest-leverage activities a manager has: in his estimate, about ninety minutes of your time can raise the quality of two weeks of someone's work.</p>
 <h3>The basics</h3>
 <ul>
 <li><b>Frequency:</b> weekly or every two weeks, 30 to 45 minutes. Newer or struggling team members need more; experienced ones can go fortnightly.</li>
@@ -152,7 +152,7 @@ export const PART1: Module[] = [
       {
         id: 'p2l2',
         title: 'Questions that get real answers',
-        mins: 7,
+        mins: 5,
         html: `
 <p>"How are things?" "Fine." Every manager has had that one-on-one. The fix is better questions. Specific, open questions get specific, honest answers.</p>
 <h3>Questions that work</h3>
@@ -186,11 +186,11 @@ export const PART1: Module[] = [
       {
         id: 'p2l3',
         title: 'Coaching and career conversations',
-        mins: 7,
+        mins: 5,
         html: `
 <p>Coaching means helping someone find and improve their own answer, instead of handing them yours. It takes slightly longer today and saves a great deal of time later.</p>
 <h3>The GROW model</h3>
-<p>Developed by Sir John Whitmore and colleagues in the 1980s, GROW is the most widely used coaching structure:</p>
+<p>Developed in the UK in the late 1980s by Graham Alexander, Alan Fine and Sir John Whitmore, and popularised by Whitmore's <i>Coaching for Performance</i> (1992), GROW is one of the most widely used coaching structures:</p>
 <ol>
 <li><b>Goal:</b> "What do you want to achieve?"</li>
 <li><b>Reality:</b> "What is happening now? What have you tried?"</li>
@@ -225,7 +225,7 @@ export const PART1: Module[] = [
       { q: 'Whose agenda comes first in a one-on-one?', o: ['The manager’s', 'The team member’s', 'HR’s', 'The client’s'], a: 1, w: 'It is their meeting. Your topics come after theirs.' },
       { q: 'What should NOT take up most of a one-on-one?', o: ['Career growth', 'Feedback', 'Routine task status updates', 'Blockers'], a: 2, w: 'Status belongs in a tracker or stand-up.' },
       { q: 'In the GROW model, "What have you tried so far?" belongs to:', o: ['Goal', 'Reality', 'Options', 'Will'], a: 1, w: 'It explores the current situation.' },
-      { q: 'When is "tell" (just giving the answer) the right approach?', o: ['Always, it is fastest', 'In emergencies or compliance issues with one right answer', 'With your most experienced people', 'Never'], a: 1, w: 'When there is no time and only one right answer, telling is right.' },
+      { q: 'When is "tell" (just giving the answer) the right approach?', o: ['Whenever it saves time compared with coaching', 'In emergencies or compliance issues with one right answer', 'With experienced people, who need less discussion and context', 'Never, because coaching always builds more skill'], a: 1, w: 'When there is no time and only one right answer, telling is right.' },
     ],
   },
   {
@@ -236,7 +236,7 @@ export const PART1: Module[] = [
       {
         id: 'p3l1',
         title: 'Feedback people can act on: SBI',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Most feedback fails for one of two reasons: it is too vague to act on ("be more proactive") or too personal to hear ("you are careless"). The <strong>SBI model</strong>, developed by the Center for Creative Leadership, fixes both.</p>
 <table class="tbl"><thead><tr><th>Step</th><th>What to say</th><th>Example</th></tr></thead><tbody>
@@ -269,7 +269,7 @@ export const PART1: Module[] = [
       {
         id: 'p3l2',
         title: 'Radical Candor: care and challenge together',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Kim Scott, who managed teams at Google and Apple, wrote <i>Radical Candor</i> (2017) around one idea: good feedback comes from caring personally <em>and</em> challenging directly at the same time. Drop either one and feedback goes wrong.</p>
 <table class="tbl"><thead><tr><th></th><th>Challenges directly</th><th>Does not challenge</th></tr></thead><tbody>
@@ -299,7 +299,7 @@ export const PART1: Module[] = [
       {
         id: 'p3l3',
         title: 'Receiving feedback, including from your team',
-        mins: 6,
+        mins: 5,
         html: `
 <p>You cannot ask your team for honesty if you get defensive when they give it. How you react to feedback the first time decides whether you ever get it again.</p>
 <h3>When someone gives you feedback</h3>
@@ -332,9 +332,9 @@ export const PART1: Module[] = [
     ],
     checkpoint: [
       { q: 'What does SBI stand for?', o: ['Speak, Be clear, Improve', 'Situation, Behaviour, Impact', 'Strength, Barrier, Idea', 'Summary, Background, Instruction'], a: 1, w: 'Situation, behaviour, impact: then ask for their view.' },
-      { q: 'Which is feedback about behaviour rather than character?', o: ['"You are lazy."', '"You missed three of the last four deadlines."', '"You have a bad attitude."', '"You are not a leader."'], a: 1, w: 'A specific, observable fact the person can change.' },
+      { q: 'Which is feedback about behaviour rather than character?', o: ['"You are not careful enough with your deadlines."', '"You missed three of the last four deadlines."', '"You have a casual attitude to deadlines."', '"You are unreliable when it comes to deadlines."'], a: 1, w: 'A specific, observable fact the person can change.' },
       { q: 'In Radical Candor, a manager who stays silent about problems to avoid upsetting people shows:', o: ['Radical Candor', 'Ruinous Empathy', 'Obnoxious Aggression', 'Manipulative Insincerity'], a: 1, w: 'Kind intentions, but the person is denied the chance to improve.' },
-      { q: 'Your team member gives you blunt feedback. What should you do first?', o: ['Explain why they are wrong', 'Listen, ask for an example, and thank them', 'Change the topic', 'Give them feedback back'], a: 1, w: 'Your reaction decides whether you get honest feedback again.' },
+      { q: 'Your team member gives you blunt feedback. What should you do first?', o: ['Explain the context they were missing when they formed that view', 'Listen, ask for an example, and thank them', 'Promise to change it straight away', 'Thank them and move to the next topic'], a: 1, w: 'Your reaction decides whether you get honest feedback again.' },
     ],
   },
 ];

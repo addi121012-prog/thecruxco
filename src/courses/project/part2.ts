@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'j4l1',
         title: 'Activities and dependencies',
-        mins: 7,
+        mins: 4,
         html: `
 <p>To build a schedule, break work packages into activities, then work out which must happen before which.</p>
 <h3>Types of dependency</h3>
@@ -42,7 +42,7 @@ export const PART2: Module[] = [
       {
         id: 'j4l2',
         title: 'The critical path',
-        mins: 8,
+        mins: 4,
         html: `
 <p>The <strong>critical path</strong> is the longest chain of dependent activities from start to finish. It sets the shortest possible project duration. Any delay to a critical activity delays the whole project.</p>
 <h3>A small example</h3>
@@ -77,7 +77,7 @@ export const PART2: Module[] = [
       {
         id: 'j4l3',
         title: 'Estimating honestly',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Most schedules are late before they start, because the estimates assumed everything would go right. Psychologists Daniel Kahneman and Amos Tversky called this the <strong>planning fallacy</strong>: people underestimate how long their own tasks will take, even when they know similar tasks ran late before.</p>
 <h3>Techniques that help</h3>
@@ -97,15 +97,15 @@ export const PART2: Module[] = [
           prompt: 'Estimate it.',
           questions: [
             { q: 'Training preparation: optimistic 2 weeks, most likely 3, pessimistic 10. What is the PERT estimate?', o: ['3 weeks', '4 weeks', '5 weeks', '10 weeks'], a: 1, w: '(2 + 12 + 10) ÷ 6 = 4 weeks.' },
-            { q: 'A sponsor asks for "one exact date" for a task with a lot of uncertainty. Best answer?', o: ['Give the optimistic date to please them', 'Give a range with the most likely date and what drives the uncertainty', 'Refuse to estimate', 'Double everything silently'], a: 1, w: 'A range is more honest, and explaining the drivers helps them plan.' },
+            { q: 'A sponsor asks for "one exact date" for a task with a lot of uncertainty. Best answer?', o: ['Give the optimistic date to please them, and recover any slip later', 'Give a range with the most likely date and what drives the uncertainty', 'Refuse to estimate until all of the uncertainty has been removed from the task', 'Double every estimate silently so that the single date is always safe'], a: 1, w: 'A range is more honest, and explaining the drivers helps them plan.' },
           ],
         },
       },
     ],
     checkpoint: [
       { q: 'The most common dependency type is:', o: ['Start-to-finish', 'Finish-to-start', 'Finish-to-finish', 'Start-to-start'], a: 1, w: 'B starts after A finishes.' },
-      { q: 'The critical path is:', o: ['The most expensive activities', 'The longest chain of dependent activities, which sets the shortest project duration', 'The list of risks', 'Activities with the most people'], a: 1, w: 'Delay on it delays the whole project.' },
-      { q: 'Speeding up an activity that has float (not on the critical path):', o: ['Shortens the project', 'Usually does not shorten the project', 'Always adds risk', 'Changes the budget'], a: 1, w: 'Only critical activities control the end date.' },
+      { q: 'The critical path is:', o: ['The activities with the highest cost, which need the closest budget control and approval', 'The longest chain of dependent activities; it sets the shortest possible duration', 'The list of top risks that the sponsor reviews each month', 'The activities with the most people assigned to them'], a: 1, w: 'Delay on it delays the whole project.' },
+      { q: 'Speeding up an activity that has float (not on the critical path):', o: ['Shortens the project by the same amount', 'Usually does not shorten the project, as the critical path is unchanged', 'Always adds risk to the critical activities', 'Reduces the float of the critical path'], a: 1, w: 'Only critical activities control the end date.' },
       { q: 'O = 3, M = 6, P = 15 days. PERT estimate?', o: ['6 days', '7 days', '8 days', '15 days'], a: 1, w: '(3 + 24 + 15) ÷ 6 = 7.' },
     ],
   },
@@ -117,7 +117,7 @@ export const PART2: Module[] = [
       {
         id: 'j5l1',
         title: 'Estimating cost and building the budget',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A budget is built from the WBS upwards: estimate each work package, add them up, then add reserves for uncertainty.</p>
 <h3>What to include</h3>
@@ -126,12 +126,12 @@ export const PART2: Module[] = [
 <li><b>Materials and licences:</b> software, hardware, devices.</li>
 <li><b>Vendors and services:</b> implementation partner, data migration, training venues.</li>
 <li><b>Travel and logistics:</b> visiting 12 branches adds up.</li>
-<li><b>Taxes:</b> GST on services and purchases, if your organisation cannot claim it back.</li>
+<li><b>Taxes:</b> GST on services and purchases, if your organisation cannot claim it back. (A diagnostics lab whose services are GST-exempt generally cannot claim input tax credit, so GST is a real cost.)</li>
 </ul>
 <h3>Two kinds of reserve</h3>
 <table class="tbl"><thead><tr><th>Reserve</th><th>For</th><th>Controlled by</th></tr></thead><tbody>
-<tr><td><b>Contingency reserve</b></td><td>Known risks ("data may need extra cleaning")</td><td>Project manager, within the approved budget</td></tr>
-<tr><td><b>Management reserve</b></td><td>Unknown surprises</td><td>Sponsor or management, outside the PM's baseline</td></tr></tbody></table>
+<tr><td><b>Contingency reserve</b></td><td>Known risks ("data may need extra cleaning")</td><td>Usually the project manager; it sits inside the cost baseline</td></tr>
+<tr><td><b>Management reserve</b></td><td>Unknown surprises</td><td>Sponsor or management; part of the total budget but outside the cost baseline</td></tr></tbody></table>
 <h3>The cost baseline</h3>
 <p>Spread the budget across time according to the schedule. This time-phased plan, often drawn as an S-curve, is your <b>baseline</b>: what you planned to spend by each date. You cannot tell whether you are on track without one.</p>
 <ul class="key"><li>Build cost bottom-up from the WBS.</li><li>Include people, licences, vendors, travel and taxes.</li><li>Separate contingency (known risks) from management reserve (unknowns); set a time-phased baseline.</li></ul>`,
@@ -141,7 +141,7 @@ export const PART2: Module[] = [
           buckets: ['Contingency reserve', 'Management reserve'],
           items: [
             ['Extra data-cleaning effort, because the risk register shows branch data quality is poor', 0, 'A known, identified risk.'],
-            ['Funds for a completely unforeseen event, such as a sudden change in tax rules', 1, 'An unknown unknown.'],
+            ['Funds for problems nobody has identified, kept for genuine surprises', 1, 'An unknown unknown.'],
             ['Extra trainer days if the pilot shows staff need more help', 0, 'An identified risk with a planned response.'],
           ],
         },
@@ -149,7 +149,7 @@ export const PART2: Module[] = [
       {
         id: 'j5l2',
         title: 'Earned value: the honest progress report',
-        mins: 8,
+        mins: 5,
         html: `
 <p>"We've spent 55% of the budget and we're halfway through the timeline" tells you nothing about whether the project is healthy. You need to know how much <em>work</em> has actually been done. That is what <strong>earned value management (EVM)</strong> measures.</p>
 <h3>Three numbers</h3>
@@ -176,7 +176,7 @@ export const PART2: Module[] = [
       {
         id: 'j5l3',
         title: 'Acting on the numbers',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Numbers are only useful if they lead to decisions. When EVM or any tracking shows trouble, work through the options with the sponsor rather than hoping it recovers.</p>
 <table class="tbl"><thead><tr><th>Situation</th><th>Options</th></tr></thead><tbody>
@@ -192,17 +192,17 @@ export const PART2: Module[] = [
           type: 'choice',
           prompt: 'Read the numbers.',
           questions: [
-            { q: 'SPI = 1.1, CPI = 0.85. The project is:', o: ['Behind schedule and under budget', 'Ahead of schedule and over budget', 'On track on both', 'Behind and over'], a: 1, w: 'SPI above 1 means ahead; CPI below 1 means over budget.' },
-            { q: 'Budget ₹50 lakh, CPI 0.8. If the trend continues, final cost is about:', o: ['₹40 lakh', '₹50 lakh', '₹62.5 lakh', '₹80 lakh'], a: 2, w: '₹50 lakh ÷ 0.8 = ₹62.5 lakh.' },
+            { q: 'SPI = 1.1, CPI = 0.85. The project is:', o: ['Behind schedule and under budget', 'Ahead of schedule and over budget', 'On track on both schedule and cost', 'Behind schedule and over budget'], a: 1, w: 'SPI above 1 means ahead; CPI below 1 means over budget.' },
+            { q: 'Budget ₹50 lakh, CPI 0.8. If the trend continues, final cost is about:', o: ['₹40 lakh', '₹50 lakh', '₹62.5 lakh', '₹78.1 lakh'], a: 2, w: '₹50 lakh ÷ 0.8 = ₹62.5 lakh.' },
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'What is earned value (EV)?', o: ['Money spent so far', 'The budgeted value of the work actually completed', 'Profit from the project', 'Planned spend to date'], a: 1, w: 'EV = % complete × total budget.' },
-      { q: 'CPI below 1 means:', o: ['Ahead of schedule', 'Over budget for the work done', 'Under budget', 'Behind schedule'], a: 1, w: 'You are getting less than ₹1 of work for each ₹1 spent.' },
-      { q: 'A reserve for known, identified risks is the:', o: ['Management reserve', 'Contingency reserve', 'Baseline', 'Float'], a: 1, w: 'Management reserve covers unknowns.' },
-      { q: 'If the original plan is no longer realistic, the right move is to:', o: ['Quietly edit the plan', 'Bring options to the sponsor and re-baseline openly with the reason recorded', 'Stop reporting', 'Blame the team'], a: 1, w: 'Open re-baselining keeps trust and history.' },
+      { q: 'What is earned value (EV)?', o: ['Money spent so far on the work, including all invoices', 'The budgeted value of the work actually completed', 'The profit the project will earn once benefits arrive', 'The planned spend to date, from the cost baseline'], a: 1, w: 'EV = % complete × total budget.' },
+      { q: 'CPI below 1 means:', o: ['Ahead of schedule for the work planned', 'Over budget for the work done', 'Under budget for the work done so far', 'Behind schedule against the baseline'], a: 1, w: 'You are getting less than ₹1 of work for each ₹1 spent.' },
+      { q: 'A reserve for known, identified risks is the:', o: ['Management reserve', 'Contingency reserve', 'Performance measurement baseline', 'Total float'], a: 1, w: 'Management reserve covers unknowns.' },
+      { q: 'If the original plan is no longer realistic, the right move is to:', o: ['Quietly edit the plan so the reports match reality again', 'Bring options to the sponsor and re-baseline openly, recording why', 'Keep reporting against the old plan until the project recovers', 'Ask the team to work overtime and weekends until the original dates are met'], a: 1, w: 'Open re-baselining keeps trust and history.' },
     ],
   },
   {
@@ -213,7 +213,7 @@ export const PART2: Module[] = [
       {
         id: 'j6l1',
         title: 'The risk register',
-        mins: 8,
+        mins: 4,
         html: `
 <p>A <strong>risk</strong> is an uncertain event that, if it happens, affects your objectives. Risk management means spotting these early and deciding what to do while there is still time.</p>
 <h3>Write risks properly</h3>
@@ -246,7 +246,7 @@ export const PART2: Module[] = [
       {
         id: 'j6l2',
         title: 'Risk responses, and risks versus issues',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Responses to threats</h3>
 <table class="tbl"><thead><tr><th>Response</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
@@ -277,7 +277,7 @@ export const PART2: Module[] = [
       {
         id: 'j6l3',
         title: 'Quality: build it in, then test it',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Quality is meeting the requirements and being fit for use. The cheapest quality is built in early; the most expensive is found by customers after go-live.</p>
 <h3>Quality planning and control</h3>
@@ -285,7 +285,7 @@ export const PART2: Module[] = [
 <tr><td><b>Focus</b></td><td>The process: are we working in a way that produces quality?</td><td>The output: does this deliverable meet the standard?</td></tr>
 <tr><td><b>Example</b></td><td>Checklists, peer reviews, a standard migration procedure</td><td>Testing, reconciling migrated totals, user acceptance tests</td></tr></tbody></table>
 <h3>Acceptance criteria and sign-off</h3>
-<p>For each major deliverable, agree in advance how it will be accepted: "Migration is accepted when patient counts and outstanding balances for each branch match the old system to the rupee, signed off by the branch accountant." Clear criteria prevent endless "almost done".</p>
+<p>For each major deliverable, agree in advance how it will be accepted: "Migration is accepted when patient counts and outstanding balances for each branch match the old system to the rupee, checked and signed by the branch accountant, with the COO giving final approval." Clear criteria prevent endless "almost done".</p>
 <h3>User acceptance testing (UAT)</h3>
 <p>Before go-live, real users test real scenarios: a walk-in patient, a corporate client bill, a refund, a day-end report. They find what specifications missed. Plan time to fix what they find; UAT that discovers problems with no time left to fix them is just theatre.</p>
 <div class="apply"><b>Try it at work</b><ol><li>Write your top five risks as cause → risk → effect and score them.</li><li>Choose a response and an owner for the top three.</li><li>Write acceptance criteria for your most important deliverable and agree who signs it off.</li></ol></div>
@@ -304,10 +304,10 @@ export const PART2: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which is a well-written risk?', o: ['"Data issues"', '"Because data sits in three old systems, migration may take longer, delaying go-live for later branches"', '"Vendor"', '"Problems might happen"'], a: 1, w: 'Cause, risk and effect make it manageable.' },
-      { q: 'A contract clause that makes the vendor pay for delays is an example of:', o: ['Avoiding', 'Mitigating', 'Transferring', 'Accepting'], a: 2, w: 'It shifts the financial impact.' },
-      { q: 'What is the difference between a risk and an issue?', o: ['None', 'A risk might happen; an issue is happening now', 'Issues are always small', 'Risks only concern money'], a: 1, w: 'When a risk occurs, it becomes an issue.' },
-      { q: 'User acceptance testing should:', o: ['Be skipped if the vendor tested', 'Use real users and real scenarios, with time planned to fix findings', 'Happen after go-live', 'Only check screen colours'], a: 1, w: 'Users find what specifications miss.' },
+      { q: 'Which is a well-written risk?', o: ['"Data issues"', '"Because data sits in three old systems, migration may take longer, delaying go-live for later branches"', '"Vendor"', '"Migration problems: data quality, vendor delays, staff availability, network outages and anything else that might go wrong later"'], a: 1, w: 'Cause, risk and effect make it manageable.' },
+      { q: 'A contract clause that makes the vendor pay for delays is an example of:', o: ['Avoidance', 'Mitigation', 'Transfer', 'Acceptance'], a: 2, w: 'It shifts the financial impact.' },
+      { q: 'What is the difference between a risk and an issue?', o: ['There is no real difference; the terms are interchangeable', 'A risk is an uncertain event that might happen; an issue is already happening now', 'Issues are small problems; risks are the large ones', 'Risks concern money; issues concern people and time'], a: 1, w: 'When a risk occurs, it becomes an issue.' },
+      { q: 'User acceptance testing should:', o: ['Be run by the vendor’s testers, since they know the system best', 'Use real users and real scenarios, with time planned to fix findings', 'Happen in the first weeks after go-live, when real data is available', 'Focus on screen layouts and colours, since the logic was already tested'], a: 1, w: 'Users find what specifications miss.' },
     ],
   },
 ];

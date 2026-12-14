@@ -10,12 +10,12 @@ export const PART1: Module[] = [
       {
         id: 'd1l1',
         title: 'Analysis exists to change a decision',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Most analysis is never used. Not because the numbers are wrong, but because nobody was clear on what decision they were meant to inform. A 30-slide deck of charts that ends with "interesting trends" changes nothing.</p>
 <p>Data storytelling turns numbers into a decision. Its three parts are simple to name and hard to do: <strong>the right question, the right evidence, and a clear message</strong> for a specific audience.</p>
 <h3>Exploratory versus explanatory</h3>
-<p>Cole Nussbaumer Knaflic, who taught data visualisation at Google, draws a line in <i>Storytelling with Data</i> (2015) that changes how most analysts work:</p>
+<p>Cole Nussbaumer Knaflic, who built the data visualisation course used across Google, draws a line in <i>Storytelling with Data</i> (2015) that changes how most analysts work:</p>
 <table class="tbl"><thead><tr><th></th><th>Exploratory analysis</th><th>Explanatory analysis</th></tr></thead><tbody>
 <tr><td><b>Purpose</b></td><td>You looking for what is interesting</td><td>You showing others what matters</td></tr>
 <tr><td><b>Audience</b></td><td>You</td><td>A decision-maker</td></tr>
@@ -39,7 +39,7 @@ export const PART1: Module[] = [
       {
         id: 'd1l2',
         title: 'From vague request to sharp question',
-        mins: 7,
+        mins: 4,
         html: `
 <p>"Look into our sales" is not a question. Before you open a spreadsheet, spend ten minutes with the person who asked. It will save you days.</p>
 <h3>Five questions to ask the requester</h3>
@@ -70,7 +70,7 @@ export const PART1: Module[] = [
       {
         id: 'd1l3',
         title: 'Define the metric before you measure it',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Two teams report "revenue" in the same meeting and the numbers differ by 30%. Nobody is lying. One counted orders placed, the other orders delivered and not returned. Arguments about numbers are usually arguments about definitions.</p>
 <h3>Write a metric definition</h3>
@@ -100,10 +100,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'What is explanatory analysis?', o: ['Searching data for anything interesting', 'Showing a specific audience the few findings that matter for a decision', 'Cleaning data', 'Writing SQL'], a: 1, w: 'Explain only what matters; keep the exploration to yourself.' },
-      { q: 'Which question is the most useful starting point?', o: ['"Look into our numbers"', '"Should we shift next quarter’s ad budget from Instagram to Google, based on profit per order after returns from April to September?"', '"Make a dashboard"', '"How are we doing?"'], a: 1, w: 'A decision, a metric, a comparison and a time frame.' },
-      { q: 'Two teams’ revenue figures differ by 30%. The most likely cause is:', o: ['Someone is lying', 'They define revenue differently', 'Excel is broken', 'Rounding'], a: 1, w: 'Write down and agree the definition.' },
-      { q: 'Why compute an overall average from totals rather than averaging averages?', o: ['It is faster', 'Averaging averages ignores how many records each group has', 'It always gives a bigger number', 'Excel requires it'], a: 1, w: 'Each group should count in proportion to its size.' },
+      { q: 'What is explanatory analysis?', o: ['Making many quick charts to find what is interesting', 'Showing a specific audience the few findings that matter for a decision', 'Sharing every chart you made so the audience sees the full picture', 'Testing whether a result could be due to chance'], a: 1, w: 'Explain only what matters; keep the exploration to yourself.' },
+      { q: 'Which question is the most useful starting point?', o: ['"Can you build a dashboard of all our sales, returns and ad metrics by channel?"', '"Should we shift next quarter’s ad budget from Instagram to Google, based on profit per order after returns from April to September?"', '"How have Instagram and Google ads performed recently, and what trends do you see?"', '"Can you pull revenue by channel, product, city and month for the last two years, and add returns, discounts and ad spend for each of them?"'], a: 1, w: 'A decision, a metric, a comparison and a time frame.' },
+      { q: 'Two teams’ revenue figures differ by 30%. The most likely cause is:', o: ['One team used an out-of-date export', 'They define revenue differently', 'One team made a formula error', 'Currency or rounding differences'], a: 1, w: 'Write down and agree the definition.' },
+      { q: 'Why compute an overall average from totals rather than averaging averages?', o: ['Averaging averages is pulled more strongly by outliers in small groups', 'Averaging averages ignores group sizes', 'Totals give a more conservative, lower figure', 'Averaging averages only works with whole numbers'], a: 1, w: 'Each group should count in proportion to its size.' },
     ],
   },
   {
@@ -114,9 +114,9 @@ export const PART1: Module[] = [
       {
         id: 'd2l1',
         title: 'Tidy data: one row, one record',
-        mins: 7,
+        mins: 5,
         html: `
-<p>Most of an analyst's time goes on getting data into shape. The good news: there is one target shape that makes everything afterwards easy. Statistician Hadley Wickham called it <strong>tidy data</strong> in a 2014 paper:</p>
+<p>Most of an analyst's time goes on getting data into shape. The good news: there is one target shape that makes everything afterwards easy. Statistician Hadley Wickham called it <strong>tidy data</strong>. His 2014 paper set out the first two rules below (its third is that each type of thing, such as orders or customers, gets its own table); his later book <i>R for Data Science</i> adds the cell rule:</p>
 <ol>
 <li>Each <b>variable</b> is a column.</li>
 <li>Each <b>observation</b> (record) is a row.</li>
@@ -150,19 +150,19 @@ export const PART1: Module[] = [
       {
         id: 'd2l2',
         title: 'The usual mess and how to fix it',
-        mins: 8,
+        mins: 5,
         html: `
 <table class="tbl"><thead><tr><th>Problem</th><th>Example</th><th>Fix in Excel</th></tr></thead><tbody>
-<tr><td><b>Extra spaces</b></td><td>"Jaipur " and "Jaipur" counted as two cities</td><td><code>=TRIM(A2)</code></td></tr>
+<tr><td><b>Extra spaces</b></td><td>"Jaipur " and "Jaipur" counted as two cities</td><td><code>=TRIM(A2)</code> (web exports may hold non-breaking spaces TRIM misses: <code>=TRIM(SUBSTITUTE(A2,CHAR(160)," "))</code>)</td></tr>
 <tr><td><b>Inconsistent text</b></td><td>"jaipur", "JAIPUR", "Jaipur"</td><td><code>=PROPER(TRIM(A2))</code>, then check with a pivot of unique values</td></tr>
 <tr><td><b>Duplicates</b></td><td>The same order exported twice</td><td>Data → Remove Duplicates on the ID column (on a copy), or <code>=COUNTIF(A:A,A2)&gt;1</code> to flag them first</td></tr>
 <tr><td><b>Numbers stored as text</b></td><td>Totals that ignore some rows</td><td><code>=VALUE(A2)</code> or Data → Text to Columns</td></tr>
-<tr><td><b>Text dates</b></td><td>"12/10/2026": 12 October or December 10?</td><td>Agree the source format first. For text in dd/mm/yyyy form: <code>=DATE(RIGHT(A2,4), MID(A2,4,2), LEFT(A2,2))</code></td></tr>
+<tr><td><b>Text dates</b></td><td>"12/10/2026": 12 October or December 10?</td><td>Agree the source format first. For text in dd/mm/yyyy form with two-digit day and month: <code>=DATE(RIGHT(A2,4), MID(A2,4,2), LEFT(A2,2))</code>. It fails on "5/9/2026" and is wrong if Excel has already turned the cell into a date, so check with <code>=ISTEXT(A2)</code> first</td></tr>
 <tr><td><b>Blanks</b></td><td>Missing channel for some orders</td><td>Decide: fill from another source, label "Unknown", or exclude, and say which</td></tr></tbody></table>
 <h3>Joining two tables: XLOOKUP</h3>
 <p>To bring the product category from a product list into your orders sheet:</p>
 <p><code>=XLOOKUP([@product_id], Products[product_id], Products[category], "Not found")</code></p>
-<p>XLOOKUP (in Microsoft 365 and Excel 2021 or later) replaces VLOOKUP: it looks in any direction, and the last argument shows "Not found" instead of a confusing error. Always count your "Not found" results: they show you which records failed to match.</p>
+<p>XLOOKUP (in Microsoft 365 and Excel 2021 or later; not in Excel 2016 or 2019, where you use INDEX/MATCH or VLOOKUP) improves on VLOOKUP: it matches exactly by default, can return a column to the left, and its fourth argument shows "Not found" instead of #N/A. Always count your "Not found" results: they show you which records failed to match.</p>
 <h3>Power Query for repeat jobs</h3>
 <p>If you clean the same export every week, record the steps once in Power Query (Data → Get Data). Next week, click Refresh and every step repeats. It saves hours and removes copy-paste errors.</p>
 <div class="case"><b>Sana</b>Sana's order export has "Instagram", "instagram ads" and "IG" for the same channel. A small mapping table plus XLOOKUP turns them all into "Instagram". Before cleaning, Instagram looked like a third of its real size.</div>
@@ -179,7 +179,7 @@ export const PART1: Module[] = [
       {
         id: 'd2l3',
         title: 'Checks before you trust the numbers',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Senior analysts are not the ones who never make mistakes. They are the ones who catch them before anyone else sees them. Run these checks every time.</p>
 <h3>The five-minute sanity check</h3>
@@ -209,10 +209,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'In tidy data:', o: ['Each month is its own column', 'Each variable is a column and each record is a row', 'Headers are merged for clarity', 'Notes sit next to numbers in the same cell'], a: 1, w: 'This shape works with pivots, charts, SQL and AI tools.' },
+      { q: 'In tidy data:', o: ['Each month or period gets its own column', 'Each variable is a column and each record is a row', 'Each record is a column and each variable a row', 'Related values share one cell, separated by commas'], a: 1, w: 'This shape works with pivots, charts, SQL and AI tools.' },
       { q: 'Which function removes extra spaces from text?', o: ['VALUE', 'TRIM', 'XLOOKUP', 'COUNTIF'], a: 1, w: 'TRIM removes leading, trailing and repeated spaces.' },
-      { q: 'After an XLOOKUP join, you should:', o: ['Delete rows showing "Not found"', 'Count the "Not found" results to see what failed to match', 'Hide the column', 'Convert everything to text'], a: 1, w: 'Unmatched rows are a sign of a data problem to investigate.' },
-      { q: 'Your total revenue is 40% higher than the finance report for the same month. Most likely:', o: ['Finance is wrong', 'There is an error, such as duplicates or a wrong filter', 'Normal rounding', 'Excel version differences'], a: 1, w: 'Small gaps may be definitions; big gaps are usually errors.' },
+      { q: 'After an XLOOKUP join, you should:', o: ['Delete rows showing "Not found" so totals stay clean', 'Count the "Not found" results to see what failed to match', 'Switch to VLOOKUP, which matches more rows', 'Replace "Not found" with the most common category'], a: 1, w: 'Unmatched rows are a sign of a data problem to investigate.' },
+      { q: 'Your total revenue is 40% higher than the finance report for the same month. Most likely:', o: ['A difference in revenue definitions', 'There is an error, such as duplicates or a wrong filter', 'Normal timing differences between when orders and payments are recorded', 'Finance excludes some channels'], a: 1, w: 'Small gaps may be definitions; big gaps are usually errors.' },
     ],
   },
   {
@@ -223,7 +223,7 @@ export const PART1: Module[] = [
       {
         id: 'd3l1',
         title: 'Pivot tables in five minutes',
-        mins: 7,
+        mins: 4,
         html: `
 <p>A pivot table is the fastest way to summarise thousands of rows. Insert → PivotTable, then drag fields into four boxes:</p>
 <table class="tbl"><thead><tr><th>Box</th><th>What it does</th><th>Example</th></tr></thead><tbody>
@@ -253,7 +253,7 @@ export const PART1: Module[] = [
       {
         id: 'd3l2',
         title: 'Averages lie: medians, spread and outliers',
-        mins: 8,
+        mins: 4,
         html: `
 <p>"Average order value is ₹1,450." Sounds clear. But if most orders are around ₹600 and a few store partners order ₹50,000 at a time, the average describes nobody.</p>
 <h3>Mean versus median</h3>
@@ -266,7 +266,7 @@ export const PART1: Module[] = [
 <h3>Show the spread</h3>
 <ul>
 <li><b>Range and percentiles:</b> "Half of orders are between ₹450 and ₹900" says more than any single average.</li>
-<li><b>A histogram</b> (Insert → Chart → Histogram) shows the shape at a glance.</li>
+<li><b>A histogram</b> (Insert → Statistic Chart → Histogram, Excel 2016 or later) shows the shape at a glance.</li>
 <li><b>Segments:</b> separate retail customers from bulk buyers. Two clear groups beat one muddy average.</li>
 </ul>
 <h3>Anscombe's quartet</h3>
@@ -284,7 +284,7 @@ export const PART1: Module[] = [
       {
         id: 'd3l3',
         title: 'Growth rates, percentage points and CAGR',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Growth numbers are where honest analysts most often mislead by accident.</p>
 <h3>Percentage change</h3>
@@ -309,8 +309,8 @@ export const PART1: Module[] = [
     checkpoint: [
       { q: 'In a pivot table, the number of orders comes from:', o: ['Sum of order_id', 'Count of order_id', 'Average of order_id', 'Max of order_id'], a: 1, w: 'Count the IDs.' },
       { q: 'A few huge orders make the mean far higher than the median. To describe a typical customer, use:', o: ['The mean', 'The median', 'The maximum', 'The total'], a: 1, w: 'The median is not pulled by outliers.' },
-      { q: 'Conversion rises from 2% to 3%. That is:', o: ['+1% and +50 percentage points', '+1 percentage point and +50%', '+1 percentage point and +1%', '+50 percentage points'], a: 1, w: '3 − 2 = 1 point; 1 ÷ 2 = 50% relative.' },
-      { q: 'What does Anscombe’s quartet show?', o: ['Medians are always better', 'Datasets with the same summary statistics can look completely different, so plot your data', 'Pie charts are best', 'Excel rounds badly'], a: 1, w: 'Always look at the data, not just the summaries.' },
+      { q: 'Conversion rises from 2% to 3%. That is:', o: ['+1% and +50 percentage points', '+1 percentage point and +50%', '+1 percentage point and +1% relative', '+50 percentage points'], a: 1, w: '3 − 2 = 1 point; 1 ÷ 2 = 50% relative.' },
+      { q: 'What does Anscombe’s quartet show?', o: ['Small datasets give unreliable correlations, so always collect more data before reporting one', 'Datasets with the same summary statistics can look completely different, so plot your data', 'Outliers should be removed before calculating any statistics', 'The median is a better summary than the mean for skewed data'], a: 1, w: 'Always look at the data, not just the summaries.' },
     ],
   },
 ];

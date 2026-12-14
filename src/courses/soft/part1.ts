@@ -10,9 +10,9 @@ export const PART1: Module[] = [
       {
         id: 's1l1',
         title: 'Bottom line up front',
-        mins: 7,
+        mins: 5,
         html: `
-<p>Busy people read the first two lines of your message and decide whether to keep going. If the point is in paragraph four, it is lost. The fix is a habit military writers call <strong>BLUF</strong>: bottom line up front.</p>
+<p>Busy people read the first two lines of your message and decide whether to keep going. If the point is in paragraph four, it is lost. The fix is a habit US military writing guidance calls <strong>BLUF</strong>: bottom line up front. A one-line greeting is fine, and some readers expect it; just don't let context bury the ask.</p>
 <h3>Before and after</h3>
 <table class="tbl"><thead><tr><th>Buried</th><th>Bottom line up front</th></tr></thead><tbody>
 <tr><td>"Hi, hope you're well. As you know, we've been working on the Q3 report, and there were some issues with the data from the north region, which we discussed last week, and then the client also asked…"</td><td>"Can we move the Q3 report deadline from Friday to Tuesday? The north region data arrived two days late. Everything else is on track."</td></tr></tbody></table>
@@ -39,7 +39,7 @@ export const PART1: Module[] = [
       {
         id: 's1l2',
         title: 'Writing that gets read',
-        mins: 7,
+        mins: 4,
         html: `
 <h3>Shorter sentences, plainer words</h3>
 <table class="tbl"><thead><tr><th>Instead of</th><th>Write</th></tr></thead><tbody>
@@ -77,7 +77,7 @@ export const PART1: Module[] = [
       {
         id: 's1l3',
         title: 'Speaking up in meetings',
-        mins: 7,
+        mins: 5,
         html: `
 <p>In many workplaces, people form opinions of you in meetings. Good work that nobody hears about is often credited to someone else, or to no one.</p>
 <h3>Prepare one contribution</h3>
@@ -95,6 +95,7 @@ export const PART1: Module[] = [
 <li><b>Build on others:</b> "Adding to Priya's point…" is collaborative and keeps you in the conversation.</li>
 <li><b>If you're interrupted,</b> calmly: "I'd like to finish my point, then I'd love to hear yours."</li>
 </ul>
+<p><b>Read the room.</b> Meeting norms differ by company, team and culture. Where hierarchy is strong, juniors may be expected to speak after seniors; adapt the timing, not the habit: share your point with your manager beforehand, or ask, "May I add one point?"</p>
 <div class="case"><b>Ishaan</b>Ishaan prepares one point per client meeting and says it within the first 15 minutes, using point, reason, next step. Within a month, his manager starts asking, "Ishaan, what do you think?"</div>
 <div class="apply"><b>Try it at work</b><ol><li>Rewrite your next three work emails so the ask or answer is in the first line, with a subject line that states the action.</li><li>Before your next important meeting, prepare one point using point, reason, next step.</li><li>Say it within the first 15 minutes.</li></ol></div>
 <ul class="key"><li>Prepare one strong contribution.</li><li>Point, reason, example or next step.</li><li>Speak early, cut fillers, build on others.</li></ul>`,
@@ -109,10 +110,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'What does BLUF mean?', o: ['Be loud, use facts', 'Bottom line up front', 'Brief, logical, useful, friendly', 'Build long, useful files'], a: 1, w: 'Lead with the ask or answer.' },
-      { q: 'Which is the clearest request?', o: ['"Kindly do the needful."', '"Please send the signed contract by 5 pm Thursday."', '"Revert at the earliest."', '"As per below."'], a: 1, w: 'Specific action and deadline.' },
-      { q: 'A tense disagreement has gone back and forth over 10 chat messages. Best move?', o: ['Send a longer message', 'Move to a quick call, then confirm the outcome in writing', 'Stop replying', 'Add more people to the chat'], a: 1, w: 'Talk through complexity and emotion.' },
-      { q: 'A simple structure for speaking up in meetings is:', o: ['Story, joke, point', 'Point, reason, example or next step', 'Question, question, question', 'Apology, point, apology'], a: 1, w: 'Clear and easy to follow.' },
+      { q: 'What does BLUF mean?', o: ['Brief lines up front', 'Bottom line up front', 'Background leads, update follows', 'Be lean, use facts'], a: 1, w: 'Lead with the ask or answer.' },
+      { q: 'Which is the clearest request?', o: ['"Kindly do the needful at the earliest, as discussed."', '"Please send the signed contract by 5 pm Thursday."', '"Please revert on the contract at your earliest convenience."', '"Contract: as per below, please action."'], a: 1, w: 'Specific action and deadline.' },
+      { q: 'A tense disagreement has gone back and forth over 10 chat messages. Best move?', o: ['Write one detailed message answering every point', 'Move to a quick call, then confirm the outcome in writing', 'Stop replying and let the thread cool down', 'Add your manager to the chat to settle it'], a: 1, w: 'Talk through complexity and emotion.' },
+      { q: 'A simple structure for speaking up in meetings is:', o: ['Background, data, then the point at the end', 'Point, reason, example or next step', 'Context, options, then a question to the room', 'Apology, point, then a check for objections'], a: 1, w: 'Clear and easy to follow.' },
     ],
   },
   {
@@ -123,12 +124,12 @@ export const PART1: Module[] = [
       {
         id: 's2l1',
         title: 'Active listening',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Most of us listen while preparing our reply. Active listening means listening to understand first, and showing the other person that you did.</p>
 <h3>Four techniques</h3>
 <table class="tbl"><thead><tr><th>Technique</th><th>What you do</th><th>Example</th></tr></thead><tbody>
-<tr><td><b>Attend</b></td><td>Full attention: phone away, eye contact, no interrupting</td><td>Closing your laptop when a colleague starts talking</td></tr>
+<tr><td><b>Attend</b></td><td>Full attention: phone away, face them (eye-contact norms vary), no interrupting</td><td>Closing your laptop when a colleague starts talking</td></tr>
 <tr><td><b>Paraphrase</b></td><td>Repeat the meaning in your own words</td><td>"So the main issue is the client keeps changing the brief?"</td></tr>
 <tr><td><b>Ask open questions</b></td><td>Invite more, rather than yes/no</td><td>"What happened next?" "What worries you most about it?"</td></tr>
 <tr><td><b>Label the feeling</b></td><td>Name the emotion you notice, tentatively</td><td>"It sounds like that was really frustrating."</td></tr></tbody></table>
@@ -151,9 +152,9 @@ export const PART1: Module[] = [
       {
         id: 's2l2',
         title: 'Emotional intelligence at work',
-        mins: 7,
+        mins: 4,
         html: `
-<p>Psychologist Daniel Goleman's <i>Emotional Intelligence</i> (1995) brought the idea to a wide audience; in his later work on leadership he described five components that matter at work:</p>
+<p>Psychologists Peter Salovey and John Mayer set out the idea of emotional intelligence in 1990; Daniel Goleman's bestseller <i>Emotional Intelligence</i> (1995) brought it to a wide audience, and in a 1998 <i>Harvard Business Review</i> article on leadership he described five components that matter at work:</p>
 <table class="tbl"><thead><tr><th>Component</th><th>What it looks like</th></tr></thead><tbody>
 <tr><td><b>Self-awareness</b></td><td>Knowing your emotions, strengths and triggers ("I get defensive when my numbers are questioned")</td></tr>
 <tr><td><b>Self-regulation</b></td><td>Managing your reactions: pausing before replying to an annoying email</td></tr>
@@ -161,7 +162,7 @@ export const PART1: Module[] = [
 <tr><td><b>Empathy</b></td><td>Understanding others' feelings and perspectives</td></tr>
 <tr><td><b>Social skill</b></td><td>Building relationships, persuading, managing conflict</td></tr></tbody></table>
 <h3>Can it be learned?</h3>
-<p>Yes, through practice and feedback. Researchers continue to debate how emotional intelligence should be defined and measured, and claims that it matters "more than IQ" are often overstated. But the practical skills, noticing your reactions, managing them, and reading others, clearly help at work.</p>
+<p>To a degree. A 2019 meta-analysis of training studies (Mattingly and Kraiger) found moderate improvements, though many studies rely on self-reports. Researchers continue to debate how emotional intelligence should be defined and measured, and claims that it matters "more than IQ" are often overstated. But the practical skills, noticing your reactions, managing them, and reading others, help at work.</p>
 <h3>A simple self-awareness practice</h3>
 <p>At the end of each day for two weeks, note one moment you felt a strong reaction, what triggered it, and how you responded. Patterns appear quickly, and patterns can be changed.</p>
 <ul class="key"><li>Self-awareness, self-regulation, motivation, empathy, social skill.</li><li>The skills can be practised; be wary of overstated claims.</li><li>Track your triggers to change your patterns.</li></ul>`,
@@ -180,13 +181,13 @@ export const PART1: Module[] = [
       {
         id: 's2l3',
         title: 'Respond, don’t react',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Under stress, the brain's fast threat response can take over: we snap, defend or shut down. The skill is creating a small gap between the trigger and your response.</p>
 <h3>A four-step pause</h3>
 <ol>
 <li><b>Notice:</b> "I'm getting angry."</li>
-<li><b>Name it:</b> putting a feeling into words can reduce its intensity, a finding from brain-imaging research on "affect labelling".</li>
+<li><b>Name it:</b> in a 2007 brain-imaging study led by Matthew Lieberman, putting a feeling into words ("affect labelling") reduced activity in the amygdala, a region linked to threat responses.</li>
 <li><b>Breathe:</b> a few slow breaths before speaking or typing.</li>
 <li><b>Choose:</b> "What outcome do I want from this conversation?" Then respond towards that outcome.</li>
 </ol>
@@ -210,10 +211,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: 'Which is paraphrasing?', o: ['"I disagree."', '"So the main problem is the deadline was set without you?"', '"Calm down."', '"Next topic."'], a: 1, w: 'Restating their meaning shows you understood.' },
-      { q: 'Showing you understand someone’s frustration means:', o: ['You agree they are right', 'You acknowledge their feelings, while you may still disagree on facts', 'You must give in', 'You are being weak'], a: 1, w: 'Understanding is not agreement.' },
-      { q: 'Pausing before replying to an irritating email shows:', o: ['Empathy', 'Self-regulation', 'Motivation', 'Social skill'], a: 1, w: 'Managing your reaction.' },
-      { q: 'A helpful phrase to buy time when you feel triggered is:', o: ['"Whatever."', '"Let me think about that and get back to you this afternoon."', '"That’s ridiculous."', '"Not my problem."'], a: 1, w: 'Calm, professional, and it creates space to respond well.' },
+      { q: 'Which is paraphrasing?', o: ['"It sounds like that was really frustrating."', '"So the main problem is the deadline was set without you?"', '"What happened after the deadline was set, and who decided it in the end?"', '"I hear you, but the deadline was fixed before either of us joined."'], a: 1, w: 'Restating their meaning shows you understood.' },
+      { q: 'Showing you understand someone’s frustration means:', o: ['You accept that their account of the facts is correct and yours is not', 'You acknowledge their feelings, while you may still disagree on facts', 'You agree to give them what they asked for, so the tension ends quickly', 'You put your own view aside for now'], a: 1, w: 'Understanding is not agreement.' },
+      { q: 'Pausing before replying to an irritating email shows:', o: ['Empathy towards the sender', 'Self-regulation', 'Motivation', 'Social skill'], a: 1, w: 'Managing your reaction.' },
+      { q: 'A helpful phrase to buy time when you feel triggered is:', o: ['"Fine, let\'s just do it your way then."', '"Let me think about that and get back to you this afternoon."', '"Honestly, that is not what we agreed."', '"Calm down, this is not a big deal."'], a: 1, w: 'Calm, professional, and it creates space to respond well.' },
     ],
   },
   {
@@ -224,9 +225,9 @@ export const PART1: Module[] = [
       {
         id: 's3l1',
         title: 'The principles of persuasion',
-        mins: 8,
+        mins: 4,
         html: `
-<p>Psychologist Robert Cialdini's <i>Influence</i> (first published in 1984, with a seventh principle added in the 2021 edition) describes principles that shape how people say yes. Used honestly, they help good ideas win. Used to deceive, they backfire and damage trust.</p>
+<p>Psychologist Robert Cialdini's <i>Influence</i> (first published in 1984; a seventh principle, unity, which he introduced in 2016, was added in the 2021 edition) describes principles that shape how people say yes. Used honestly, they help good ideas win. Used to deceive, they backfire and damage trust.</p>
 <table class="tbl"><thead><tr><th>Principle</th><th>Idea</th><th>Ethical workplace use</th></tr></thead><tbody>
 <tr><td><b>Reciprocity</b></td><td>People return favours</td><td>Help colleagues generously before you need something</td></tr>
 <tr><td><b>Commitment and consistency</b></td><td>People act in line with what they said before</td><td>Get agreement on a small first step</td></tr>
@@ -252,9 +253,9 @@ export const PART1: Module[] = [
       {
         id: 's3l2',
         title: 'Currencies: what others value',
-        mins: 7,
+        mins: 4,
         html: `
-<p>Allan Cohen and David Bradford's <i>Influence Without Authority</i> (first published in 1990) frames workplace influence as exchange. You get cooperation by offering things the other person values, their "currencies".</p>
+<p>Allan Cohen and David Bradford's <i>Influence Without Authority</i> (first published in 1990) frames workplace influence as exchange. You get cooperation by offering things the other person values, their "currencies". The authors group them as inspiration-, task-, position-, relationship- and personal-related; the table shows common examples.</p>
 <h3>Common currencies</h3>
 <table class="tbl"><thead><tr><th>Currency</th><th>Example</th></tr></thead><tbody>
 <tr><td>Task help</td><td>Doing part of the analysis for them, sharing a useful template</td></tr>
@@ -283,9 +284,9 @@ export const PART1: Module[] = [
       {
         id: 's3l3',
         title: 'Credibility: the base of all influence',
-        mins: 6,
+        mins: 4,
         html: `
-<p>Persuasion tactics matter far less than whether people trust you. Credibility builds slowly and can be lost in a day.</p>
+<p>Over time, persuasion tactics matter far less than whether people trust you. Credibility builds slowly and can be lost in a day.</p>
 <h3>What builds it</h3>
 <ul>
 <li><b>Reliability:</b> do what you said, when you said. Small promises kept matter most.</li>
@@ -302,7 +303,7 @@ export const PART1: Module[] = [
 <li>Ask for a small, specific next step.</li>
 </ol>
 <div class="apply"><b>Try it at work</b><ol><li>Pick one thing you need from someone outside your team. Write down their goals, pressures and the currencies they value.</li><li>Structure your request with the five-step pitch.</li><li>List three small promises you will keep this week to build reliability.</li></ol></div>
-<ul class="key"><li>Reliability, competence, candour and generosity build credibility.</li><li>Pitch from their goal, with evidence, objections handled, and a small next step.</li><li>Credibility outweighs any tactic.</li></ul>`,
+<ul class="key"><li>Reliability, competence, candour and generosity build credibility.</li><li>Pitch from their goal, with evidence, objections handled, and a small next step.</li><li>Over time, credibility outweighs any tactic.</li></ul>`,
         exercise: {
           type: 'rank',
           prompt: 'Order Ishaan’s pitch steps as they should be delivered. Higher score = earlier.',
@@ -319,10 +320,10 @@ export const PART1: Module[] = [
       },
     ],
     checkpoint: [
-      { q: '"Three other teams already use this template" uses which principle?', o: ['Scarcity', 'Social proof', 'Reciprocity', 'Authority'], a: 1, w: 'People follow what similar others do.' },
-      { q: 'Which use of scarcity is ethical?', o: ['Inventing a deadline', 'Pointing out a real deadline and what is lost by waiting', 'Hiding information', 'Exaggerating risks'], a: 1, w: 'True and in their interest.' },
-      { q: 'In Cohen and Bradford’s model, "currencies" are:', o: ['Foreign exchange rates', 'Things others value that you can offer in exchange for cooperation', 'Salary bands', 'Company policies'], a: 1, w: 'Influence as exchange.' },
-      { q: 'What is the foundation of lasting influence?', o: ['Clever tactics', 'Credibility built through reliability, competence and candour', 'Seniority', 'Loudness'], a: 1, w: 'Trust outweighs technique.' },
+      { q: '"Three other teams already use this template" uses which principle?', o: ['Commitment and consistency', 'Social proof', 'Reciprocity', 'Authority of experts'], a: 1, w: 'People follow what similar others do.' },
+      { q: 'Which use of scarcity is ethical?', o: ['Inventing a deadline so that a slow decision-maker finally speeds up', 'Pointing out a real deadline and what is lost by waiting', 'Stressing the worst-case risks, even unlikely ones, so they act sooner', 'Saying places are limited when they are not'], a: 1, w: 'True and in their interest.' },
+      { q: 'In Cohen and Bradford’s model, "currencies" are:', o: ['Favours you must repay in full before you can ask for anything new at all', 'Things others value that you can offer in exchange for cooperation', 'The formal authority and budget that come with your job title and level', 'Budget you can move to other teams'], a: 1, w: 'Influence as exchange.' },
+      { q: 'What is the foundation of lasting influence?', o: ['Mastering persuasion techniques like social proof', 'Credibility built through reliability, competence and candour', 'A senior job title and access to leadership', 'Being the most vocal person in meetings'], a: 1, w: 'Trust outweighs technique.' },
     ],
   },
 ];

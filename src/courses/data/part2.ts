@@ -10,7 +10,7 @@ export const PART2: Module[] = [
       {
         id: 'd4l1',
         title: 'SELECT, WHERE and ORDER BY',
-        mins: 8,
+        mins: 4,
         html: `
 <p>SQL (Structured Query Language) lets you ask a database for exactly the rows and columns you need, instead of waiting for someone to send an export. A few keywords cover most analyst work.</p>
 <p>Imagine a table called <code>orders</code> with columns <code>order_id</code>, <code>order_date</code>, <code>channel</code>, <code>city</code>, <code>amount</code> and <code>status</code>.</p>
@@ -26,11 +26,11 @@ LIMIT 10;</code></pre>
 <tr><td><code>FROM</code></td><td>Which table</td></tr>
 <tr><td><code>WHERE</code></td><td>Which rows to keep (conditions joined with AND / OR)</td></tr>
 <tr><td><code>ORDER BY … DESC</code></td><td>Sort, largest first</td></tr>
-<tr><td><code>LIMIT 10</code></td><td>Only the first 10 rows (SQL Server uses <code>TOP 10</code> instead)</td></tr></tbody></table>
+<tr><td><code>LIMIT 10</code></td><td>Only the first 10 rows (examples here run as written in SQLite, MySQL and PostgreSQL; SQL Server uses <code>SELECT TOP 10</code> and Oracle <code>FETCH FIRST 10 ROWS ONLY</code>)</td></tr></tbody></table>
 <h3>Habits that prevent mistakes</h3>
 <ul>
 <li>Use a date range with <code>&gt;=</code> start and <code>&lt;</code> the day after the end. It avoids missing orders placed late on the last day.</li>
-<li>Text values go in single quotes: <code>'delivered'</code>.</li>
+<li>Text values go in single quotes: <code>'delivered'</code>. In PostgreSQL and SQLite, <code>=</code> is case-sensitive, so 'Instagram' misses 'instagram'; MySQL and SQL Server usually ignore case. Clean the values or compare <code>LOWER(channel) = 'instagram'</code>.</li>
 <li>Run with <code>LIMIT</code> first to check the output looks right before pulling everything.</li>
 </ul>
 <ul class="key"><li>SELECT columns FROM a table WHERE rows match, ORDER BY to sort.</li><li>Filter dates with ≥ start and &lt; the day after the end.</li><li>Test with LIMIT before running the full query.</li></ul>`,
@@ -46,7 +46,7 @@ LIMIT 10;</code></pre>
       {
         id: 'd4l2',
         title: 'GROUP BY: summaries in the database',
-        mins: 8,
+        mins: 4,
         html: `
 <p>GROUP BY does in SQL what a pivot table does in Excel: it groups rows and calculates per group.</p>
 <pre><code>SELECT channel,
@@ -68,7 +68,8 @@ ORDER BY revenue DESC;</code></pre>
 <li><code>HAVING</code> filters <b>groups after</b> grouping: "only channels with at least 100 orders".</li>
 </ul>
 <h3>Rule for SELECT with GROUP BY</h3>
-<p>Every column in SELECT must either be in the GROUP BY or be inside a summary function like SUM or COUNT. Otherwise the database does not know which value to show for the group.</p>
+<p>Every column in SELECT must either be in the GROUP BY or be inside a summary function like SUM or COUNT. Otherwise the database does not know which value to show for the group. PostgreSQL and SQL Server reject such a query; SQLite (and MySQL with some settings) quietly pick one row's value, so the rule is yours to enforce.</p>
+<p><b>Dialect note:</b> in SQL Server, write <code>ROUND(AVG(amount), 0)</code> (ROUND needs two arguments), and if <code>amount</code> is a whole-number column, AVG returns a whole number, so use <code>AVG(amount * 1.0)</code>.</p>
 <div class="note"><b>Watch NULLs</b>Blank values in SQL are <code>NULL</code>. <code>COUNT(*)</code> counts every row, but <code>COUNT(channel)</code> skips rows where channel is NULL, and <code>AVG</code> ignores NULLs. Check how many NULLs a column has before trusting an average.</div>
 <ul class="key"><li>GROUP BY = a pivot table in SQL.</li><li>WHERE filters rows; HAVING filters groups.</li><li>Every selected column is grouped or summarised; watch NULLs.</li></ul>`,
         exercise: {
@@ -86,7 +87,7 @@ ORDER BY revenue DESC;</code></pre>
       {
         id: 'd4l3',
         title: 'JOINs and the double-counting trap',
-        mins: 8,
+        mins: 5,
         html: `
 <p>Real questions need more than one table: orders in one, customers in another, products in a third. JOIN connects them on a shared key.</p>
 <pre><code>SELECT c.city, SUM(o.amount) AS revenue
@@ -97,6 +98,7 @@ GROUP BY c.city;</code></pre>
 <table class="tbl"><thead><tr><th>Join</th><th>Keeps</th></tr></thead><tbody>
 <tr><td><code>INNER JOIN</code> (or just <code>JOIN</code>)</td><td>Only rows with a match in both tables</td></tr>
 <tr><td><code>LEFT JOIN</code></td><td>All rows from the left table, with blanks (NULL) where there is no match</td></tr></tbody></table>
+<p>Two LEFT JOIN traps: to count orders per customer, use <code>COUNT(o.order_id)</code>, not <code>COUNT(*)</code>, which gives 1 to customers with no orders. And put conditions on the right table in the <code>ON</code> clause (<code>ON o.customer_id = c.customer_id AND o.status = 'delivered'</code>); in <code>WHERE</code> they silently drop the unmatched customers.</p>
 <h3>The trap: fan-out</h3>
 <p>If you join orders to a table with <b>several rows per order</b>, such as one row per product in the order, each order's amount is repeated for every product line. Summing <code>amount</code> then double- or triple-counts revenue. The query runs without error and the number is simply wrong.</p>
 <h3>How to catch it</h3>
@@ -121,8 +123,8 @@ GROUP BY c.city;</code></pre>
     checkpoint: [
       { q: 'Which clause filters groups after aggregation?', o: ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], a: 1, w: 'HAVING works on group results like SUM or COUNT.' },
       { q: 'How do you count unique customers?', o: ['COUNT(*)', 'COUNT(DISTINCT customer_id)', 'SUM(customer_id)', 'AVG(customer_id)'], a: 1, w: 'DISTINCT counts each customer once.' },
-      { q: 'A JOIN makes total revenue jump unexpectedly. The most likely cause is:', o: ['A database bug', 'Fan-out from joining to a table with several rows per key', 'Too many columns', 'Wrong sort order'], a: 1, w: 'Check key uniqueness and compare totals before and after.' },
-      { q: 'AVG(amount) on a column with many NULLs:', o: ['Treats NULLs as zero', 'Ignores NULLs, so check how many there are', 'Fails with an error', 'Counts NULLs twice'], a: 1, w: 'NULLs are skipped, which can quietly bias the result.' },
+      { q: 'A JOIN makes total revenue jump unexpectedly. The most likely cause is:', o: ['Using LEFT JOIN instead of INNER JOIN, which keeps extra unmatched rows', 'Fan-out from joining to a table with several rows per key', 'NULL amounts being counted as zero', 'A missing WHERE clause on status'], a: 1, w: 'Check key uniqueness and compare totals before and after.' },
+      { q: 'AVG(amount) on a column with many NULLs:', o: ['Treats NULLs as zero, which pulls the average down', 'Ignores NULLs, so check how many there are', 'Fails with an error until the NULLs are removed', 'Counts NULLs twice'], a: 1, w: 'NULLs are skipped, which can quietly bias the result.' },
     ],
   },
   {
@@ -133,7 +135,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd5l1',
         title: 'Start from the comparison, not the chart menu',
-        mins: 8,
+        mins: 4,
         html: `
 <p>Every good chart answers one comparison. Decide the comparison first, and the chart type nearly chooses itself.</p>
 <table class="tbl"><thead><tr><th>You want to show…</th><th>Use</th><th>Example</th></tr></thead><tbody>
@@ -164,7 +166,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd5l2',
         title: 'Charts that mislead (even by accident)',
-        mins: 7,
+        mins: 4,
         html: `
 <table class="tbl"><thead><tr><th>Problem</th><th>Why it misleads</th><th>Fix</th></tr></thead><tbody>
 <tr><td><b>Bar axis not starting at zero</b></td><td>A 5% difference looks like 300%, because bar length is what people compare</td><td>Start bar charts at zero. Line charts may zoom in, if labelled clearly</td></tr>
@@ -173,7 +175,7 @@ GROUP BY c.city;</code></pre>
 <tr><td><b>Two y-axes</b></td><td>You can make any two lines appear to move together by rescaling</td><td>Two charts side by side, or index both to 100</td></tr>
 <tr><td><b>Cherry-picked time range</b></td><td>Starting just after a dip makes growth look bigger</td><td>Show a fair, consistent window and say why</td></tr>
 <tr><td><b>Cumulative totals</b></td><td>A running total always goes up, hiding a slowdown</td><td>Show the monthly figures</td></tr></tbody></table>
-<div class="case"><b>Sana</b>A marketing deck shows Instagram revenue "soaring" with a bar chart whose y-axis starts at ₹38 lakh. From zero, the growth is a modest 9%. Sana redraws it honestly before it goes to the board. Her credibility rises; nobody wants to be caught exaggerating in front of the CFO.</div>
+<div class="case"><b>Sana</b>A marketing deck shows Instagram revenue "soaring" with a bar chart whose y-axis starts at ₹38 lakh. Drawn from zero, the bars show what the numbers say: a modest 9% rise. Sana redraws it honestly before it goes to the board. Her credibility rises; nobody wants to be caught exaggerating in front of the CFO.</div>
 <ul class="key"><li>Bars start at zero; never use 3D.</li><li>Avoid pies with many slices and dual axes.</li><li>Choose fair time ranges and avoid cumulative charts that hide slowdowns.</li></ul>`,
         exercise: {
           type: 'choice',
@@ -187,7 +189,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd5l3',
         title: 'Make one chart do one job',
-        mins: 6,
+        mins: 4,
         html: `
 <p>The most common chart problem is not the wrong type. It is a chart trying to show five things at once: eight coloured lines, two axes and a legend nobody reads.</p>
 <h3>One chart, one message</h3>
@@ -213,10 +215,10 @@ GROUP BY c.city;</code></pre>
       },
     ],
     checkpoint: [
-      { q: 'Which chart best shows change over time?', o: ['Pie chart', 'Line chart', 'Scatter plot', 'Donut chart'], a: 1, w: 'Lines show trends over time.' },
-      { q: 'Why are bar charts usually easier to read than pie charts?', o: ['They are more colourful', 'People judge lengths along a common scale more accurately than angles', 'Pies are not available in Excel', 'Bars use less ink'], a: 1, w: 'Cleveland and McGill’s research on graphical perception.' },
-      { q: 'A bar chart’s y-axis should:', o: ['Start wherever makes differences look biggest', 'Start at zero', 'Use a log scale always', 'Have two scales'], a: 1, w: 'Bar length must be proportional to the value.' },
-      { q: 'You have two separate messages for leadership. You should:', o: ['Fit both in one complex chart', 'Make two simple charts, one per message', 'Use a dual-axis chart', 'Use a pie chart'], a: 1, w: 'One chart, one job.' },
+      { q: 'Which chart best shows change over time?', o: ['Stacked bar chart', 'Line chart', 'Scatter plot', 'Histogram'], a: 1, w: 'Lines show trends over time.' },
+      { q: 'Why are bar charts usually easier to read than pie charts?', o: ['Bars can show more categories without labels overlapping or crowding', 'People judge lengths along a common scale more accurately than angles', 'Pie charts cannot show negative values, totals or more than one data series', 'Bars use less ink, so the data-ink ratio is higher'], a: 1, w: 'Cleveland and McGill’s research on graphical perception.' },
+      { q: 'A bar chart’s y-axis should:', o: ['Start just below the smallest value', 'Start at zero', 'Start at the average value', 'Match the scale of the previous chart'], a: 1, w: 'Bar length must be proportional to the value.' },
+      { q: 'You have two separate messages for leadership. You should:', o: ['Put both in one chart with a clear legend', 'Make two simple charts, one per message', 'Use a dual-axis chart to show both together', 'Lead with the more important and drop the other'], a: 1, w: 'One chart, one job.' },
     ],
   },
   {
@@ -227,7 +229,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd6l1',
         title: 'Declutter: every pixel earns its place',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Edward Tufte's <i>The Visual Display of Quantitative Information</i> (1983) introduced the idea of the <strong>data-ink ratio</strong>: most of the ink in a chart should show data. Everything else is a candidate for removal.</p>
 <h3>Remove or lighten</h3>
@@ -246,7 +248,7 @@ GROUP BY c.city;</code></pre>
 <li>A short note for anything unusual: "Diwali sale" next to a spike</li>
 <li>Units in the axis title (₹ lakh, %, orders)</li>
 </ul>
-<p>Knaflic's book shows the same chart before and after decluttering: the data is unchanged, but the "after" version is understood in seconds instead of minutes.</p>
+<p>Knaflic's book shows the same chart before and after decluttering: the data is unchanged, but the "after" version is far quicker to understand.</p>
 <ul class="key"><li>Most ink should show data.</li><li>Remove borders, heavy gridlines, 3D and unneeded decimals.</li><li>Label directly and annotate the unusual.</li></ul>`,
         exercise: {
           type: 'sort',
@@ -264,7 +266,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd6l2',
         title: 'Colour and attention',
-        mins: 7,
+        mins: 4,
         html: `
 <p>Our eyes notice some things before we consciously read anything: a different colour, a bigger size, a bold weight. These are called <strong>pre-attentive attributes</strong>. Use them to point to the one thing that matters.</p>
 <h3>Rules for colour</h3>
@@ -291,7 +293,7 @@ GROUP BY c.city;</code></pre>
       {
         id: 'd6l3',
         title: 'Titles that tell the story',
-        mins: 6,
+        mins: 4,
         html: `
 <p>Most chart titles describe the chart: "Revenue by channel, Q2". The reader still has to work out what it means. A better title states the takeaway, so the chart becomes the evidence.</p>
 <table class="tbl"><thead><tr><th>Descriptive title</th><th>Takeaway title</th></tr></thead><tbody>
@@ -316,16 +318,16 @@ GROUP BY c.city;</code></pre>
             ['"Orders by city, 2026"', 1, 'Describes the chart without saying what it shows.'],
             ['"Pune overtook Jaipur as our largest city in August"', 0, 'States the point and when it happened.'],
             ['"Monthly return rate trend"', 1, 'A label, not a message.'],
-            ['"Free shipping lifted average order value by ₹180"', 0, 'A clear takeaway with a number.'],
+            ['"Average order value rose ₹180 after free shipping began"', 0, 'A clear takeaway with a number, and it does not claim a cause it has not tested.'],
           ],
         },
       },
     ],
     checkpoint: [
-      { q: 'Tufte’s data-ink ratio says:', o: ['Use as much colour as possible', 'Most of a chart’s ink should show data', 'Always use 3D', 'Charts need borders'], a: 1, w: 'Remove what does not show data or help read it.' },
-      { q: 'What is the best way to draw attention to one bar?', o: ['Make every bar a different colour', 'Grey for all, one strong colour for the important bar', 'Add a 3D effect', 'Add more gridlines'], a: 1, w: 'A single contrast is noticed instantly.' },
-      { q: 'Which is a takeaway title?', o: ['"Sales by region"', '"The South region grew 22%, twice as fast as the North"', '"Q3 data"', '"Chart 4"'], a: 1, w: 'It states the finding and the key number.' },
-      { q: 'Why avoid red versus green as the only difference?', o: ['They print badly', 'Many people, often men, have red-green colour vision deficiency', 'They are not brand colours', 'They are too bright'], a: 1, w: 'Use labels or a colour-blind-safe pair like blue and orange.' },
+      { q: 'Tufte’s data-ink ratio says:', o: ['Charts should use as few colours as possible', 'Most of a chart’s ink should show data', 'Every data point should carry a label', 'Charts should be as small as possible'], a: 1, w: 'Remove what does not show data or help read it.' },
+      { q: 'What is the best way to draw attention to one bar?', o: ['Give every bar a different colour and add a legend', 'Grey for all, one strong colour for the important bar', 'Make the important bar red and the others green', 'Put the important bar first and add an arrow legend'], a: 1, w: 'A single contrast is noticed instantly.' },
+      { q: 'Which is a takeaway title?', o: ['"Sales by region, Q3 versus Q2 (₹ lakh)"', '"The South region grew 22%, twice as fast as the North"', '"Regional sales growth: Q3 performance review"', '"Q3 sales growth rate by region, all channels"'], a: 1, w: 'It states the finding and the key number.' },
+      { q: 'Why avoid red versus green as the only difference?', o: ['Red and green rarely fit a brand palette', 'Many people, often men, have red-green colour vision deficiency', 'Red and green carry different meanings across cultures and confuse international readers', 'Bright red and green compete with the data for the reader’s attention'], a: 1, w: 'Use labels or a colour-blind-safe pair like blue and orange.' },
     ],
   },
 ];
