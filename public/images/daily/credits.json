@@ -416,5 +416,15 @@
   "provider": "flickr",
   "w": 1024,
   "h": 768
+ },
+ "2026-12-14": {
+  "credit": "mckaysavage",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "sourceUrl": "https://www.flickr.com/photos/56796376@N00/3987043646",
+  "title": "India - Koyambedu Market - Onions 06",
+  "provider": "flickr",
+  "w": 1024,
+  "h": 768
  }
 }
