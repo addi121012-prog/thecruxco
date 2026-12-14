@@ -4,6 +4,7 @@ import { COURSE_CONTENT } from '../../../courses/index';
 import { EXAMS } from '../../../server/career/exams';
 import { careerContext, isEnrolled } from '../../../server/career/core';
 import { first } from '../../../server/db';
+import { safeJson } from '../../../server/security';
 import '../../../styles/global.css';
 import '../../../styles/career.css';
 import '../../../styles/learn.css';
@@ -28,7 +29,7 @@ const data = {
   user: { name: user.name || '', email: user.email },
   cert: cert ? { code: cert.code, score: cert.score } : null,
 };
-const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const json = safeJson(data);
 ---
 <!doctype html>
 <html lang="en">

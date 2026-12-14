@@ -13,3 +13,15 @@ export async function rateLimit(db: any, bucket: string, max: number, windowMs: 
     return true;
   } catch { return true; }
 }
+
+// ---- Failure counters (for logins and password resets) ----------------------------------------
+// Counts only failed attempts, so a person who gets their password right is never locked out by their own successes.
+export async function failureCount(db: any, bucket: string, windowMs: number): Promise<number> {
+  try {
+    const r: any = await db.prepare('SELECT COUNT(*) c FROM rate_events WHERE bucket=? AND created_at>=?').bind(bucket, Date.now() - windowMs).first();
+    return Number(r?.c || 0);
+  } catch { return 0; }
+}
+export async function recordFailure(db: any, bucket: string): Promise<void> {
+  try { await db.prepare('INSERT INTO rate_events (id,bucket,created_at) VALUES (?,?,?)').bind(uid('rl'), bucket, Date.now()).run(); } catch { /* best effort */ }
+}

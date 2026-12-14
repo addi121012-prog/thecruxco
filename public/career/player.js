@@ -396,7 +396,7 @@
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || 'Could not grade'); return d; }); })
         .then(function (d) {
           if (d.passed) { D.cert = { code: d.code, score: Math.max(d.pct, D.cert ? D.cert.score : 0) }; D.user.name = name; }
-          var res = '<div class="lx-result' + (d.passed ? ' pass' : '') + '"><h2>' + d.score + ' / ' + d.total + ' (' + d.pct + '%)' + (d.passed ? ' · Passed' : ' · Not yet') + '</h2>' +
+          var res = '<div class="lx-result' + (d.passed ? ' pass' : '') + '"><h2>' + (d.passed ? d.score + ' / ' + d.total + ' (' + d.pct + '%) · Passed' : 'Not yet · you scored ' + d.band + '% to ' + (d.band + 9) + '%') + '</h2>' +
             (d.passed ? '<p>Congratulations! Your certificate has been issued.</p><a class="cx-btn" href="/career/certificate/' + encodeURIComponent(d.code) + '/">View your certificate</a>'
               : '<p style="margin:0">You need ' + d.passMark + '% to pass. Revise these modules, then try again:</p><ul>' + d.review.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><div class="ex-act"><button type="button" class="cx-btn" id="lx-retake">Retake exam</button></div>') + '</div>';
           document.getElementById('lx-res').innerHTML = res;

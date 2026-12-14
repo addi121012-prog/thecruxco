@@ -14,6 +14,8 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const body = await readBody(request);
     const email = vEmail(body.email);
     const career = body.ctx === 'career';
+    // At most 3 reset emails per address per hour, so nobody can use this to flood someone's inbox.
+    if (!(await rateLimit(db, 'resetmail:' + email, 3, 3600000))) return ok({ message: 'If that email has an account, a reset link is on its way.' });
     const user: any = await first(db, 'SELECT * FROM users WHERE email=?', [email]);
     if (user) {
       const tk = token(24);

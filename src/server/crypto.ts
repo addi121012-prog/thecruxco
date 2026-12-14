@@ -31,3 +31,11 @@ export async function verifyPassword(password: string, stored: string): Promise<
     return diff === 0;
   } catch { return false; }
 }
+
+// Burns the same time as a real password check, so "no such account" cannot be told apart from "wrong password" by timing.
+let dummyHash: Promise<string> | null = null;
+export async function verifyUnknownUser(password: string): Promise<false> {
+  dummyHash = dummyHash || hashPassword('crux-dummy-password-for-timing');
+  await verifyPassword(password, await dummyHash);
+  return false;
+}

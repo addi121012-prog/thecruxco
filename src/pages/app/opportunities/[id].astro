@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../../../server/security';
 import App from '../../../layouts/App.astro';
 import { getDB, first, all } from '../../../server/db';
 export const prerender = false;
@@ -123,10 +124,10 @@ const PS_FIELDS = [
     </div>
   </div>
 
-  <script type="application/json" id="memdata" set:html={JSON.stringify(members)}></script>
-  <script type="application/json" id="oppdata" set:html={JSON.stringify(opp)}></script>
-  <script type="application/json" id="propdata" set:html={JSON.stringify(proposals)}></script>
-  <script type="application/json" id="taskdata" set:html={JSON.stringify(tasks)}></script>
+  <script type="application/json" id="memdata" set:html={safeJson(members)}></script>
+  <script type="application/json" id="oppdata" set:html={safeJson(opp)}></script>
+  <script type="application/json" id="propdata" set:html={safeJson(proposals)}></script>
+  <script type="application/json" id="taskdata" set:html={safeJson(tasks)}></script>
 
   <!-- Edit opp modal -->
   <div class="modal-backdrop" id="editModal"><div class="modal"><form id="editForm">

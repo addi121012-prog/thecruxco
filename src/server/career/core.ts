@@ -55,9 +55,11 @@ export async function enrol(db: any, userId: string, slug: string, orderId: stri
 }
 
 // Marks an order paid and enrols the buyer. Safe to call twice (browser + webhook).
-export async function settleOrder(db: any, rzpOrderId: string, rzpPaymentId: string | null) {
+export async function settleOrder(db: any, rzpOrderId: string, rzpPaymentId: string | null, paidPaise: number | null = null) {
   const o: any = await first(db, 'SELECT * FROM career_orders WHERE rzp_order_id=?', [rzpOrderId]);
   if (!o) return null;
+  // Never enrol on a payment that is smaller than the price we asked for.
+  if (paidPaise != null && paidPaise < o.amount_paise) { console.log('[career:settle] amount mismatch', rzpOrderId, paidPaise, o.amount_paise); return null; }
   if (o.status !== 'paid') {
     await run(db, "UPDATE career_orders SET status='paid', rzp_payment_id=COALESCE(?,rzp_payment_id), paid_at=? WHERE id=?", [rzpPaymentId, Date.now(), o.id]);
   }

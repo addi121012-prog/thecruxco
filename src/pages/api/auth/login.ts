@@ -2,9 +2,9 @@ import type { APIRoute } from 'astro';
 import { getDB, first, run } from '../../../server/db';
 import { readBody, ok, fail } from '../../../server/response';
 import { email as vEmail, str, ValidationError } from '../../../server/validate';
-import { verifyPassword } from '../../../server/crypto';
+import { verifyPassword, verifyUnknownUser } from '../../../server/crypto';
 import { createSession, sessionCookie, isSecure } from '../../../server/session';
-import { rateLimit, clientIp } from '../../../server/ratelimit';
+import { rateLimit, clientIp, failureCount, recordFailure } from '../../../server/ratelimit';
 export const prerender = false;
 export const POST: APIRoute = async ({ locals, request }) => {
   try {
@@ -14,7 +14,10 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const email = vEmail(body.email);
     const password = str(body.password, 200);
     const user: any = await first(db, 'SELECT * FROM users WHERE email=?', [email]);
-    if (!user || !(await verifyPassword(password, user.password_hash))) return fail('Invalid email or password', 401);
+    // Per-account lock: 8 wrong passwords in 15 minutes pauses logins for that account, whatever IP the guesses come from.
+    if ((await failureCount(db, 'loginfail:' + email, 900000)) >= 8) return fail('Too many wrong attempts for this account. Please wait 15 minutes, or reset your password.', 429);
+    const good = user ? await verifyPassword(password, user.password_hash) : await verifyUnknownUser(password);
+    if (!user || !good) { await recordFailure(db, 'loginfail:' + email); return fail('Invalid email or password', 401); }
     const s = await createSession(db, user.id);
     let redirect = '/app';
     const membership = await first(db, 'SELECT id FROM memberships WHERE user_id=? AND status=? LIMIT 1', [user.id, 'active']);

@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../server/security';
 import { SITE } from '../config/site';
 export interface Props {
   items: { name: string; href?: string }[];
@@ -27,5 +28,5 @@ const schema = {
       </li>
     ))}
   </ol>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={safeJson(schema)} />
 </nav>
