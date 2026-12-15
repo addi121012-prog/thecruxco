@@ -11,7 +11,7 @@ const first = COURSES.find((c) => c.status === 'live');
   <div class="cx-band"><section class="container-wide cx-hero cx-hero--solo">
     <span class="cx-eyebrow">The Crux</span>
     <h1>Cut <span class="cx-mark">through</span> the noise.</h1>
-    <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a daily read on India and the world, and a Sunday lifestyle section. <strong>All three are open.</strong></p>
+    <p class="cx-lede">The Crux is a growing family of things worth your time: professional courses, a daily read on India and the world, and daily lifestyle reads. <strong>All three are open.</strong></p>
     <div class="cx-actions">
       <a class="btn-solid" href="/career/">Open The Crux Career →</a>
       {first && <a class="cx-count" href="/career/#courses">New: <b>{first.title}</b> · ₹{TIER_PRICING[first.tier].price}</a>}
@@ -36,9 +36,9 @@ const first = COURSES.find((c) => c.status === 'live');
         <span class="cx-go">Read today's issue →</span>
       </a>
       <a class="cx-tile cx-tile--open" href="/lifestyle/">
-        <span class="cx-pill cx-pill--live">SUNDAYS</span>
+        <span class="cx-pill cx-pill--live">DAILY</span>
         <h3>The Crux Lifestyle</h3>
-        <p>One unhurried weekend read on food, health, money and travel.</p>
+        <p>Practical daily reads on what India is searching for: money, travel, tech and health.</p>
         <span class="cx-go">Read →</span>
       </a>
     </div>
