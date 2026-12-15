@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { first } from '../../../server/db';
 import { readBody, ok, fail } from '../../../server/response';
 import { str } from '../../../server/validate';
-import { careerContext, razorpayConfig, hmacHex, safeEqual, settleOrder } from '../../../server/career/core';
+import { careerContext, razorpayConfig, hmacHex, safeEqual, settleOrder, orderCourses } from '../../../server/career/core';
 export const prerender = false;
 // Called by the checkout page after Razorpay reports success. Verifies the signature, then enrols.
 export const POST: APIRoute = async ({ locals, request }) => {
@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const o: any = await first(db, 'SELECT * FROM career_orders WHERE rzp_order_id=? AND user_id=?', [orderId, user.id]);
     if (!o) return fail('Order not found', 404);
     await settleOrder(db, orderId, paymentId);
-    return ok({ redirect: `/career/learn/${o.course_slug}/?welcome=1` });
+    return ok({ redirect: `/career/learn/${orderCourses(o.course_slug)[0] || ''}/?welcome=1` });
   } catch (e) {
     console.log('[career:verify]', String(e));
     return fail('Could not confirm the payment. Please refresh in a minute.', 500);

@@ -305,6 +305,12 @@ export const BUNDLES: Bundle[] = [
   { slug: 'new-manager-kit', title: 'New Manager Kit', tagline: 'Lead your team, manage up and negotiate with confidence.', courses: ['people-management-leadership', 'stakeholder-communication', 'soft-skills-career-growth'], price: 1699 },
   { slug: 'pm-career-track', title: 'PM Career Track', tagline: 'Product, project and data skills for a product or project role.', courses: ['product-management', 'project-management', 'data-storytelling'], price: 2499 },
 ];
+// Bundle checkout is live in code. Set to false to hide the buy buttons again.
+export const BUNDLE_CHECKOUT = true;
+export const BUNDLE_PREFIX = 'bundle:';
+export function getBundle(slug: string): Bundle | undefined {
+  return BUNDLES.find((b) => b.slug === slug);
+}
 export function bundleValue(b: Bundle) {
   return b.courses.reduce((sum, s) => { const c = getCourse(s); return sum + (c ? TIER_PRICING[c.tier].price : 0); }, 0);
 }
