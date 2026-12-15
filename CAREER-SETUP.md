@@ -4,6 +4,8 @@
 - `/career/`: USP, course catalog with launch-offer prices, syllabus, FAQ
 - `/career/signup/`, `/career/login/`, `/career/forgot-password/`: learner accounts (same `users` table as before)
 - `/career/checkout/<course>/`: login required, then Razorpay payment
+- `/career/checkout/bundle/<bundle>/`: bundle checkout (enrols every course in the bundle). Turn off with `BUNDLE_CHECKOUT` in `src/config/career.ts`
+- `/api/career/reconcile`: if the browser can't confirm a payment, checkout asks the server to check with Razorpay directly
 - `/career/learn/<course>/`: course player, progress saved to D1 after every action
 - `/career/certificate/<ID>/`: public certificate verification page
 - `/terms/`, `/refund-policy/` (Razorpay asks for these during KYC)
@@ -15,7 +17,7 @@ Prices live only in `src/config/career.ts`.
 1. Create an account at razorpay.com and submit KYC (live payments need approval).
 2. Dashboard → Account & Settings → API Keys → generate keys (Test first, Live after approval).
 3. Dashboard → Webhooks → add `https://thecruxco.com/api/career/webhook`
-   with events `payment.captured` and `order.paid`. Set a webhook secret.
+   with events `payment.captured`, `order.paid` and `payment.failed`. Set a webhook secret.
 
 ## 2. Cloudflare secrets (Workers → thecruxco → Settings → Variables and Secrets)
 | Name | Value |

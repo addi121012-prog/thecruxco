@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getDB } from '../../../server/db';
-import { ensureCareerSchema, razorpayConfig, hmacHex, safeEqual, settleOrder } from '../../../server/career/core';
+import { ensureCareerSchema, razorpayConfig, hmacHex, safeEqual, settleOrder, failOrder } from '../../../server/career/core';
 export const prerender = false;
-// Razorpay webhook (events: payment.captured, order.paid). Enrols the buyer even if
+// Razorpay webhook (events: payment.captured, order.paid, payment.failed). Enrols the buyer even if
 // they closed the browser before the checkout page could confirm.
 export const POST: APIRoute = async ({ locals, request }) => {
   const rz = razorpayConfig(locals);
@@ -19,6 +19,10 @@ export const POST: APIRoute = async ({ locals, request }) => {
       const db = getDB(locals);
       await ensureCareerSchema(db);
       await settleOrder(db, orderId, pay?.id || null, typeof pay?.amount === 'number' ? pay.amount : null);
+    } else if (evt.event === 'payment.failed' && orderId) {
+      const db = getDB(locals);
+      await ensureCareerSchema(db);
+      await failOrder(db, orderId);
     }
     return new Response('ok');
   } catch (e) {

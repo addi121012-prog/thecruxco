@@ -80,6 +80,16 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
       }
       function reset(msg) { btn.disabled = false; btn.textContent = btn.getAttribute('data-label'); if (msg) err.textContent = msg; }
       btn.setAttribute('data-label', btn.textContent);
+      // If the browser could not confirm, ask the server to check with Razorpay directly (up to 3 times).
+      function recheck(orderId, n, lastMsg) {
+        btn.textContent = 'Checking with Razorpay…';
+        setTimeout(function () {
+          post('/api/career/reconcile', { orderId: orderId }).then(function (d) {
+            if (d.paid) { location.href = d.redirect; return; }
+            if (n < 2) recheck(orderId, n + 1, lastMsg); else reset(lastMsg);
+          }).catch(function () { if (n < 2) recheck(orderId, n + 1, lastMsg); else reset(lastMsg); });
+        }, 3000 + n * 3000);
+      }
       if (!payReady) btn.disabled = true;
       btn.addEventListener('click', function () {
         err.textContent = ''; btn.disabled = true; btn.textContent = 'Opening payment…';
@@ -93,7 +103,7 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
             handler: function (res) {
               btn.textContent = 'Confirming payment…';
               post('/api/career/verify', res).then(function (d) { location.href = d.redirect; })
-                .catch(function (e) { reset(e.message); });
+                .catch(function (e) { recheck(o.orderId, 0, e.message); });
             },
             modal: { ondismiss: function () { reset(''); } },
           });

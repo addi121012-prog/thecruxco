@@ -1,4 +1,5 @@
 // The Crux Career: shared server helpers (schema, enrolments, HMAC, Razorpay).
+import { getBundle, BUNDLE_PREFIX } from '../../config/career';
 import { all, first, run, getEnv, getDB } from '../db';
 import { getSessionUser } from '../session';
 import { uid } from '../ids';
@@ -63,8 +64,31 @@ export async function settleOrder(db: any, rzpOrderId: string, rzpPaymentId: str
   if (o.status !== 'paid') {
     await run(db, "UPDATE career_orders SET status='paid', rzp_payment_id=COALESCE(?,rzp_payment_id), paid_at=? WHERE id=?", [rzpPaymentId, Date.now(), o.id]);
   }
-  await enrol(db, o.user_id, o.course_slug, o.id);
+  for (const slug of orderCourses(o.course_slug)) await enrol(db, o.user_id, slug, o.id);
   return o;
+}
+
+// Which course slugs an order unlocks: one course, or every course in a bundle.
+export function orderCourses(courseSlug: string): string[] {
+  if (courseSlug.startsWith(BUNDLE_PREFIX)) return getBundle(courseSlug.slice(BUNDLE_PREFIX.length))?.courses || [];
+  return [courseSlug];
+}
+
+// Marks an order failed (only while it is still unpaid). Used by the payment.failed webhook.
+export async function failOrder(db: any, rzpOrderId: string) {
+  await run(db, "UPDATE career_orders SET status='failed' WHERE rzp_order_id=? AND status='created'", [rzpOrderId]);
+}
+
+// Asks Razorpay directly whether an order has a captured payment. Used when the browser
+// confirmation failed and the webhook has not arrived yet.
+export async function razorpayCapturedPayment(keyId: string, keySecret: string, rzpOrderId: string): Promise<{ id: string; amount: number } | null> {
+  const res = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(rzpOrderId)}/payments`, {
+    headers: { authorization: 'Basic ' + btoa(`${keyId}:${keySecret}`) },
+  });
+  if (!res.ok) throw new Error('Razorpay lookup failed: ' + res.status);
+  const data: any = await res.json().catch(() => ({}));
+  const p = (data.items || []).find((x: any) => x && x.status === 'captured');
+  return p ? { id: String(p.id), amount: Number(p.amount) } : null;
 }
 
 // ---- Launch coupon ----------------------------------------------------
