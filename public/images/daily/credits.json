@@ -436,5 +436,15 @@
     "provider": "flickr",
     "w": 1024,
     "h": 683
+  },
+  "2026-12-15": {
+    "credit": "NASA / ISS Expedition 14 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss014e08744",
+    "title": "ISS014-E-08744: Mumbai Harbor, India",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1000
   }
 }
