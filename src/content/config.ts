@@ -22,7 +22,7 @@ const articles = defineCollection({
   }),
 });
 
-/* ---------------- The Crux Lifestyle (every Sunday) ---------------- */
+/* ---------------- The Crux Lifestyle (daily trending-topic reads) ---------------- */
 const lifestyle = defineCollection({
   type: 'content',
   schema: z.object({
