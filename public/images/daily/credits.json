@@ -446,5 +446,15 @@
     "provider": "nasa",
     "w": 1600,
     "h": 1000
+  },
+  "2026-12-16": {
+    "credit": "Haydn Blackey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/54549113@N00/53098211379",
+    "title": "Le Berlaymont - Brussels",
+    "provider": "flickr",
+    "w": 1023,
+    "h": 680
   }
 }
