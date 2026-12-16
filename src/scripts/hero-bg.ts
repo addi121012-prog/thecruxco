@@ -1,13 +1,14 @@
 // Vanta.js animated backgrounds behind section heroes.
 // Markup: <div class="vanta-layer" data-vanta="net-pink|net-green|fog-warm"> inside a .vanta-host.
-// Loaded only on larger screens, without reduce-motion or data saver,
+// Lighter settings on phones; off with reduce-motion or data saver,
 // and only runs while the hero is on screen. three.js is pulled in
 // lazily so it never blocks first paint.
 type VantaEffect = { destroy: () => void };
 type Factory = (o: object) => VantaEffect;
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wide = window.matchMedia('(min-width: 760px)').matches;
+const narrow = window.matchMedia('(max-width: 759px)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
 function hex(v: string, fallback: number): number {
@@ -72,12 +73,13 @@ function mount(host: HTMLElement) {
     effect = make({
       el: host,
       THREE,
-      mouseControls: true,
+      mouseControls: finePointer,
       touchControls: false,
       gyroControls: false,
       scale: 1,
       scaleMobile: 1,
       ...opts,
+      ...(narrow && 'points' in opts ? { points: 6, maxDistance: 18, spacing: 16 } : {}),
     });
     host.classList.add('is-on');
   };
@@ -99,6 +101,6 @@ function mount(host: HTMLElement) {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
-if (!reduce && wide && !saveData) {
+if (!reduce && !saveData) {
   document.querySelectorAll<HTMLElement>('[data-vanta]').forEach(mount);
 }

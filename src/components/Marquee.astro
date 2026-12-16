@@ -1,0 +1,16 @@
+---
+// Big scrolling word strip. GSAP drives it (speeds up with scroll);
+// with reduce-motion it simply sits still.
+interface Props { items: string[]; tone?: 'ink' | 'brand' | 'pink' }
+const { items, tone = 'ink' } = Astro.props;
+const run = [...items, ...items, ...items];
+---
+<div class={`mq mq--${tone}`} data-marquee aria-hidden="true">
+  <div class="mq__track">
+    {[0, 1].map(() => (
+      <div class="mq__set">
+        {run.map((t) => (<><span class="mq__item">{t}</span><span class="mq__star">✦</span></>))}
+      </div>
+    ))}
+  </div>
+</div>

@@ -44,22 +44,92 @@ function initLenis() {
   gsap.ticker.lagSmoothing(0);
 }
 
-function initHeroIntro() {
-  const hero = document.querySelector<HTMLElement>('.cx-hero, .ix-mast');
-  if (!hero) return;
-  const parts = hero.querySelectorAll(
-    '.cx-eyebrow, h1, .cx-lede, .cx-actions, .cx-hero__art, .ix-kicker, .ix-mast p, .ix-stats',
-  );
-  if (!parts.length) return;
-  gsap.from(parts, {
-    y: 34,
-    opacity: 0,
-    duration: 1,
-    ease: 'power4.out',
-    stagger: 0.1,
-    delay: 0.05,
-    clearProps: 'transform,opacity',
+// Wrap each word of a headline in a mask so it can rise into view.
+// Inline elements (the highlighter mark, italics) move as one word.
+function splitWords(h: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  const wrap = (node: Node) => {
+    const outer = document.createElement('span');
+    outer.className = 'sw';
+    const inner = document.createElement('span');
+    inner.className = 'sw__i';
+    outer.appendChild(inner);
+    node.parentNode!.insertBefore(outer, node);
+    inner.appendChild(node);
+    out.push(inner);
+  };
+  [...h.childNodes].forEach((n) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      const parts = (n.textContent || '').split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      const words: Text[] = [];
+      parts.forEach((p) => {
+        const t = document.createTextNode(p);
+        frag.appendChild(t);
+        if (p.trim()) words.push(t);
+      });
+      n.parentNode!.replaceChild(frag, n);
+      words.forEach(wrap);
+    } else if (n.nodeType === Node.ELEMENT_NODE) {
+      wrap(n);
+    }
   });
+  return out;
+}
+
+function initHeroIntro() {
+  const hero = document.querySelector<HTMLElement>('.cx-hero, .ix-mast, .st-head');
+  if (!hero) return;
+  const h1 = hero.querySelector<HTMLElement>('h1');
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  if (h1) {
+    h1.setAttribute('aria-label', h1.textContent?.replace(/\s+/g, ' ').trim() || '');
+    const words = splitWords(h1);
+    tl.from(words, { yPercent: 115, rotate: 4, duration: 1.1, stagger: 0.07 }, 0.05);
+  }
+  const rest = hero.querySelectorAll(
+    '.cx-eyebrow, .cx-lede, .cx-actions, .cx-hero__art, .ix-kicker, .ix-mast p, .ix-stats, .st-dek, .st-by, .st-mast',
+  );
+  if (rest.length) {
+    tl.from(rest, { y: 28, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity' }, 0.25);
+  }
+}
+
+// Big word strips: endless loop that speeds up (and flips) with scrolling.
+function initMarquees() {
+  document.querySelectorAll<HTMLElement>('[data-marquee] .mq__track').forEach((track) => {
+    const set = track.querySelector<HTMLElement>('.mq__set');
+    if (!set) return;
+    const tween = gsap.to(track, {
+      x: () => -set.offsetWidth,
+      duration: 28,
+      ease: 'none',
+      repeat: -1,
+      modifiers: { x: gsap.utils.unitize((x: number) => x % set.offsetWidth) },
+    });
+    let boost = gsap.to({}, {});
+    window.__lenis?.on('scroll', ({ velocity }: { velocity: number }) => {
+      const v = gsap.utils.clamp(-6, 6, velocity / 6);
+      boost.kill();
+      tween.timeScale(1 + Math.abs(v));
+      boost = gsap.to(tween, { timeScale: 1, duration: 0.8, ease: 'power2.out' });
+    });
+  });
+}
+
+// Story hero photo drifts slower than the page.
+function initParallax() {
+  const img = document.querySelector<HTMLElement>('.st-hero img');
+  if (!img) return;
+  const clip = document.createElement('div');
+  clip.className = 'st-hero__clip';
+  img.parentNode!.insertBefore(clip, img);
+  clip.appendChild(img);
+  gsap.fromTo(
+    img,
+    { scale: 1.12, yPercent: -4 },
+    { scale: 1.12, yPercent: 6, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } },
+  );
 }
 
 // Buttons lean gently toward the cursor (mouse/trackpad only).
@@ -83,7 +153,7 @@ function initMagnetic() {
 function initReveals() {
   const els = gsap.utils.toArray<HTMLElement>(REVEAL).filter((el) => !el.closest('.cx-hero'));
   if (!els.length) return;
-  gsap.set(els, { opacity: 0, y: 32 });
+  gsap.set(els, { opacity: 0, y: 56, rotateX: -14, scale: 0.96, transformPerspective: 900, transformOrigin: '50% 0%' });
   ScrollTrigger.batch(els, {
     start: 'top 92%',
     once: true,
@@ -91,11 +161,13 @@ function initReveals() {
       gsap.to(batch, {
         opacity: 1,
         y: 0,
-        duration: 0.75,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.9,
         ease: 'power3.out',
         stagger: 0.08,
         overwrite: true,
-        clearProps: 'transform,opacity',
+        clearProps: 'transform,opacity,transformPerspective',
       }),
   });
 
@@ -137,4 +209,6 @@ if (!reduce) {
   initReveals();
   initBackToTop();
   initMagnetic();
+  initMarquees();
+  initParallax();
 }

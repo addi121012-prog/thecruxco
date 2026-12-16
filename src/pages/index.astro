@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { COURSES, TIER_PRICING } from '../config/career';
 import '../styles/career.css';
+import Marquee from '../components/Marquee.astro';
 
 const desc = 'The Crux is a growing family of things worth your time. The Crux Career is open: short, hands-on professional courses with a verifiable certificate.';
 const first = COURSES.find((c) => c.status === 'live');
@@ -17,6 +18,7 @@ const first = COURSES.find((c) => c.status === 'live');
       {first && <a class="cx-count" href="/career/#courses">New: <b>{first.title}</b> · ₹{TIER_PRICING[first.tier].price}</a>}
     </div>
   </section></div>
+  <Marquee items={["Learn a skill", "Understand the day", "Live a little better"]} tone="ink" />
 
   <section class="container-wide cx-sec">
     <span class="cx-eyebrow">The Crux family</span>
