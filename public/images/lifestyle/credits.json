@@ -38,5 +38,15 @@
     "provider": "flickr",
     "w": 1024,
     "h": 682
+  },
+  "trending-recipes-2026-healthier-swaps": {
+    "credit": "simpleprovisions",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/80665970@N03/10152805073",
+    "title": "How to Make Bircher Muesli (Overnight Oats)",
+    "provider": "flickr",
+    "w": 1000,
+    "h": 667
   }
 }
