@@ -11,3 +11,5 @@ declare namespace App {
     session?: any;
   }
 }
+declare module "vanta/src/vanta.net.js";
+declare module "vanta/src/vanta.fog.js";

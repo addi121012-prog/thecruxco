@@ -1841,3 +1841,52 @@ h3 { font-size: 20px; margin: 24px 0 6px; }
 
 /* Phones: hide the not-yet-open sections so the header fits. */
 @media (max-width: 600px) { .nav a.nav-soon { display: none; } .nav { gap: 14px; } }
+
+/* ============================================================
+   Motion & polish layer (Lenis + GSAP + Vanta). Dec 2026.
+   ============================================================ */
+::selection { background: var(--brand); color: var(--brand-ink); }
+
+/* Vanta hero backgrounds */
+.vanta-host { position: relative; overflow: hidden; isolation: isolate; }
+.vanta-host > :not(.vanta-layer) { position: relative; z-index: 1; }
+.vanta-layer { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+.vanta-layer.is-on { opacity: 1; }
+.vanta-layer canvas { pointer-events: none; }
+
+/* Sticky glass header once the page scrolls */
+.site-header { position: sticky; top: 0; z-index: 50; transition: background-color .3s ease, box-shadow .3s ease, padding .3s ease; }
+.site-header.is-scrolled { padding: 9px 0; box-shadow: 0 10px 30px -18px rgba(4,20,13,.45); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+
+/* Nav: sliding underline */
+.nav a { position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.nav a:hover::after, .nav a.active::after { transform: scaleX(1); transform-origin: left; }
+
+/* Buttons: light sweep on hover */
+.btn-solid, .cx-btn { position: relative; overflow: hidden; isolation: isolate; will-change: transform; }
+.btn-solid::before, .cx-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.btn-solid:hover::before, .cx-btn:hover::before { transform: translateX(120%); }
+
+/* Cards: lift and shadow */
+.cx-tile, .ix-card, .home-latest__card, .cx-ccard { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .2s ease; }
+.cx-tile--open:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 8px 10px 0 var(--edge); }
+.ix-card img, .ix-lead__card img { transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+.ix-card, .ix-lead__card { overflow: visible; }
+.ix-card:hover img, .ix-lead__card:hover img { transform: scale(1.03); }
+.cx-ccard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -18px rgba(4,20,13,.45); }
+.cx-ccard--live:hover { box-shadow: 0 0 0 3px #3DDC9B, 0 26px 50px rgba(0,168,107,.32); }
+.home-latest__card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(4,20,13,.35); }
+
+/* Arrow nudge on "Enter →" style links */
+.cx-go { display: inline-block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.cx-tile:hover .cx-go { transform: translateX(6px); }
+
+/* Scroll progress bar: brand gradient */
+.read-progress__bar { background: linear-gradient(90deg, var(--brand), #3DDC9B, var(--pink)) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vanta-layer { display: none; }
+  .nav a::after, .btn-solid::before, .cx-btn::before { transition: none; }
+  .cx-tile--open:hover, .cx-ccard:hover, .home-latest__card:hover, .ix-card:hover img, .ix-lead__card:hover img { transform: none; }
+}
