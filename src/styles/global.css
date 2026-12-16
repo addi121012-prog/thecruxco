@@ -1890,3 +1890,31 @@ h3 { font-size: 20px; margin: 24px 0 6px; }
   .nav a::after, .btn-solid::before, .cx-btn::before { transition: none; }
   .cx-tile--open:hover, .cx-ccard:hover, .home-latest__card:hover, .ix-card:hover img, .ix-lead__card:hover img { transform: none; }
 }
+
+/* Marquee strip */
+.mq { overflow: hidden; border-block: 2px solid var(--edge, var(--ink)); padding: 14px 0; white-space: nowrap; user-select: none; }
+.mq--ink { background: var(--ink); color: var(--paper); }
+.mq--brand { background: var(--brand); color: var(--brand-ink); }
+.mq--pink { background: var(--pink); color: var(--pink-ink); }
+.mq__track { display: flex; width: max-content; will-change: transform; }
+.mq__set { display: flex; align-items: center; flex-shrink: 0; }
+.mq__item { font-family: var(--sans); font-weight: 900; font-size: clamp(26px, 5vw, 56px); letter-spacing: -0.035em; line-height: 1; text-transform: uppercase; padding: 0 .35em; }
+.mq__star { font-size: clamp(18px, 3vw, 34px); color: var(--brand); padding: 0 .2em; }
+.mq--brand .mq__star { color: var(--brand-ink); }
+.mq--pink .mq__star { color: var(--brand); }
+.mq__item:nth-child(4n+3) { -webkit-text-stroke: 1.5px currentColor; color: transparent; }
+
+/* Split-word headline reveal */
+.sw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.sw > .sw__i { display: inline-block; will-change: transform; }
+
+/* Story hero image gets a soft parallax frame */
+.st-hero__clip { overflow: hidden; border-radius: 6px; }
+
+/* Home family tiles: one colour per brand */
+.cx-family .cx-tile--open:nth-child(2) { background: #04140D; color: #EAF5EF; }
+.cx-family .cx-tile--open:nth-child(2) p { color: #B9D3C6; }
+.cx-family .cx-tile--open:nth-child(2) .cx-pill--live { background: #3DDC9B; color: #04140D; }
+.cx-family .cx-tile--open:nth-child(2) .cx-go { color: #3DDC9B; }
+.cx-family .cx-tile--open:nth-child(3) { background: var(--pink); color: var(--pink-ink); }
+.cx-family .cx-tile--open:nth-child(3) p { color: var(--pink-ink); opacity: .85; }
