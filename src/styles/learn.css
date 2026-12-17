@@ -226,3 +226,12 @@
 .cap-opt:hover { border-color: var(--ink); }
 .cap-opt.on { border-color: var(--ink); background: color-mix(in srgb, var(--hl, #FFD84A) 28%, transparent); box-shadow: inset 0 0 0 1px var(--ink); }
 .cap-opt.on b { color: var(--ink); }
+
+/* One attempt per question: a locked answer stays visible, with the right one marked. */
+.ex-lock { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.ex-opt:disabled, .ex-chip:disabled { cursor: default; }
+.ex-opt:disabled:hover { border-color: var(--rule); }
+.ex-opt.right:disabled:hover { border-color: var(--ok, #1E7A4C); }
+.ex-opt.wrong:disabled:hover, .ex-chip.wrong:hover { border-color: var(--bad, #B4232A); }
+.ex-chip.right, .ex-chip.right:hover { border-color: var(--ok, #1E7A4C); background: color-mix(in srgb, var(--ok, #1E7A4C) 16%, var(--paper)); color: var(--ink); }
+.ex-chip.wrong { border-color: var(--bad, #B4232A); background: color-mix(in srgb, var(--bad, #B4232A) 12%, var(--paper)); color: var(--ink); }

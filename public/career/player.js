@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var D = JSON.parse(document.getElementById('cx-data').textContent);
-  var P = Object.assign({ done: {}, ex: {}, quiz: {}, cap: {}, last: '' }, D.progress || {});
-  ['done', 'ex', 'quiz', 'cap'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+  var P = Object.assign({ done: {}, ex: {}, quiz: {}, exA: {}, quizA: {}, cap: {}, last: '' }, D.progress || {});
+  ['done', 'ex', 'quiz', 'exA', 'quizA', 'cap'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
   var side = document.getElementById('lx-side');
   var view = document.getElementById('lx-view');
   var welcome = /[?&]welcome=1/.test(location.search);
@@ -16,6 +16,27 @@
     if (a >= 1e7) return '₹' + (n / 1e7).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' crore';
     if (a >= 1e5) return '₹' + (n / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' lakh';
     return '₹' + n.toLocaleString('en-IN');
+}
+
+  // Saved answers. P.exA[lessonExerciseId] and P.quizA[moduleId] each hold
+  // { a: { index: chosenOption }, c: 1 once the whole thing is locked in }, so a
+  // revisited exercise or checkpoint shows the learner's own choices again.
+  function slot(bag, id) {
+    var s = P[bag][id];
+    if (!s || typeof s !== 'object') s = {};
+    if (!s.a || typeof s.a !== 'object') s.a = {};
+    return s;
+  }
+  function keep(bag, id, s) { P[bag][id] = s; }
+  function hasAnswers(bag, id) {
+    var s = P[bag][id];
+    return !!(s && s.a && Object.keys(s.a).length);
+  }
+  function isPerm(a, n) {
+    if (!a || a.length !== n) return false;
+    var seen = {};
+    for (var i = 0; i < n; i++) { var v = a[i]; if (typeof v !== 'number' || v < 0 || v >= n || seen[v]) return false; seen[v] = 1; }
+    return true;
   }
 
   // ---------- structure ----------
@@ -85,84 +106,125 @@
   menuBtn.addEventListener('click', function () { var o = side.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
 
   // ---------- exercises ----------
-  function exBox(title, isDone) {
-    return el('<section class="ex"><div class="ex__head"><span>' + title + '</span><span class="st">' + (isDone ? 'Completed ✓' : 'Required to complete this lesson') + '</span></div><div class="ex__body"></div></section>');
+  function exBox(title, status) {
+    return el('<section class="ex"><div class="ex__head"><span>' + title + '</span><span class="st">' + esc(status) + '</span></div><div class="ex__body"></div></section>');
   }
-  function markEx(id, box) {
+  function markEx(id, box, status) {
     if (!P.ex[id]) { P.ex[id] = 1; save(); }
-    box.querySelector('.st').textContent = 'Completed ✓';
+    box.querySelector('.st').textContent = status || 'Completed \u2713';
     document.dispatchEvent(new Event('cx:exdone'));
   }
 
   function exSort(ex, id, box) {
-    var body = box.querySelector('.ex__body'), ans = {};
+    var body = box.querySelector('.ex__body'), st = slot('exA', id), ans = st.a, n = ex.items.length;
+    function answered() { return ex.items.filter(function (_, i) { return ans[i] != null; }).length; }
+    function score() { return ex.items.filter(function (it, i) { return ans[i] === it[1]; }).length; }
     function draw() {
-      var ok = 0, h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>';
+      var all = answered() === n;
+      var h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>' +
+        (all ? '' : '<p class="ex-lock">One attempt per item. Once you pick a bucket, it locks and the answer appears.</p>');
       ex.items.forEach(function (it, i) {
-        var v = ans[i], st = v == null ? '' : (v === it[1] ? 'right' : 'wrong');
-        if (st === 'right') ok++;
-        h += '<div class="ex-item ' + st + '"><p>' + esc(it[0]) + '</p><div class="ex-btns">' +
-          ex.buckets.map(function (b, bi) { return '<button type="button" class="ex-chip' + (v === bi ? ' sel' : '') + '" data-i="' + i + '" data-b="' + bi + '">' + esc(b) + '</button>'; }).join('') + '</div>' +
-          (st === 'wrong' ? '<div class="ex-why">Not quite. Think again.</div>' : '') +
-          (st === 'right' && it[2] ? '<div class="ex-why">' + esc(it[2]) + '</div>' : '') + '</div>';
+        var v = ans[i], locked = v != null, right = v === it[1];
+        h += '<div class="ex-item ' + (locked ? (right ? 'right' : 'wrong') : '') + '"><p>' + esc(it[0]) + '</p><div class="ex-btns">' +
+          ex.buckets.map(function (b, bi) {
+            var c = 'ex-chip';
+            if (locked) { if (bi === it[1]) c += ' right'; else if (v === bi) c += ' wrong'; } else if (v === bi) c += ' sel';
+            return '<button type="button" class="' + c + '" data-i="' + i + '" data-b="' + bi + '"' + (locked ? ' disabled' : '') + '>' + esc(b) + '</button>';
+          }).join('') + '</div>' +
+          (locked
+            ? '<div class="ex-why">' + (right ? 'Correct. ' : 'Not quite \u2014 it belongs under \u201c' + esc(ex.buckets[it[1]]) + '\u201d. ') + esc(it[2] || '') + '</div>'
+            : '') + '</div>';
       });
-      h += '<div class="ex-msg ' + (ok === ex.items.length ? 'good' : '') + '">' + ok + ' of ' + ex.items.length + ' correct' + (ok === ex.items.length ? '. Well done.' : '') + '</div>';
+      h += '<div class="ex-msg ' + (all ? 'good' : '') + '">' + (all
+        ? score() + ' of ' + n + ' correct. Read the answers above, then continue.'
+        : answered() + ' of ' + n + ' sorted') + '</div>';
       body.innerHTML = h;
-      if (ok === ex.items.length) markEx(id, box);
+      if (all) markEx(id, box, 'Completed \u2713 \u00b7 ' + score() + '/' + n + ' correct');
     }
-    body.addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (!b) return; ans[b.dataset.i] = Number(b.dataset.b); draw(); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-b]'); if (!b || b.disabled) return;
+      var i = Number(b.dataset.i); if (ans[i] != null) return; // one attempt only
+      ans[i] = Number(b.dataset.b);
+      st.c = answered() === n ? 1 : 0;
+      keep('exA', id, st); save(); draw();
+    });
     draw();
   }
 
   function exChoice(ex, id, box) {
-    var body = box.querySelector('.ex__body'), ans = {};
+    var body = box.querySelector('.ex__body'), st = slot('exA', id), ans = st.a, n = ex.questions.length;
+    function answered() { return ex.questions.filter(function (_, qi) { return ans[qi] != null; }).length; }
+    function score() { return ex.questions.filter(function (q, qi) { return ans[qi] === q.a; }).length; }
     function draw() {
-      var ok = 0, h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>';
+      var all = answered() === n;
+      var h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p>' +
+        (all ? '' : '<p class="ex-lock">One attempt per question. Once you pick, the answer locks and the explanation appears.</p>');
       ex.questions.forEach(function (q, qi) {
-        var v = ans[qi];
-        if (v === q.a) ok++;
+        var v = ans[qi], locked = v != null, right = v === q.a;
         h += '<div class="ex-q"><p>' + esc(q.q) + '</p>' + q.o.map(function (o, oi) {
           var c = 'ex-opt';
-          if (v === oi) c += oi === q.a ? ' right' : ' wrong';
-          return '<button type="button" class="' + c + '" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>';
-        }).join('') + (v != null ? '<div class="ex-why" style="color:' + (v === q.a ? 'var(--ok)' : 'var(--bad)') + '">' + (v === q.a ? 'Correct. ' : 'Not quite. Try another option. ') + (v === q.a ? esc(q.w) : '') + '</div>' : '') + '</div>';
+          if (locked) { if (oi === q.a) c += ' right'; else if (v === oi) c += ' wrong'; }
+          return '<button type="button" class="' + c + '" data-q="' + qi + '" data-o="' + oi + '"' + (locked ? ' disabled' : '') + '>' + esc(o) + '</button>';
+        }).join('') + (locked
+          ? '<div class="ex-why" style="color:' + (right ? 'var(--ok)' : 'var(--bad)') + '">' +
+            (right ? 'Correct. ' : 'Not quite \u2014 the right answer is \u201c' + esc(q.o[q.a]) + '\u201d. ') + esc(q.w) + '</div>'
+          : '') + '</div>';
       });
+      h += '<div class="ex-msg ' + (all ? 'good' : '') + '">' + (all
+        ? score() + ' of ' + n + ' correct. Read the explanations above, then continue.'
+        : answered() + ' of ' + n + ' answered') + '</div>';
       body.innerHTML = h;
-      if (ok === ex.questions.length) markEx(id, box);
+      if (all) markEx(id, box, 'Completed \u2713 \u00b7 ' + score() + '/' + n + ' correct');
     }
-    body.addEventListener('click', function (e) { var b = e.target.closest('[data-o]'); if (!b) return; ans[b.dataset.q] = Number(b.dataset.o); draw(); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-o]'); if (!b || b.disabled) return;
+      var qi = Number(b.dataset.q); if (ans[qi] != null) return; // one attempt only
+      ans[qi] = Number(b.dataset.o);
+      st.c = answered() === n ? 1 : 0;
+      keep('exA', id, st); save(); draw();
+    });
     draw();
   }
 
   function exRank(ex, id, box) {
-    var body = box.querySelector('.ex__body');
+    var body = box.querySelector('.ex__body'), st = slot('exA', id);
     var order = ex.items.map(function (_, i) { return i; }).reverse();
     if (order.length > 2) { var t = order[0]; order[0] = order[1]; order[1] = t; }
-    var tries = 0, reveal = !!P.ex[id], msg = '', good = false;
+    var saved = ex.items.map(function (_, p) { return st.a[p]; });
+    var checked = !!st.c;
+    if (isPerm(saved, ex.items.length)) order = saved; else checked = false;
+    function correct() { return order.every(function (ix, p) { return p === 0 || ex.items[order[p - 1]].score >= ex.items[ix].score; }); }
+    function rightOrder() {
+      return ex.items.map(function (it, i) { return i; }).sort(function (a, b) { return ex.items[b].score - ex.items[a].score; })
+        .map(function (i) { return ex.items[i].label; });
+    }
     function draw() {
-      var h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p><div class="ex-sub"><span>' + esc(ex.scoreLabel) + ' = ' + esc(ex.formula) + '</span></div>';
+      var good = checked && correct();
+      var h = '<p class="ex__prompt">' + esc(ex.prompt) + '</p><div class="ex-sub"><span>' + esc(ex.scoreLabel) + ' = ' + esc(ex.formula) + '</span></div>' +
+        (checked ? '' : '<p class="ex-lock">One attempt: put them in order, then check. The scores and the right order are revealed straight after.</p>');
       order.forEach(function (ix, p) {
         var it = ex.items[ix];
         h += '<div class="ex-rank"><b>' + (p + 1) + '</b><div><strong>' + esc(it.label) + '</strong><small>' + esc(it.meta) + '</small></div>' +
-          (reveal ? '<span class="sc">' + it.score + '</span>' : '<span></span>') +
-          '<div class="ex-mv"><button type="button" data-u="' + p + '"' + (p === 0 ? ' disabled' : '') + ' aria-label="Move up">↑</button><button type="button" data-d="' + p + '"' + (p === order.length - 1 ? ' disabled' : '') + ' aria-label="Move down">↓</button></div></div>';
+          (checked ? '<span class="sc">' + it.score + '</span>' : '<span></span>') +
+          '<div class="ex-mv"><button type="button" data-u="' + p + '"' + (checked || p === 0 ? ' disabled' : '') + ' aria-label="Move up">\u2191</button><button type="button" data-d="' + p + '"' + (checked || p === order.length - 1 ? ' disabled' : '') + ' aria-label="Move down">\u2193</button></div></div>';
       });
-      h += '<div class="ex-act"><button type="button" class="cx-btn" data-check>Check ranking</button><span class="ex-msg ' + (good ? 'good' : 'bad') + '">' + esc(msg) + '</span></div>';
+      var msg = !checked ? '' : good
+        ? 'Spot on. That is the order the evidence supports.'
+        : 'Not quite. Worked out as ' + ex.formula + ', the right order is: ' + rightOrder().join(' \u2192 ') + '.';
+      h += '<div class="ex-act">' + (checked ? '' : '<button type="button" class="cx-btn" data-check>Check ranking</button>') +
+        '<span class="ex-msg ' + (good ? 'good' : checked ? 'bad' : '') + '">' + esc(msg) + '</span></div>';
       body.innerHTML = h;
+      if (checked) markEx(id, box, good ? 'Completed \u2713 \u00b7 right order' : 'Completed \u2713 \u00b7 right order shown');
     }
     body.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
+      var b = e.target.closest('button'); if (!b || b.disabled || checked) return;
       if (b.hasAttribute('data-check')) {
-        tries++;
-        var ok = order.every(function (ix, p) { return p === 0 || ex.items[order[p - 1]].score >= ex.items[ix].score; });
-        good = ok;
-        if (ok) { reveal = true; msg = 'Spot on. That is the order the evidence supports.'; draw(); markEx(id, box); return; }
-        if (tries >= 2) { reveal = true; msg = 'Scores revealed. Reorder to match, then check again.'; }
-        else msg = 'Not yet. Work out ' + ex.formula + ' for each item.';
-        draw(); return;
+        checked = true; st.c = 1;
+        order.forEach(function (ix, p) { st.a[p] = ix; });
+        keep('exA', id, st); save(); draw(); return;
       }
       var p = b.dataset.u != null ? Number(b.dataset.u) : Number(b.dataset.d), q = b.dataset.u != null ? p - 1 : p + 1;
-      var t = order[p]; order[p] = order[q]; order[q] = t; msg = ''; draw();
+      var t = order[p]; order[p] = order[q]; order[q] = t; draw();
     });
     draw();
   }
@@ -303,7 +365,10 @@
       navFor(x, done ? 'Next →' : 'Mark complete and continue →', !ex || done || !!P.ex[exId]);
     if (ex) {
       var titles = { sort: 'Exercise · Sort it', choice: 'Exercise · Your call', rank: 'Exercise · Rank it', calc: 'Exercise · Run the numbers' };
-      var box = exBox(titles[ex.type], !!P.ex[exId]);
+      var credited = !!P.ex[exId], shown = hasAnswers('exA', exId) || ex.type === 'calc';
+      var box = exBox(titles[ex.type], credited
+        ? (shown ? 'Completed \u2713' : 'Completed earlier \u00b7 answers were not saved then')
+        : 'Required to complete this lesson');
       document.getElementById('lx-ex').appendChild(box);
       ({ sort: exSort, choice: exChoice, rank: exRank, calc: exCalc })[ex.type](ex, exId, box);
       if (!done && !P.ex[exId]) document.getElementById('lx-hint').textContent = 'Finish the exercise to continue';
@@ -320,12 +385,15 @@
   }
 
   function showCheck(x) {
-    var m = x.m, need = passNeed(m), ans = {}, graded = false;
+    // Answers and the graded state are saved, so coming back to a finished
+    // checkpoint shows what you chose, not a blank form with a "passed" badge.
+    var m = x.m, need = passNeed(m), st = slot('quizA', m.id), ans = st.a, graded = !!st.c;
     var lessonsLeft = m.lessons.filter(function (l) { return !P.done[l.id]; });
     function draw() {
       var score = 0;
       var h = hero(x, 'Module checkpoint', m.checkpoint.length + ' questions · get ' + need + ' right to pass' + (quizPassed(m) ? ' · Passed ✓ (best ' + P.quiz[m.id] + '/' + m.checkpoint.length + ')' : ''));
       if (lessonsLeft.length) h += '<div class="lx-banner" style="background:var(--card);color:var(--ink)"><b>Tip</b>You still have ' + lessonsLeft.length + ' lesson(s) to finish in this module. You can take the checkpoint now, but the module completes only when all lessons are done too.</div>';
+      if (!graded && quizPassed(m) && !hasAnswers('quizA', m.id)) h += '<div class="lx-banner" style="background:var(--card);color:var(--ink)"><b>Already passed</b>You passed this checkpoint earlier, before answers were saved, so the form below is blank. Your best score stays either way. Take it again whenever you want to see the answers and explanations.</div>';
       h += '<div class="ex"><div class="ex__body">';
       m.checkpoint.forEach(function (q, qi) {
         var v = ans[qi]; if (graded && v === q.a) score++;
@@ -345,16 +413,23 @@
         h += '<div class="lx-nav"><span class="lx-hint" id="lx-hint"></span><button class="cx-btn" type="button" id="lx-grade">Submit answers</button></div>';
       }
       view.innerHTML = h;
-      if (graded) document.getElementById('lx-retry').onclick = function () { ans = {}; graded = false; draw(); window.scrollTo(0, 0); };
+      if (graded) document.getElementById('lx-retry').onclick = function () {
+        Object.keys(ans).forEach(function (k) { delete ans[k]; });
+        st.c = 0; graded = false; delete P.quizA[m.id]; save(); draw(); window.scrollTo(0, 0);
+      };
       else document.getElementById('lx-grade').onclick = function () {
         if (Object.keys(ans).length < m.checkpoint.length) { document.getElementById('lx-hint').textContent = 'Answer all ' + m.checkpoint.length + ' questions first'; return; }
-        graded = true;
+        graded = true; st.c = 1; keep('quizA', m.id, st);
         var s = m.checkpoint.filter(function (q, qi) { return ans[qi] === q.a; }).length;
-        if (s > (P.quiz[m.id] || 0)) { P.quiz[m.id] = s; save(); }
+        if (s > (P.quiz[m.id] || 0)) P.quiz[m.id] = s;
+        save();
         draw(); renderSide(x.id);
       };
     }
-    view.onclick = function (e) { var b = e.target.closest('[data-o]'); if (!b || graded || b.disabled) return; ans[b.dataset.q] = Number(b.dataset.o); draw(); };
+    view.onclick = function (e) {
+      var b = e.target.closest('[data-o]'); if (!b || graded || b.disabled) return;
+      ans[b.dataset.q] = Number(b.dataset.o); keep('quizA', m.id, st); save(); draw();
+    };
     draw();
     renderSide(x.id);
   }
