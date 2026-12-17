@@ -59,7 +59,7 @@ const articleSchema = type === 'article' && pubDate ? {
   dateModified: pubDate.toISOString(),
   ...(image ? { image: [image] } : {}),
   author: isTeam
-    ? { '@type': 'Organization', name: author ?? SITE.name, url: `${SITE.url}/about/` }
+    ? { '@type': 'Organization', name: author ?? SITE.name, url: `${SITE.url}/about/#the-crux-desk` }
     : { '@type': 'Person', name: author },
   publisher,
   mainEntityOfPage: {
