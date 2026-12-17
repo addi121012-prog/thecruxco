@@ -456,5 +456,15 @@
     "provider": "flickr",
     "w": 1023,
     "h": 680
+  },
+  "2026-12-17": {
+    "credit": "NASA / ISS Expedition 58 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss058e005276",
+    "title": "The lights of the northern European cities",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1066
   }
 }
