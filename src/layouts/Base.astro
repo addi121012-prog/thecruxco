@@ -35,7 +35,20 @@ const {
   ogImage,
 } = Astro.props;
 
-const fullTitle = title === SITE.name ? `${SITE.brand} — ${SITE.tagline}` : `${title} · ${SITE.brand}`;
+// Keep the brand suffix only while the whole title still fits Google's ~60 characters.
+const branded = `${title} · ${SITE.brand}`;
+const fullTitle = title === SITE.name ? `${SITE.brand} — ${SITE.tagline}` : (branded.length <= 60 ? branded : title);
+// Search results cut descriptions at ~160 characters: end on a whole sentence or word instead.
+function clip(text: string, max = 158): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '));
+  if (stop > 80) return cut.slice(0, stop + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '…';
+}
+const metaDescription = clip(description);
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).toString() : `${SITE.url}/og-image.png`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const isArticle = ogType === 'article';
 ---
@@ -46,7 +59,7 @@ const isArticle = ogType === 'article';
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="generator" content={Astro.generator} />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={metaDescription} />
   <meta name="keywords" content={keywords.join(', ')} />
   <meta name="author" content={author ?? 'TheCruxCo Editorial'} />
   <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
@@ -55,26 +68,25 @@ const isArticle = ogType === 'article';
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />}
-  {ogImage && <meta name="twitter:card" content="summary_large_image" />}
   <slot name="head" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
 
   {/* Open Graph */}
   <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={metaDescription} />
   <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonical} />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:locale" content="en_IN" />
-  {!ogImage && <><meta property="og:image" content={`${SITE.url}/og-image.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+  <meta property="og:image" content={ogImageUrl} />
+  {!ogImage && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
   {isArticle && pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
 
   {/* Twitter */}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={`${SITE.url}/og-image.png`} />
+  <meta name="twitter:description" content={metaDescription} />
+  <meta name="twitter:image" content={ogImageUrl} />
 
   {/* JSON-LD structured data (pages can opt out with autoSchema={false}) */}
   {autoSchema && <StructuredData
@@ -84,6 +96,7 @@ const isArticle = ogType === 'article';
     pubDate={pubDate}
     author={author}
     url={canonical}
+    image={ogImageUrl}
   />}
 
   {/* FOUC-prevention: set theme attribute before paint based on localStorage. */}
