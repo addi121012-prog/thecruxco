@@ -95,28 +95,6 @@ function initHeroIntro() {
   }
 }
 
-// Big word strips: endless loop that speeds up (and flips) with scrolling.
-function initMarquees() {
-  document.querySelectorAll<HTMLElement>('[data-marquee] .mq__track').forEach((track) => {
-    const set = track.querySelector<HTMLElement>('.mq__set');
-    if (!set) return;
-    const tween = gsap.to(track, {
-      x: () => -set.offsetWidth,
-      duration: 28,
-      ease: 'none',
-      repeat: -1,
-      modifiers: { x: gsap.utils.unitize((x: number) => x % set.offsetWidth) },
-    });
-    let boost = gsap.to({}, {});
-    window.__lenis?.on('scroll', ({ velocity }: { velocity: number }) => {
-      const v = gsap.utils.clamp(-6, 6, velocity / 6);
-      boost.kill();
-      tween.timeScale(1 + Math.abs(v));
-      boost = gsap.to(tween, { timeScale: 1, duration: 0.8, ease: 'power2.out' });
-    });
-  });
-}
-
 // Story hero photo drifts slower than the page.
 function initParallax() {
   const img = document.querySelector<HTMLElement>('.st-hero img');
@@ -193,14 +171,6 @@ function initBackToTop() {
   );
 }
 
-// Header gets a compact "glass" state once the page has scrolled.
-const header = document.querySelector<HTMLElement>('.site-header');
-if (header) {
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
 if (!reduce) {
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('has-motion');
@@ -209,6 +179,5 @@ if (!reduce) {
   initReveals();
   initBackToTop();
   initMagnetic();
-  initMarquees();
   initParallax();
 }
