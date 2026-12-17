@@ -12,6 +12,7 @@ export interface Props {
   pubDate?: Date;
   author?: string;
   url?: string;
+  image?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   pubDate,
   author,
   url,
+  image,
 } = Astro.props;
 
 const canonical = url ?? new URL(Astro.url.pathname, Astro.site).toString();
@@ -43,12 +45,10 @@ const websiteSchema = {
   url: SITE.url,
   description: SITE.description,
   publisher,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE.url}/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 };
+
+// Bylines like "The Crux Desk" are a team, not a person.
+const isTeam = !author || /crux|desk|editor/i.test(author);
 
 const articleSchema = type === 'article' && pubDate ? {
   '@context': 'https://schema.org',
@@ -57,10 +57,10 @@ const articleSchema = type === 'article' && pubDate ? {
   description,
   datePublished: pubDate.toISOString(),
   dateModified: pubDate.toISOString(),
-  author: {
-    '@type': 'Person',
-    name: author ?? 'The Editor',
-  },
+  ...(image ? { image: [image] } : {}),
+  author: isTeam
+    ? { '@type': 'Organization', name: author ?? SITE.name, url: `${SITE.url}/about/` }
+    : { '@type': 'Person', name: author },
   publisher,
   mainEntityOfPage: {
     '@type': 'WebPage',
