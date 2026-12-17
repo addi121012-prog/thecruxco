@@ -28,7 +28,7 @@ const faqs = [
         <p class="cx-lede">Short, practical courses for people building a career. No long lectures: every lesson explains the idea clearly, then hands you an exercise. Pay once, keep it forever.</p>
         <div class="cx-actions">
           <a class="cx-btn" href="#courses">Browse courses</a>
-          <a class="cx-btn cx-btn--ghost" href="/career/signup/" id="cx-hero-cta" data-signedout>Create free account</a>
+          <a class="cx-btn cx-btn--ghost" href="/career/signup/" id="cx-hero-cta">Create free account</a>
         </div>
       </div>
     </section>
@@ -160,7 +160,6 @@ const faqs = [
         if (enrolled.length) {
           cta.setAttribute('href', '/career/learn/' + encodeURIComponent(enrolled[0]) + '/');
           cta.textContent = 'Continue your course \u2192';
-          cta.removeAttribute('data-signedout');
         } else {
           cta.remove();
         }

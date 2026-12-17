@@ -21,10 +21,14 @@
   // Saved answers. P.exA[lessonExerciseId] and P.quizA[moduleId] each hold
   // { a: { index: chosenOption }, c: 1 once the whole thing is locked in }, so a
   // revisited exercise or checkpoint shows the learner's own choices again.
-  function slot(bag, id) {
+  // n is how many answer slots the content has now. Questions or items can be
+  // added, removed or reworded between visits, so anything that no longer fits
+  // is dropped rather than shown against the wrong question.
+  function slot(bag, id, n) {
     var s = P[bag][id];
     if (!s || typeof s !== 'object') s = {};
     if (!s.a || typeof s.a !== 'object') s.a = {};
+    if (typeof n === 'number') Object.keys(s.a).forEach(function (k) { if (!(Number(k) >= 0 && Number(k) < n)) delete s.a[k]; });
     return s;
   }
   function keep(bag, id, s) { P[bag][id] = s; }
@@ -116,7 +120,7 @@
   }
 
   function exSort(ex, id, box) {
-    var body = box.querySelector('.ex__body'), st = slot('exA', id), ans = st.a, n = ex.items.length;
+    var n = ex.items.length, body = box.querySelector('.ex__body'), st = slot('exA', id, n), ans = st.a;
     function answered() { return ex.items.filter(function (_, i) { return ans[i] != null; }).length; }
     function score() { return ex.items.filter(function (it, i) { return ans[i] === it[1]; }).length; }
     function draw() {
@@ -128,7 +132,7 @@
         h += '<div class="ex-item ' + (locked ? (right ? 'right' : 'wrong') : '') + '"><p>' + esc(it[0]) + '</p><div class="ex-btns">' +
           ex.buckets.map(function (b, bi) {
             var c = 'ex-chip';
-            if (locked) { if (bi === it[1]) c += ' right'; else if (v === bi) c += ' wrong'; } else if (v === bi) c += ' sel';
+            if (locked) { if (bi === it[1]) c += ' right'; else if (v === bi) c += ' wrong'; }
             return '<button type="button" class="' + c + '" data-i="' + i + '" data-b="' + bi + '"' + (locked ? ' disabled' : '') + '>' + esc(b) + '</button>';
           }).join('') + '</div>' +
           (locked
@@ -152,7 +156,7 @@
   }
 
   function exChoice(ex, id, box) {
-    var body = box.querySelector('.ex__body'), st = slot('exA', id), ans = st.a, n = ex.questions.length;
+    var n = ex.questions.length, body = box.querySelector('.ex__body'), st = slot('exA', id, n), ans = st.a;
     function answered() { return ex.questions.filter(function (_, qi) { return ans[qi] != null; }).length; }
     function score() { return ex.questions.filter(function (q, qi) { return ans[qi] === q.a; }).length; }
     function draw() {
@@ -187,7 +191,7 @@
   }
 
   function exRank(ex, id, box) {
-    var body = box.querySelector('.ex__body'), st = slot('exA', id);
+    var body = box.querySelector('.ex__body'), st = slot('exA', id, ex.items.length);
     var order = ex.items.map(function (_, i) { return i; }).reverse();
     if (order.length > 2) { var t = order[0]; order[0] = order[1]; order[1] = t; }
     var saved = ex.items.map(function (_, p) { return st.a[p]; });
@@ -387,7 +391,8 @@
   function showCheck(x) {
     // Answers and the graded state are saved, so coming back to a finished
     // checkpoint shows what you chose, not a blank form with a "passed" badge.
-    var m = x.m, need = passNeed(m), st = slot('quizA', m.id), ans = st.a, graded = !!st.c;
+    var m = x.m, need = passNeed(m), st = slot('quizA', m.id, m.checkpoint.length), ans = st.a;
+    var graded = !!st.c && Object.keys(ans).length === m.checkpoint.length;
     var lessonsLeft = m.lessons.filter(function (l) { return !P.done[l.id]; });
     function draw() {
       var score = 0;
