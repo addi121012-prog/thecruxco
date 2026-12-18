@@ -466,5 +466,15 @@
     "provider": "nasa",
     "w": 1600,
     "h": 1066
+  },
+  "2026-12-18": {
+    "credit": "NASA / ISS Expedition 64 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss064e046338",
+    "title": "iss064e046338: The Strait of Hormuz",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1067
   }
 }
