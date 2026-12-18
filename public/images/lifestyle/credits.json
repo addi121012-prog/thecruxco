@@ -68,5 +68,25 @@
     "provider": "flickr",
     "w": 1024,
     "h": 684
+  },
+  "learn-python-free-2027": {
+    "credit": "Markus Spiske",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+    "title": "Code on computer monitor (Unsplash)",
+    "provider": "wikimedia",
+    "w": 1600,
+    "h": 1067
+  },
+  "winter-hiking-safety-tips": {
+    "credit": "Bleezebub",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg",
+    "title": "Solang valley under snow, 2015",
+    "provider": "wikimedia",
+    "w": 1600,
+    "h": 1064
   }
 }
