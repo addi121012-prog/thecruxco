@@ -41,6 +41,21 @@ export const FREE_PREVIEW = false;
 // A person claims one seat; after that the code works for them on any course.
 export const LAUNCH_COUPON = { code: 'CRUXFIRST100', seats: 100, label: 'Founding 100' };
 
+// Private codes. Never shown anywhere in the UI, unlike LAUNCH_COUPON, which the
+// checkout page advertises with a seats-left bar.
+//   all   — one claim unlocks every live course, instead of just the one in hand.
+//   seats — how many people can ever claim it. Keep this small: a short code is
+//           easy to guess, and the cap is what bounds the damage if it leaks.
+//           Raise it, change the code, or delete the entry to revoke it.
+export interface Coupon { code: string; seats: number; label: string; all?: boolean }
+export const PRIVATE_COUPONS: Coupon[] = [
+  { code: 'SPECIAL_CRUX_26', seats: 25, label: 'Team and testers', all: true },
+];
+export function findCoupon(code: string): Coupon | null {
+  if (code === LAUNCH_COUPON.code) return LAUNCH_COUPON;
+  return PRIVATE_COUPONS.find((c) => c.code === code) || null;
+}
+
 export interface Course {
   slug: string;
   title: string;

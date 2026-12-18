@@ -23,6 +23,24 @@ const isSignup = mode === 'signup';
     var next = new URLSearchParams(location.search).get('next') || '';
     var swap = document.getElementById('cx-swap');
     if (next && swap) swap.href += '?next=' + encodeURIComponent(next);
+    // Already signed in? Neither form has anything to offer, and a signed-in
+    // visitor must not be invited to create a second account.
+    fetch('/api/career/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.user) return;
+      var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var enrolled = d.enrolled || [];
+      // Same rule as safeNext() on the server (src/server/career/next.ts): back
+      // into /career/ only. A bare "starts with /" test would let /\evil.com
+      // through, which browsers resolve as an absolute URL off the site.
+      var onward = /^\/career\/[A-Za-z0-9\-\/#]*$/.test(next) ? next : '';
+      var go = onward || (enrolled.length ? '/career/learn/' + encodeURIComponent(enrolled[0]) + '/' : '/career/');
+      var panel = document.querySelector('.cx-panel');
+      if (!panel) return;
+      panel.innerHTML = '<h2>You\u2019re already signed in</h2>' +
+        '<p class="sub">You\u2019re signed in as ' + esc(d.user.name || d.user.email) + '.' + (mode === 'signup' ? ' No need to create another account.' : '') + '</p>' +
+        '<a class="cx-btn cx-btn--block" href="' + esc(go) + '">' + (onward ? 'Continue' : enrolled.length ? 'Go to your course' : 'Browse courses') + '</a>' +
+        '<p class="cx-alt">Not you? <a href="/api/career/auth/logout">Log out</a></p>';
+    }).catch(function () {});
     var f = document.getElementById('cx-auth'), err = document.getElementById('cx-err');
     f.addEventListener('submit', async function (e) {
       e.preventDefault(); err.textContent = '';
