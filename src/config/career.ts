@@ -39,6 +39,13 @@ export const FREE_PREVIEW = false;
 
 // Launch coupon: the first `seats` people who apply it get every course free (100% off).
 // A person claims one seat; after that the code works for them on any course.
+// Accounts that may see merchant-only notices (test-mode payment hints etc.).
+// Everyone else sees the normal page, whatever mode the gateway is in.
+export const ADMIN_EMAILS: string[] = ['addi121012@gmail.com', 'hello@thecruxco.com'];
+export function isAdmin(email?: string | null): boolean {
+  return !!email && ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
+
 export const LAUNCH_COUPON = { code: 'CRUXFIRST100', seats: 100, label: 'Founding 100' };
 
 // Private codes. Never shown anywhere in the UI, unlike LAUNCH_COUPON, which the

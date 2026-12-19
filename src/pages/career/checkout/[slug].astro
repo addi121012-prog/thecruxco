@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import CareerBar from '../../../components/CareerBar.astro';
-import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW, LAUNCH_COUPON } from '../../../config/career';
+import { getCourse, priceOf, OFFER_LABEL, FREE_PREVIEW, LAUNCH_COUPON, isAdmin } from '../../../config/career';
 import { careerContext, isEnrolled, razorpayConfig, couponSeatsLeft } from '../../../server/career/core';
 import '../../../styles/career.css';
 export const prerender = false;
@@ -16,7 +16,8 @@ if (await isEnrolled(db, user.id, slug)) return Astro.redirect(`/career/learn/${
 const p = priceOf(course);
 const rz = razorpayConfig(Astro.locals);
 const payReady = !!(rz.keyId && rz.keySecret);
-const testMode = rz.keyId.startsWith('rzp_test_');
+// Test-mode payment hints are merchant-only: never shown to buyers on the live site.
+const testMode = rz.keyId.startsWith('rzp_test_') && isAdmin(user?.email);
 const seatsLeft = await couponSeatsLeft(db, LAUNCH_COUPON.code, LAUNCH_COUPON.seats);
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 ---
