@@ -1,112 +1,220 @@
 ---
-import Base from '../../layouts/Base.astro';
-import CareerBar from '../../components/CareerBar.astro';
+import Section from '../../layouts/Section.astro';
 import { COURSES, BUNDLES, OFFER_LABEL, CAREER, CATEGORIES, COURSE_CATEGORY, priceOf, getCourse, bundleValue, BUNDLE_CHECKOUT } from '../../config/career';
 import { COURSE_CONTENT } from '../../courses/index';
-import '../../styles/career.css';
 
-const desc = 'The Crux Career: short, hands-on professional courses with exercises in every lesson, lifetime access and a verifiable certificate. Ten courses open now across product, AI, leadership, data, projects, growth and career skills.';
+const desc = 'The Crux Career: short, hands-on courses for professionals and students, with an exercise in every lesson, lifetime access and a verifiable certificate. Ten courses open now across product, AI, leadership, data, projects, growth and career skills.';
 const live = COURSES.filter((c) => c.status === 'live');
 const soon = COURSES.filter((c) => c.status === 'soon');
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
-const faqs = [
+
+const totalLessons = COURSES.reduce((n, c) => n + c.lessons, 0);
+const totalModules = COURSES.reduce((n, c) => n + c.modules, 0);
+const lead = COURSES[0];
+
+const workflow = [
+  { k: 'Browse', h: 'Pick the course that matches the job you want',
+    p: 'Ten courses across product, AI, data, delivery, growth and communication. Every one lists what you will be able to do at the end, and who it is for — professionals and students alike — before you pay a rupee.' },
+  { k: 'Learn', h: 'Lessons that end in something you made',
+    p: 'Each lesson closes with an exercise you work rather than watch — sizing a market, ranking a backlog, reading a funnel. You get the reasoning back immediately, right or wrong.' },
+  { k: 'Check', h: 'Module checkpoints before you move on',
+    p: 'Four questions at the end of each module, three to pass. They are there to catch the thing you skimmed, not to pad the course out.' },
+  { k: 'Certify', h: 'A graded exam and a credential that verifies',
+    p: `A final exam with a ${CAREER.passMark}% pass mark. Clear it and you get a certificate carrying an ID that anyone — a recruiter, a manager — can check against our records.` },
+];
+
+const faqs: [string, string][] = [
   ['How long do I get access?', 'For as long as The Crux Career exists. You pay once, with no subscription and no expiry. Your progress is saved to your account, so you can stop and continue on any device.'],
   ['Are there videos?', 'No hour-long lectures. Each lesson is a 6 to 10 minute read with clear examples, followed by an exercise you do right there: sorting, ranking, calculating or choosing. You learn by doing it.'],
+  ['Do I need to be working already?', 'No. The courses are written for working professionals and for students. Every course page lists who it is built for, and several are aimed squarely at freshers and final-year students moving into their first role.'],
+  ['Do I need to know how to code?', 'Only for AI Engineering. Everything else — including AI for Professionals — is written for people in business roles who never open a terminal.'],
   ['How does the certificate work?', `Finish every module checkpoint to unlock the final exam. Score ${CAREER.passMark}% or more and you get a certificate with your name, score and a unique ID. Anyone can check it on its public verification page, so you can add it to LinkedIn or your CV.`],
+  ['What happens if I fail the exam?', `You can retake it. There is a limit of three attempts an hour and six a day, which exists to stop guessing rather than to stop you. The pass mark is ${CAREER.passMark}%.`],
   ['Is the certificate a university qualification?', 'No. It is a certificate of completion from The Crux that shows you finished the course and passed a graded exam. It is not a degree or a government-accredited qualification.'],
   ['How do I pay?', 'Securely through Razorpay: UPI, debit or credit card, netbanking or wallets. You get access the moment the payment goes through.'],
   ['Can I get a refund?', 'Yes. You get a full refund if you ask within 7 days of purchase, no questions asked.'],
 ];
 ---
-<Base title="The Crux Career" description={desc} keywords={['product management course', 'online PM course India', 'AI course for professionals', 'project management course', 'data storytelling course', 'people management course', 'stakeholder management course', 'critical thinking course', 'AI engineering course', 'growth marketing course', 'The Crux Career']}>
-  <CareerBar />
-  <div class="cx-band vanta-host"><div class="vanta-layer" data-vanta="net-pink" aria-hidden="true"></div><div class="container-wide">
-    <section class="cx-hero cx-hero--solo">
-      <div>
-        <span class="cx-eyebrow">The Crux Career</span>
-        <h1>Learn by <span class="cx-mark">doing</span>. Get certified.</h1>
-        <p class="cx-lede">Short, practical courses for people building a career. No long lectures: every lesson explains the idea clearly, then hands you an exercise. Pay once, keep it forever.</p>
-        <div class="cx-actions">
-          <a class="cx-btn" href="#courses">Browse courses</a>
-          <a class="cx-btn cx-btn--ghost" href="/career/signup/" id="cx-hero-cta">Create free account</a>
+<Section
+  title="The Crux Career"
+  description={desc}
+  keywords={['product management course', 'online PM course India', 'AI course for professionals', 'project management course', 'data storytelling course', 'people management course', 'stakeholder management course', 'critical thinking course', 'AI engineering course', 'growth marketing course', 'courses for students India', 'The Crux Career']}
+  fonts="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap"
+>
+  <header class="bar">
+    <a class="bar__mark" href="/career/">The Crux <span>Career</span></a>
+    <nav class="bar__nav" aria-label="Career">
+      <a href="#courses">Courses</a><a href="#bundles">Bundles</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="bar__acct" id="cx-acct">
+      <a class="bar__login" href="/career/login/">Log in</a>
+      <a class="bar__cta" href="/career/signup/">Sign up</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">For professionals and students</p>
+        <h1>Short courses that end in proof, not a playlist.</h1>
+        <p class="lede">
+          Ten practical courses built around work you produce yourself — whether you are already
+          working or still studying. Graded exams, verifiable certificates, and no video to sit through.
+        </p>
+        <div class="hero__btns">
+          <a class="btn btn--solid" href="#courses">See the {COURSES.length} courses</a>
+          <a class="btn btn--quiet" href="/career/signup/" id="cx-hero-cta">Create free account</a>
+        </div>
+        <p class="hero__fine">From {inr(499)} · lifetime access · certificate on a {CAREER.passMark}% pass · {OFFER_LABEL}</p>
+      </div>
+
+      {/* Representation of a lesson screen, drawn in CSS — not a screenshot. */}
+      <div class="shot" aria-hidden="true">
+        <div class="shot__chrome"><i></i><i></i><i></i><span>thecruxco.com/career/{lead.slug}/learn</span></div>
+        <div class="shot__body">
+          <aside class="shot__side">
+            <p class="shot__sideh">Modules</p>
+            <ul>
+              <li class="done">Understanding the problem</li>
+              <li class="done">Users and requirements</li>
+              <li class="now">Sizing the market</li>
+              <li>Prioritisation</li>
+              <li>Working with engineering</li>
+              <li>Launch and metrics</li>
+            </ul>
+            <div class="shot__bar"><span style="width:42%"></span></div>
+            <p class="shot__pct">11 of {lead.lessons} lessons</p>
+          </aside>
+          <div class="shot__main">
+            <p class="shot__crumb">Module 3 · Lesson 2</p>
+            <h4>Estimating a market from the bottom up</h4>
+            <p class="shot__p">25,000 clinics in the metros, each spending about ₹12,000 a year on software.
+              Work out the total addressable market, then the slice you could realistically serve.</p>
+            <div class="shot__ex">
+              <p class="shot__exh">Exercise · one attempt</p>
+              <label class="shot__field"><span>TAM</span><b>₹30 crore</b></label>
+              <label class="shot__field"><span>SAM</span><b>₹9 crore</b></label>
+              <label class="shot__field shot__field--open"><span>SOM</span><i></i></label>
+              <div class="shot__btn">Check my answer</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  </div></div>
-  <div class="container-wide">
 
-    <section class="cx-sec">
-      <div class="cx-usp">
-        <div><i>01</i><b>Learn by doing</b><p>Every lesson ends with an exercise built for that idea, not a passive video.</p></div>
-        <div><i>02</i><b>Short, not shallow</b><p>About 5 minutes a lesson including its exercise, with real examples and a task to try at work.</p></div>
-        <div><i>03</i><b>Pay once, no expiry</b><p>Lifetime access and your progress saved to your account on any device.</p></div>
-        <div><i>04</i><b>Verifiable certificate</b><p>Pass a graded final exam and get a certificate anyone can check online.</p></div>
-      </div>
+    <section class="proof">
+      <p class="proof__h">What is actually behind the catalogue</p>
+      <ul>
+        <li><b>{COURSES.length}</b> courses</li>
+        <li><b>{CATEGORIES.length}</b> career tracks</li>
+        <li><b>{totalModules}</b> modules</li>
+        <li><b>{totalLessons}</b> lessons with exercises</li>
+        <li><b>{CAREER.passMark}%</b> exam pass mark</li>
+        <li><b>ID</b> on every certificate</li>
+      </ul>
     </section>
 
-  </div>
-  <section class="cx-catalog" id="courses">
-    <div class="container-wide">
-      <div class="cx-catalog__head">
+    <section class="flow" id="how">
+      <div class="flow__sticky">
+        <p class="eyebrow">How it works</p>
+        <h2>One path, from picking a course to holding the certificate.</h2>
+        <p class="flow__note">
+          No cohort, no fixed start date, no live calls at an awkward hour. You move when you have
+          the time, and the system keeps your place.
+        </p>
+      </div>
+      <ol class="flow__list">
+        {workflow.map((w, i) => (
+          <li class="step">
+            <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="step__k">{w.k}</p>
+              <h3>{w.h}</h3>
+              <p class="step__p">{w.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cat" id="courses">
+      <div class="cat__head">
         <div>
-          <span class="cx-eyebrow">The course catalogue</span>
+          <p class="eyebrow">The course catalogue</p>
           <h2>{soon.length ? `${COURSES.length} courses. ${live.length} open now, ${soon.length} on the way.` : `${COURSES.length} courses, all open now.`}</h2>
-          <p class="cx-sub">{OFFER_LABEL} on every course. One payment, lifetime access, no subscription.</p>
         </div>
-        <div class="cx-stats">
-          <div><b>{COURSES.length}</b><span>courses</span></div>
-          <div><b>{CATEGORIES.length}</b><span>career tracks</span></div>
-          <div><b>50%</b><span>launch offer</span></div>
-        </div>
+        <p class="cat__note">{OFFER_LABEL} on every course. Major {inr(999)} · minor {inr(499)}. One payment, lifetime access.</p>
       </div>
-      <div class="cx-filters" role="group" aria-label="Filter courses by track">
-        <button type="button" class="cx-filter on" data-cat="all">All <span>{COURSES.length}</span></button>
-        {CATEGORIES.map((k) => <button type="button" class="cx-filter" data-cat={k.id} style={`--c:${k.color}`}><i></i>{k.name} <span>{COURSES.filter((c) => COURSE_CATEGORY[c.slug] === k.id).length}</span></button>)}
+
+      <div class="filters" role="group" aria-label="Filter courses by track">
+        <button type="button" class="filter on" data-cat="all">All <span>{COURSES.length}</span></button>
+        {CATEGORIES.map((k) => (
+          <button type="button" class="filter" data-cat={k.id} style={`--c:${k.color}`}>
+            <i></i>{k.name} <span>{COURSES.filter((c) => COURSE_CATEGORY[c.slug] === k.id).length}</span>
+          </button>
+        ))}
       </div>
-      <div class="cx-courses">
+
+      <div class="grid">
         {[...live, ...soon].map((c, i) => {
           const p = priceOf(c);
           const k = CATEGORIES.find((x) => x.id === COURSE_CATEGORY[c.slug]) || CATEGORIES[2];
           const isLive = c.status === 'live';
           const Tag = isLive ? 'a' : 'div';
           return (
-            <Tag class={'cx-ccard' + (isLive ? ' cx-ccard--live' : '')} href={isLive ? `/career/checkout/${c.slug}/` : undefined} data-course={isLive ? c.slug : undefined} data-cat={k.id} style={`--c:${k.color}`}>
-              <div class="cx-ccard__top">
-                <div class="cx-ccard__row"><span class="cx-cat">{k.name}</span><span class={'cx-state' + (isLive ? ' cx-state--live' : '')}>{isLive ? 'Open now' : 'Coming soon'}</span></div>
-                <span class="cx-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{c.title}</h3>
-                <p>{c.tagline}</p>
+            <Tag
+              class={'tile' + (isLive ? ' tile--live' : ' tile--soon')}
+              href={isLive ? `/career/checkout/${c.slug}/` : undefined}
+              data-course={isLive ? c.slug : undefined}
+              data-cat={k.id}
+              style={`--c:${k.color}`}
+            >
+              <div class="tile__top">
+                <span class="tile__cat">{k.name}</span>
+                <span class={'tile__state' + (isLive ? ' tile__state--live' : '')}>{isLive ? 'Open now' : 'Coming soon'}</span>
+                <span class="tile__num">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <div class="cx-ccard__meta">{isLive ? <><span>{c.modules} modules</span><span>{c.lessons} lessons</span><span>{c.hours}</span></> : <><span>{c.level}</span><span>Exercises</span><span>Certificate</span></>}</div>
-              <div class="cx-ccard__buy">
-                <div class="cx-price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{p.off}% off</em></div>
-                {isLive ? <span class="cx-btn" data-cta>Enrol now →</span> : <a class="cx-btn" href={`/career/checkout/bundle/${b.slug}/`} hidden={!BUNDLE_CHECKOUT}>Get the bundle</a>}
+              <h3 class="tile__title">{c.title}</h3>
+              <p class="tile__tag">{c.tagline}</p>
+              <ul class="tile__facts">
+                {isLive
+                  ? <><li>{c.modules} modules</li><li>{c.lessons} lessons</li><li>{c.hours}</li></>
+                  : <><li>{c.level}</li><li>Exercises</li><li>Certificate</li></>}
+              </ul>
+              <div class="tile__foot">
+                <span class="tile__price"><b>{inr(p.price)}</b><s>{inr(p.listPrice)}</s><em>{p.off}% off</em></span>
+                {isLive && <span class="tile__go" data-cta>Enrol now →</span>}
               </div>
             </Tag>
           );
         })}
       </div>
-    </div>
-  </section>
-  <div class="container-wide">
+    </section>
 
-    <section class="cx-sec" id="bundles">
-      <span class="cx-eyebrow">Bundles</span>
-      <h2>Learn more, pay less.</h2>
-      <p class="cx-sub">Bundles group courses that work best together, for less than buying them one by one.</p>
-      <div class="cx-bundles">
+    <section class="bundles" id="bundles">
+      <div class="cat__head">
+        <div>
+          <p class="eyebrow">Bundles</p>
+          <h2>Learn more, pay less.</h2>
+        </div>
+        <p class="cat__note">Bundles group courses that work best together, for less than buying them one by one.</p>
+      </div>
+      <div class="bgrid">
         {BUNDLES.map((b) => {
           const value = bundleValue(b);
           const off = Math.round((1 - b.price / value) * 100);
           return (
-            <div class="cx-bundle">
-              <div class="cx-bundle__head"><span class="cx-tag">{b.courses.length} courses</span><span class="cx-tag cx-tag--hl">Save {off}%</span></div>
+            <div class="bundle">
+              <div class="bundle__tags">
+                <span class="btag">{b.courses.length} courses</span>
+                <span class="btag btag--hl">Save {off}%</span>
+              </div>
               <h3>{b.title}</h3>
-              <p>{b.tagline}</p>
-              <ul>{b.courses.map((s) => <li>{getCourse(s)?.title}</li>)}</ul>
-              <div class="cx-card__buy" style="padding:16px 0 0">
-                <div class="cx-price"><b>{inr(b.price)}</b><s>{inr(value)}</s></div>
-                <a class="cx-btn" href={`/career/checkout/bundle/${b.slug}/`} hidden={!BUNDLE_CHECKOUT}>Get the bundle</a>
+              <p class="bundle__tag">{b.tagline}</p>
+              <ul class="bundle__list">{b.courses.map((s) => <li>{getCourse(s)?.title}</li>)}</ul>
+              <div class="bundle__foot">
+                <span class="tile__price"><b>{inr(b.price)}</b><s>{inr(value)}</s></span>
+                <a class="btn btn--solid btn--sm" href={`/career/checkout/bundle/${b.slug}/`} hidden={!BUNDLE_CHECKOUT}>Get the bundle</a>
               </div>
             </div>
           );
@@ -114,47 +222,350 @@ const faqs = [
       </div>
     </section>
 
-    {live.map((c) => {
-      const content = COURSE_CONTENT[c.slug];
-      if (!content) return null;
-      const n = content.modules.length;
-      const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-      return (
-        <section class="cx-sec">
-          <span class="cx-eyebrow">Inside the course</span>
-          <h2>{c.title}</h2>
-          <p class="cx-sub">{content.intro}</p>
-          <ul class="cx-outcomes">{c.outcomes.map((o) => <li>{o}</li>)}</ul>
-          <h3 style="font-family:var(--sans);font-size:17px;margin:28px 0 14px">The {words[n] || n} modules</h3>
-          <ol class="cx-syl">{content.modules.map((m) => <li><b>{m.title}</b><span>{m.summary}</span></li>)}</ol>
-          <p class="cx-fine">Built for: {c.forWho.join(' · ')}</p>
-        </section>
-      );
-    })}
-
-    <section class="cx-sec">
-      <span class="cx-eyebrow">How it works</span>
-      <h2>From sign-up to certificate</h2>
-      <ol class="cx-steps">
-        <li><b>Create an account</b>Free, takes 20 seconds.</li>
-        <li><b>Pay once</b>UPI, card or netbanking through Razorpay.</li>
-        <li><b>Learn and practise</b>At your pace. Progress saves automatically.</li>
-        <li><b>Pass and share</b>Clear the final exam, get your certificate.</li>
-      </ol>
+    <section class="inside">
+      <div class="cat__head">
+        <div>
+          <p class="eyebrow">Inside the courses</p>
+          <h2>Every module, before you buy.</h2>
+        </div>
+        <p class="cat__note">Open any course to read its full syllabus and who it is built for.</p>
+      </div>
+      <div class="syl">
+        {live.map((c) => {
+          const content = COURSE_CONTENT[c.slug];
+          if (!content) return null;
+          const k = CATEGORIES.find((x) => x.id === COURSE_CATEGORY[c.slug]) || CATEGORIES[2];
+          return (
+            <details class="course" style={`--c:${k.color}`}>
+              <summary>
+                <span class="course__cat">{k.name}</span>
+                <span class="course__title">{c.title}</span>
+                <span class="course__meta">{content.modules.length} modules</span>
+                <span class="course__x" aria-hidden="true"></span>
+              </summary>
+              <div class="course__body">
+                <p class="course__intro">{content.intro}</p>
+                <div class="course__cols">
+                  <div>
+                    <h4>What you will be able to do</h4>
+                    <ul class="course__out">{c.outcomes.map((o) => <li>{o}</li>)}</ul>
+                  </div>
+                  <div>
+                    <h4>The {content.modules.length} modules</h4>
+                    <ol class="course__mods">{content.modules.map((m) => <li><b>{m.title}</b><span>{m.summary}</span></li>)}</ol>
+                  </div>
+                </div>
+                <p class="course__for">Built for: {c.forWho.join(' · ')}</p>
+                <a class="btn btn--solid btn--sm" href={`/career/checkout/${c.slug}/`}>Enrol in {c.title.split(':')[0]} →</a>
+              </div>
+            </details>
+          );
+        })}
+      </div>
     </section>
 
-    <section class="cx-sec cx-faq">
-      <span class="cx-eyebrow">Questions</span>
-      <h2>Good to know</h2>
-      {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-      <p class="cx-fine">Read the <a href="/terms/">terms</a> and <a href="/refund-policy/">refund policy</a>. Questions? Write to <a href="mailto:hello@thecruxco.com">hello@thecruxco.com</a>.</p>
+    <section class="faq" id="faq">
+      <div class="faq__head">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know.</h2>
+        <p class="faq__fine">
+          Read the <a href="/terms/">terms</a> and <a href="/refund-policy/">refund policy</a>.
+          Questions? Write to <a href={`mailto:${CAREER.supportEmail}`}>{CAREER.supportEmail}</a>.
+        </p>
+      </div>
+      <div class="faq__list">
+        {faqs.map(([q, a]) => (
+          <details class="qa">
+            <summary>{q}<span class="qa__x" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
     </section>
-  </div>
+
+    <section class="close">
+      <h2>Pick one course. Finish it this week.</h2>
+      <p>Most people stall because they chose five things at once. Choose the one that maps to the
+        job you want next, and work through it.</p>
+      <div class="close__btns">
+        <a class="btn btn--solid" href="#courses">Browse the catalogue</a>
+        <a class="btn btn--quiet" href={`mailto:${CAREER.supportEmail}`}>Ask a question</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot__col foot__col--brand">
+        <p class="foot__mark">The Crux <span>Career</span></p>
+        <p class="foot__blurb">Practical courses for professionals and students, from the team behind The Crux Brief.</p>
+      </div>
+      <div class="foot__col"><p>Courses</p>
+        {COURSES.slice(0, 5).map((c) => <a href={`/career/checkout/${c.slug}/`}>{c.title.split(':')[0]}</a>)}
+      </div>
+      <div class="foot__col"><p>More courses</p>
+        {COURSES.slice(5).map((c) => <a href={`/career/checkout/${c.slug}/`}>{c.title.split(':')[0]}</a>)}
+      </div>
+      <div class="foot__col"><p>The Crux</p>
+        <a href="/">Home</a><a href="/articles/">The Brief</a><a href="/lifestyle/">Lifestyle</a>
+        <a href="/about">About</a><a href="/refund-policy/">Refunds</a><a href="/terms/">Terms</a><a href="/privacy">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <style>
+    :root {
+      --bg: #070A09; --panel: #0E1512; --panel2: #121B17;
+      --ink: #EEF4F1; --dim: #8A9A92; --acc: #3DDC9B;
+      --line: rgba(238,244,241,.10);
+      --ui: "Schibsted Grotesk", system-ui, sans-serif;
+    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--ui); -webkit-font-smoothing: antialiased; }
+    main { overflow-x: hidden; }
+    h1, h2, h3 { letter-spacing: -.03em; line-height: 1.08; margin: 0; }
+    .eyebrow { margin: 0 0 14px; color: var(--acc); font-size: 11.5px; font-weight: 650;
+      letter-spacing: .16em; text-transform: uppercase; }
+    section { padding-inline: clamp(20px, 5vw, 86px); }
+
+    .bar { position: sticky; top: 0; z-index: 700; display: flex; align-items: center; gap: 24px;
+      padding: 12px clamp(20px, 5vw, 86px); background: rgba(7,10,9,.88);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .bar__mark { color: var(--ink); text-decoration: none; font-weight: 750; font-size: 16px; letter-spacing: -.02em; }
+    .bar__mark span { color: var(--acc); }
+    .bar__nav { display: flex; gap: 22px; margin-left: 14px; }
+    .bar__nav a { color: var(--dim); text-decoration: none; font-size: 14px; }
+    .bar__nav a:hover { color: var(--ink); }
+    .bar__acct { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+    .bar__acct span { color: var(--dim); font-size: 13.5px; }
+    .bar__acct a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .bar__acct a:hover { color: var(--ink); }
+    .bar__cta, .bar__acct .cx-pillbtn { padding: 9px 17px; border-radius: 999px; background: var(--acc);
+      color: #04140D !important; text-decoration: none; font-size: 13.5px; font-weight: 650; }
+    .bar__cta:hover { background: #fff; }
+    @media (max-width: 920px) { .bar__nav { display: none; } }
+
+    .hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 8vh, 96px); }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(34px, 4.6vw, 62px); font-weight: 760; max-width: 15ch; }
+    .lede { margin: 20px 0 0; max-width: 46ch; color: var(--dim); font-size: clamp(15px, 1.2vw, 17.5px); line-height: 1.62; }
+    .hero__btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+    .hero__fine { margin: 16px 0 0; color: var(--dim); font-size: 13px; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; text-decoration: none;
+      font-size: 14.5px; font-weight: 650; transition: background .2s, border-color .2s, transform .2s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--sm { padding: 10px 17px; font-size: 13.5px; }
+    .btn--solid { background: var(--acc); color: #04140D; }
+    .btn--solid:hover { background: #fff; }
+    .btn--quiet { border: 1px solid var(--line); color: var(--ink); }
+    .btn--quiet:hover { border-color: var(--acc); }
+
+    .shot { border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: var(--panel); box-shadow: 0 40px 90px -40px rgba(0,0,0,.9); }
+    .shot__chrome { display: flex; align-items: center; gap: 6px; padding: 11px 14px;
+      border-bottom: 1px solid var(--line); background: #0A110E; }
+    .shot__chrome i { width: 9px; height: 9px; border-radius: 50%; background: #243029; }
+    .shot__chrome span { margin-left: 12px; color: #55675E; font-size: 11.5px; }
+    .shot__body { display: grid; grid-template-columns: 180px 1fr; min-height: 330px; }
+    @media (max-width: 560px) { .shot__body { grid-template-columns: 1fr; } .shot__side { display: none; } }
+    .shot__side { padding: 16px 14px; border-right: 1px solid var(--line); background: #0A110E; }
+    .shot__sideh { margin: 0 0 10px; color: #55675E; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+    .shot__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .shot__side li { font-size: 11.5px; line-height: 1.35; color: #55675E; padding-left: 15px; position: relative; }
+    .shot__side li::before { content: ""; position: absolute; left: 0; top: 4px; width: 7px; height: 7px;
+      border-radius: 50%; border: 1.5px solid #243029; }
+    .shot__side li.done { color: var(--dim); }
+    .shot__side li.done::before { background: #1D5F45; border-color: #1D5F45; }
+    .shot__side li.now { color: var(--ink); font-weight: 600; }
+    .shot__side li.now::before { border-color: var(--acc); background: var(--acc); }
+    .shot__bar { margin-top: 16px; height: 4px; border-radius: 999px; background: #1A241F; overflow: hidden; }
+    .shot__bar span { display: block; height: 100%; background: var(--acc); }
+    .shot__pct { margin: 7px 0 0; color: #55675E; font-size: 10.5px; }
+    .shot__main { padding: 20px 22px; }
+    .shot__crumb { margin: 0; color: var(--acc); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+    .shot__main h4 { margin: 10px 0 8px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+    .shot__p { margin: 0; color: var(--dim); font-size: 12.8px; line-height: 1.6; max-width: 48ch; }
+    .shot__ex { margin-top: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel2); }
+    .shot__exh { margin: 0 0 11px; color: #55675E; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+    .shot__field { display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 11px; margin-bottom: 7px; border-radius: 7px; background: #0A110E; font-size: 12.5px; }
+    .shot__field span { color: var(--dim); }
+    .shot__field b { color: var(--acc); }
+    .shot__field--open { border: 1px solid var(--acc); }
+    .shot__field--open i { display: block; width: 1.5px; height: 14px; background: var(--acc); }
+    .shot__btn { margin-top: 10px; padding: 9px; border-radius: 7px; background: var(--acc);
+      color: #04140D; font-size: 12.5px; font-weight: 650; text-align: center; }
+
+    .proof { padding-block: 24px; border-block: 1px solid var(--line); display: flex;
+      align-items: center; gap: clamp(14px, 2.6vw, 38px); flex-wrap: wrap; }
+    .proof__h { margin: 0; color: var(--dim); font-size: 12.5px; }
+    .proof ul { display: flex; gap: clamp(14px, 2.6vw, 38px); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+    .proof li { color: var(--dim); font-size: 13px; }
+    .proof b { color: var(--ink); font-weight: 750; }
+
+    .flow { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 80px); padding-block: clamp(64px, 10vh, 124px); }
+    @media (max-width: 960px) { .flow { grid-template-columns: 1fr; } .flow__sticky { position: static !important; } }
+    .flow__sticky { position: sticky; top: 92px; align-self: start; }
+    .flow__sticky h2 { font-size: clamp(27px, 3vw, 41px); font-weight: 750; max-width: 15ch; }
+    .flow__note { margin: 18px 0 0; color: var(--dim); font-size: 15px; line-height: 1.65; max-width: 38ch; }
+    .flow__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .step { display: flex; gap: 18px; padding: 26px 24px; border: 1px solid var(--line);
+      border-radius: 16px; background: var(--panel); transition: border-color .3s, background .3s; }
+    .step:hover { border-color: rgba(61,220,155,.4); background: var(--panel2); }
+    .step__n { color: var(--acc); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding-top: 4px; }
+    .step__k { margin: 0 0 7px; color: var(--dim); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
+    .step h3 { font-size: clamp(18px, 1.7vw, 23px); font-weight: 700; }
+    .step__p { margin: 11px 0 0; color: var(--dim); font-size: 14.8px; line-height: 1.65; max-width: 56ch; }
+
+    .cat, .bundles, .inside { padding-block: clamp(50px, 8vh, 92px); border-top: 1px solid var(--line); }
+    .cat__head { display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+    .cat__head h2 { font-size: clamp(25px, 2.9vw, 40px); font-weight: 750; max-width: 20ch; }
+    .cat__note { margin: 0; color: var(--dim); font-size: 13.5px; max-width: 40ch; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--dim);
+      font: inherit; font-size: 13.5px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+    .filter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--acc)); }
+    .filter span { color: #55675E; font-size: 11.5px; }
+    .filter:hover { color: var(--ink); border-color: var(--c, var(--acc)); }
+    .filter.on { background: var(--panel2); color: var(--ink); border-color: var(--c, var(--acc)); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .tile { display: flex; flex-direction: column; padding: 20px 21px 18px; border: 1px solid var(--line);
+      border-top: 3px solid var(--c); border-radius: 15px; background: var(--panel);
+      text-decoration: none; color: inherit; transition: border-color .25s, background .25s, transform .25s; }
+    .tile--live:hover { background: var(--panel2); transform: translateY(-3px);
+      border-color: var(--c); border-top-color: var(--c); }
+    .tile--soon { opacity: .72; }
+    .tile__top { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .tile__cat { color: var(--c); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .tile__state { padding: 3px 8px; border-radius: 5px; background: #1A241F; color: var(--dim); font-size: 10.5px; }
+    .tile__state--live { background: rgba(61,220,155,.12); color: var(--acc); }
+    .tile__num { margin-left: auto; color: #2C3B34; font-size: 15px; font-weight: 750; }
+    .tile__title { font-size: 18.5px; font-weight: 700; line-height: 1.22; }
+    .tile__tag { margin: 10px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.55; }
+    .tile__facts { display: flex; gap: 12px; flex-wrap: wrap; list-style: none; margin: 16px 0 0; padding: 0; }
+    .tile__facts li { color: #55675E; font-size: 11.5px; }
+    .tile__foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tile__price b { font-size: 17px; font-weight: 750; }
+    .tile__price s { margin-left: 7px; color: #55675E; font-size: 12.5px; }
+    .tile__price em { margin-left: 7px; color: var(--acc); font-style: normal; font-size: 11.5px; font-weight: 650; }
+    .tile__go { color: var(--acc); font-size: 13px; font-weight: 650; }
+
+    .bgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .bundle { display: flex; flex-direction: column; padding: 22px 21px 18px; border: 1px solid var(--line);
+      border-radius: 15px; background: var(--panel); }
+    .bundle__tags { display: flex; gap: 7px; margin-bottom: 14px; }
+    .btag { padding: 4px 9px; border-radius: 6px; background: #1A241F; color: var(--dim);
+      font-size: 10.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+    .btag--hl { background: rgba(61,220,155,.13); color: var(--acc); }
+    .bundle h3 { font-size: 20px; font-weight: 750; }
+    .bundle__tag { margin: 9px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.55; }
+    .bundle__list { margin: 15px 0 0; padding-left: 17px; display: grid; gap: 6px; }
+    .bundle__list li { color: var(--ink); font-size: 13.5px; line-height: 1.45; opacity: .88; }
+    .bundle__list li::marker { color: var(--acc); }
+    .bundle__foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .syl { display: grid; gap: 10px; }
+    .course { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+    .course summary { display: flex; align-items: center; gap: 14px; padding: 18px 22px;
+      cursor: pointer; list-style: none; }
+    .course summary::-webkit-details-marker { display: none; }
+    .course summary:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
+    .course__cat { color: var(--c); font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; min-width: 9.5em; }
+    .course__title { flex: 1; font-size: 16.5px; font-weight: 650; letter-spacing: -.02em; }
+    .course__meta { color: #55675E; font-size: 12px; }
+    .course__x { position: relative; width: 13px; height: 13px; flex: none; }
+    .course__x::before, .course__x::after { content: ""; position: absolute; inset: 50% 0 auto;
+      height: 1.5px; background: var(--dim); transition: transform .3s; }
+    .course__x::after { transform: rotate(90deg); }
+    .course[open] .course__x::after { transform: rotate(0); }
+    .course[open] summary { border-bottom: 1px solid var(--line); }
+    .course__body { padding: 22px; }
+    .course__intro { margin: 0 0 20px; color: var(--dim); font-size: 14.8px; line-height: 1.68; max-width: 72ch; }
+    .course__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; }
+    .course__body h4 { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .13em;
+      text-transform: uppercase; color: var(--acc); }
+    .course__out { margin: 0; padding-left: 17px; display: grid; gap: 7px; }
+    .course__out li { color: var(--ink); font-size: 14px; line-height: 1.5; opacity: .9; }
+    .course__out li::marker { color: var(--c); }
+    .course__mods { margin: 0; padding-left: 19px; display: grid; gap: 10px; }
+    .course__mods li { font-size: 14px; line-height: 1.45; }
+    .course__mods li::marker { color: var(--c); font-weight: 700; }
+    .course__mods b { display: block; font-weight: 650; }
+    .course__mods span { display: block; margin-top: 3px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+    .course__for { margin: 22px 0 18px; padding-top: 16px; border-top: 1px solid var(--line);
+      color: var(--dim); font-size: 13px; }
+
+    .faq { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+      gap: clamp(24px, 4vw, 64px); padding-block: clamp(56px, 9vh, 104px); border-top: 1px solid var(--line); }
+    @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+    .faq__head h2 { font-size: clamp(26px, 2.9vw, 38px); font-weight: 750; }
+    .faq__fine { margin: 18px 0 0; color: var(--dim); font-size: 13.5px; line-height: 1.65; max-width: 34ch; }
+    .faq__fine a { color: var(--acc); }
+    .qa { border-bottom: 1px solid var(--line); }
+    .qa summary { display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      padding: 18px 0; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 600; }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+    .qa__x { position: relative; width: 13px; height: 13px; flex: none; }
+    .qa__x::before, .qa__x::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1.5px;
+      background: var(--dim); transition: transform .3s; }
+    .qa__x::after { transform: rotate(90deg); }
+    .qa[open] .qa__x::after { transform: rotate(0); }
+    .qa p { margin: 0 0 20px; max-width: 64ch; color: var(--dim); font-size: 15px; line-height: 1.7; }
+
+    .close { padding-block: clamp(70px, 11vh, 130px); text-align: center; border-top: 1px solid var(--line);
+      background: radial-gradient(120% 140% at 50% 0%, rgba(61,220,155,.08), transparent 62%); }
+    .close h2 { font-size: clamp(28px, 3.8vw, 52px); font-weight: 760; max-width: 17ch; margin-inline: auto; }
+    .close p { margin: 18px auto 0; max-width: 50ch; color: var(--dim); font-size: 16px; line-height: 1.65; }
+    .close__btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+
+    .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px;
+      padding: 54px clamp(20px, 5vw, 86px) 72px; border-top: 1px solid var(--line); }
+    .foot__col { display: grid; gap: 9px; align-content: start; }
+    .foot__col > p { margin: 0 0 5px; font-size: 12px; font-weight: 650; letter-spacing: .13em;
+      text-transform: uppercase; color: #55675E; }
+    .foot__col a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .foot__col a:hover { color: var(--acc); }
+    .foot__mark { font-size: 17px !important; font-weight: 750 !important; letter-spacing: -.02em !important;
+      text-transform: none !important; color: var(--ink) !important; }
+    .foot__mark span { color: var(--acc); }
+    .foot__blurb { margin: 0; color: var(--dim); font-size: 13.5px; line-height: 1.6; max-width: 32ch; }
+  </style>
 
   <script is:inline>
+    /* Account state. Kept identical in behaviour to the previous CareerBar so
+       /api/career/me, window.__cxMe and the cx:me event all still work. */
+    (function () {
+      fetch('/api/career/me', { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.user) return;
+          window.__cxMe = d;
+          var el = document.getElementById('cx-acct');
+          var first = String(d.user.name || d.user.email).split(' ')[0];
+          var esc = function (s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+              return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+          };
+          if (el) {
+            el.innerHTML = '<span>Hi, ' + esc(first) + '</span>' +
+              (d.enrolled.length ? '<a href="/career/learn/' + encodeURIComponent(d.enrolled[0]) + '/">My course</a>' : '') +
+              '<a href="/api/career/auth/logout">Log out</a>';
+          }
+          document.dispatchEvent(new CustomEvent('cx:me', { detail: d }));
+        })
+        .catch(function () {});
+    })();
+
     function cxApply(d) {
       var enrolled = (d && d.enrolled) || [];
-      // Already signed in: the hero should not invite another free account.
       var cta = document.getElementById('cx-hero-cta');
       if (cta && d && d.user) {
         if (enrolled.length) {
@@ -168,18 +579,23 @@ const faqs = [
         var slug = a.getAttribute('data-course');
         if (enrolled.indexOf(slug) >= 0) {
           a.setAttribute('href', '/career/learn/' + slug + '/');
-          var b = a.querySelector('[data-cta]'); if (b) b.textContent = 'Continue learning →';
+          var b = a.querySelector('[data-cta]');
+          if (b) b.textContent = 'Continue learning →';
         }
       });
     }
-    document.querySelectorAll('.cx-filter').forEach(function (b) {
+
+    document.querySelectorAll('.filter').forEach(function (b) {
       b.addEventListener('click', function () {
         var cat = b.getAttribute('data-cat');
-        document.querySelectorAll('.cx-filter').forEach(function (x) { x.classList.toggle('on', x === b); });
-        document.querySelectorAll('.cx-ccard').forEach(function (card) { card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat; });
+        document.querySelectorAll('.filter').forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.querySelectorAll('.tile').forEach(function (card) {
+          card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+        });
       });
     });
+
     if (window.__cxMe) cxApply(window.__cxMe);
     document.addEventListener('cx:me', function (e) { cxApply(e.detail); });
   </script>
-</Base>
+</Section>

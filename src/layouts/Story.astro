@@ -15,7 +15,7 @@ export interface Props {
 const { kind, title, dek, pubDate, author, hero, issue, category, readingTime, summary, summaryTitle, sources, prev, next } = Astro.props;
 const long = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(pubDate);
 const short = (d: Date) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d);
-const section = kind === 'daily' ? { name: 'The Crux Daily', href: '/articles/' } : { name: 'The Crux Lifestyle', href: '/lifestyle/' };
+const section = kind === 'daily' ? { name: 'The Crux Brief', href: '/articles/' } : { name: 'The Crux Lifestyle', href: '/lifestyle/' };
 const outlets = [...new Set(sources.map((s) => s.outlet))];
 ---
 <Base title={title} description={dek} ogType="article" pubDate={pubDate} author={author} ogImage={hero.src}>

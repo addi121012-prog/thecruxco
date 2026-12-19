@@ -7,7 +7,7 @@ export const SITE = {
   url: 'https://thecruxco.com',
   tagline: 'Cut through the noise.',
   description:
-    'The Crux: hands-on professional courses with a verifiable certificate, a daily read on India and the world, and a Sunday lifestyle essay.',
+    'The Crux: hands-on courses with a verifiable certificate for professionals and students, a daily read on India and the world, and daily lifestyle blogs.',
   email: 'hello@thecruxco.com',
   location: 'India',
 } as const;
