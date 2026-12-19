@@ -59,7 +59,11 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
       <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
       <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
       {payReady && testMode && (
-        <div class="cx-note">Test mode: no real money moves. Pay with UPI ID <strong>success@razorpay</strong> to simulate a successful payment.</div>
+        <div class="cx-note">
+          <strong>Test mode — no real money moves.</strong>
+          <div style="margin-top:6px">Card <strong>4100 2800 0000 1007</strong> · CVV <strong>123</strong> · Expiry <strong>12/26</strong></div>
+          <div style="margin-top:4px">or UPI <strong>test@razorpay</strong> (use <strong>success@razorpay</strong> to force success, <strong>failure@razorpay</strong> to test a decline)</div>
+        </div>
       )}
       {!payReady && (
         <div class="cx-note" id="note">
