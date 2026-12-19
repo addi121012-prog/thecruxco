@@ -2,6 +2,7 @@
 import Base from '../../../../layouts/Base.astro';
 import CareerBar from '../../../../components/CareerBar.astro';
 import { getCourse, getBundle, bundleValue, BUNDLE_CHECKOUT } from '../../../../config/career';
+import { isAdmin } from '../../../../config/career';
 import { careerContext, enrolledSlugs, razorpayConfig } from '../../../../server/career/core';
 import '../../../../styles/career.css';
 export const prerender = false;
@@ -19,7 +20,8 @@ const value = bundleValue(bundle);
 const off = Math.round((1 - bundle.price / value) * 100);
 const rz = razorpayConfig(Astro.locals);
 const payReady = !!(rz.keyId && rz.keySecret);
-const testMode = rz.keyId.startsWith('rzp_test_');
+// Test-mode payment hints are merchant-only: never shown to buyers on the live site.
+const testMode = rz.keyId.startsWith('rzp_test_') && isAdmin(user?.email);
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 ---
 <Base title={`Enrol · ${bundle.title} bundle`} description={bundle.tagline} noindex>
