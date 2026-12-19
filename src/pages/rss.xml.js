@@ -14,8 +14,6 @@ export async function GET(context) {
     description: SITE.description,
     site: context.site,
     items,
-    // Renders the feed as a readable page in a browser instead of raw XML.
-    stylesheet: '/rss-styles.xsl',
     customData: `<language>en-in</language>`,
   });
 }

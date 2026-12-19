@@ -1,0 +1,175 @@
+---
+import Section from '../layouts/Section.astro';
+import CommunityWidget from '../components/CommunityWidget.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+
+const articles = (await getCollection('articles', (e) => !e.data.draft));
+const lifestyle = (await getCollection('lifestyle', (e) => !e.data.draft));
+const outlets = new Set(articles.flatMap((e) => e.data.sources.map((s) => s.outlet))).size;
+const feed = `${SITE.url}/rss.xml`;
+---
+<Section
+  title="Subscribe to The Crux"
+  description="Get The Crux Brief and the daily blogs — join the WhatsApp community, or add the feed to any reader."
+  keywords={['subscribe The Crux', 'daily news brief India newsletter', 'The Crux RSS']}
+  fonts="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400..900&display=swap"
+>
+  <header class="top">
+    <a class="top__mark" href="/">The Crux <em>Brief</em></a>
+    <nav class="top__nav" aria-label="Primary">
+      <a href="/">Home</a><a href="/articles/">Brief</a><a href="/lifestyle/">Blogs</a><a href="/career/">Career</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">Subscribe</p>
+      <h1>Get it where you already are.</h1>
+      <p class="lede">
+        {articles.length} briefs so far, {outlets} news organisations cited, and {lifestyle.length} blogs.
+        No spam, no daily nagging, and nothing sold on.
+      </p>
+    </section>
+
+    <section class="opts">
+      {SITE.community ? (
+        <a class="opt opt--wa" href={SITE.community} target="_blank" rel="noopener noreferrer">
+          <span class="opt__k">Recommended</span>
+          <h2>Join the WhatsApp community</h2>
+          <p>The brief lands in your chats each morning, with the blogs as they go up. Leave any time;
+            your number is not visible to other members.</p>
+          <span class="opt__go">Open in WhatsApp →</span>
+        </a>
+      ) : (
+        <div class="opt opt--soon">
+          <span class="opt__k">Coming shortly</span>
+          <h2>WhatsApp community</h2>
+          <p>The brief delivered to your chats each morning. The invite link goes live here shortly.</p>
+        </div>
+      )}
+
+      <div class="opt">
+        <span class="opt__k">For feed readers</span>
+        <h2>Add the RSS feed</h2>
+        <p>Copy this address into Feedly, Inoreader, NetNewsWire, Reeder or any other reader.
+          Everything from the Brief and the blogs arrives there automatically.</p>
+        <div class="feed">
+          <code id="feed-url">{feed}</code>
+          <button type="button" class="copy" data-copy={feed}>Copy</button>
+        </div>
+        <p class="opt__fine">Opening that address directly shows the raw feed — that is normal. It is
+          meant for a reader, not a browser.</p>
+      </div>
+    </section>
+
+    <section class="read">
+      <h2 class="read__h">Or just read on the site</h2>
+      <div class="read__grid">
+        <a class="rcard" href="/articles/"><b>The Crux Brief</b><span>India and the world in one read, every morning.</span></a>
+        <a class="rcard" href="/lifestyle/"><b>The blogs</b><span>Money, health, travel, food and the tools everyone is arguing about.</span></a>
+        <a class="rcard" href="/career/"><b>The Crux Career</b><span>Ten short courses with graded exams and verifiable certificates.</span></a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__mark">The Crux</p>
+      <nav aria-label="Footer">
+        <a href="/">Home</a><a href="/articles/">Brief</a><a href="/lifestyle/">Blogs</a>
+        <a href="/career/">Career</a><a href="/about/">About</a><a href="/privacy/">Privacy</a>
+      </nav>
+      <p class="foot__fine">© 2026 The Crux Co</p>
+    </footer>
+  </main>
+
+  <CommunityWidget />
+
+  <style>
+    :root { --bg: #0C100E; --card: #141A17; --ink: #F2F6F3; --dim: #93A49B;
+      --acc: #3DDC9B; --line: rgba(242,246,243,.11);
+      --display: "Fraunces", Georgia, serif; --ui: "Schibsted Grotesk", system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--ui); }
+    h1, h2 { margin: 0; font-family: var(--display); letter-spacing: -.025em; line-height: 1.1; }
+    a { color: inherit; }
+    main { max-width: 900px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 48px); }
+
+    .top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      padding: 14px clamp(20px, 5vw, 48px); border-bottom: 1px solid var(--line); }
+    .top__mark { font-family: var(--display); font-weight: 700; font-size: 18px;
+      text-decoration: none; letter-spacing: -.02em; }
+    .top__mark em { color: var(--acc); font-style: italic; }
+    .top__nav { display: flex; gap: 19px; margin-left: auto; }
+    .top__nav a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .top__nav a:hover { color: var(--ink); }
+
+    .hero { padding-block: clamp(44px, 8vh, 80px) clamp(26px, 4vh, 40px); }
+    .eyebrow { margin: 0 0 14px; color: var(--acc); font-size: 11.5px; font-weight: 650;
+      letter-spacing: .18em; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; max-width: 16ch; }
+    .lede { margin: 18px 0 0; max-width: 56ch; color: var(--dim); font-size: 16.5px; line-height: 1.62; }
+
+    .opts { display: grid; gap: 16px; padding-bottom: clamp(30px, 5vh, 54px); }
+    .opt { display: block; padding: 26px 26px 24px; border: 1px solid var(--line);
+      border-radius: 16px; background: var(--card); text-decoration: none; }
+    .opt__k { display: inline-block; margin-bottom: 12px; padding: 4px 10px; border-radius: 6px;
+      background: rgba(61,220,155,.13); color: var(--acc);
+      font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .opt h2 { font-size: clamp(21px, 2.3vw, 27px); font-weight: 700; }
+    .opt p { margin: 11px 0 0; color: var(--dim); font-size: 15px; line-height: 1.64; max-width: 60ch; }
+    .opt__fine { font-size: 13px !important; color: #6F8378 !important; }
+    .opt__go { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 999px;
+      background: #1FA855; color: #fff; font-size: 14.5px; font-weight: 650; }
+    .opt--wa { border-color: rgba(31,168,85,.45); transition: transform .22s, border-color .22s; }
+    .opt--wa:hover { transform: translateY(-3px); border-color: #1FA855; }
+    .opt--wa .opt__k { background: rgba(31,168,85,.18); color: #4FE0A8; }
+    .opt--soon { opacity: .78; }
+    .opt--soon .opt__k { background: #1A241F; color: var(--dim); }
+
+    .feed { display: flex; align-items: stretch; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .feed code { flex: 1; min-width: 240px; padding: 12px 14px; border-radius: 9px;
+      background: #0A0E0C; border: 1px solid var(--line); color: var(--acc);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      overflow-wrap: anywhere; }
+    .copy { padding: 12px 20px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--acc); color: #04140D; font: inherit; font-size: 13.5px; font-weight: 650;
+      cursor: pointer; transition: background .2s; }
+    .copy:hover { background: #fff; }
+    .copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    .read { padding-block: clamp(32px, 5vh, 56px); border-top: 1px solid var(--line); }
+    .read__h { font-size: clamp(20px, 2.1vw, 26px); font-weight: 700; margin-bottom: 20px; }
+    .read__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .rcard { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 13px;
+      background: var(--card); text-decoration: none; transition: border-color .22s, transform .22s; }
+    .rcard:hover { border-color: var(--acc); transform: translateY(-3px); }
+    .rcard b { display: block; font-family: var(--display); font-size: 18px; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 7px; }
+    .rcard span { color: var(--dim); font-size: 13.5px; line-height: 1.55; }
+
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      flex-wrap: wrap; padding: 34px 0 80px; border-top: 1px solid var(--line); }
+    .foot__mark { margin: 0; font-family: var(--display); font-weight: 700; font-size: 17px; }
+    .foot nav { display: flex; gap: 17px; flex-wrap: wrap; }
+    .foot nav a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .foot nav a:hover { color: var(--acc); }
+    .foot__fine { margin: 0; color: #6F8378; font-size: 12.5px; }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var b = document.querySelector('.copy');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var text = b.getAttribute('data-copy');
+        var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt('Copy this feed address:', text);
+          });
+        } else {
+          window.prompt('Copy this feed address:', text);
+        }
+      });
+    })();
+  </script>
+</Section>
