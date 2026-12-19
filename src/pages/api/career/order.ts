@@ -30,6 +30,12 @@ export const POST: APIRoute = async ({ locals, request }) => {
       if (await isEnrolled(db, user.id, course.slug)) return ok({ enrolled: true, redirect: `/career/learn/${course.slug}/` });
       itemSlug = course.slug; title = course.title; amount = TIER_PRICING[course.tier].price * 100; firstCourse = course.slug;
     }
+    // Razorpay rejects anything under 100 paise. Catalogue prices are far above this,
+    // so a failure here means a price was misconfigured rather than a bad request.
+    if (!Number.isInteger(amount) || amount < 100) {
+      console.log('[career:order] bad amount', itemSlug, amount);
+      return fail('This item is not purchasable right now.', 500);
+    }
     if (!(await rateLimit(db, 'corder:' + user.id, 20, 3600000))) return fail('Too many attempts. Please wait a while and try again.', 429);
     const rz = razorpayConfig(locals);
     if (!rz.keyId || !rz.keySecret) return fail('Payments are being switched on. Please try again shortly.', 503, { notConfigured: true, devEnroll: !rz.isProd });

@@ -11,6 +11,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
     if (!user) return fail('Please log in first', 401);
     const b = await readBody(request);
     const orderId = str(b.razorpay_order_id, 80), paymentId = str(b.razorpay_payment_id, 80), sig = str(b.razorpay_signature, 200);
+    if (!orderId || !paymentId || !sig) return fail('Missing payment details', 400);
     const rz = razorpayConfig(locals);
     if (!rz.keySecret) return fail('Payments are not configured', 503);
     const expected = await hmacHex(rz.keySecret, `${orderId}|${paymentId}`);
