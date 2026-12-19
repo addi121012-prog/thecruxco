@@ -342,6 +342,6 @@ export function priceOf(course: Course) {
 
 export const CAREER = {
   name: 'The Crux Career',
-  passMark: 70, // % needed in the final exam for a certificate
+  passMark: 75, // % needed in the final exam for a certificate
   supportEmail: 'hello@thecruxco.com',
 } as const;
