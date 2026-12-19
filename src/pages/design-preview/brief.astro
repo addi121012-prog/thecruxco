@@ -1,0 +1,336 @@
+---
+import Preview from '../../layouts/Preview.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('articles', (e) => !e.data.draft))
+  .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+
+const [lead, ...rest] = all;
+const latest = rest.slice(0, 6);
+const [feature, ...featureRest] = rest.slice(6, 13);
+const archive = all.slice(0, 10);
+
+const outlets = new Set(all.flatMap((e) => e.data.sources.map((s) => s.outlet))).size;
+
+const tagCount = new Map<string, number>();
+for (const e of all) for (const t of e.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const topics = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+
+const fmtLong = (d: Date) => new Intl.DateTimeFormat('en-IN',
+  { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(d);
+const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
+  { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d);
+
+const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
+---
+<Preview
+  title="The Crux Brief — daily"
+  description="Design direction study for The Crux Brief."
+  fonts="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400..900&display=swap"
+>
+  <header class="top">
+    <a class="top__mark" href="/">The Crux <em>Brief</em></a>
+    <nav class="top__nav" aria-label="Primary">
+      <a href="#latest">Latest</a><a href="#topics">Topics</a><a href="#archive">Archive</a>
+      <a href="/career/">Career</a><a href="/lifestyle/">Lifestyle</a>
+    </nav>
+    <a class="top__sub" href="/rss.xml">Subscribe</a>
+  </header>
+
+  <main id="main">
+    {lead && (
+      <section class="lead">
+        <img class="lead__img" src={lead.data.hero.src} alt={lead.data.hero.alt}
+             width="1600" height="900" loading="eager" fetchpriority="high" />
+        <div class="lead__scrim" aria-hidden="true"></div>
+        <div class="lead__inner">
+          <a class="chip" href="#topics">{lead.data.tags[0] ?? 'Daily brief'}</a>
+          <h1 class="lead__h">
+            {headlineLines.map((line, i) => (
+              <span class="lead__ln" style={`--d:${i * 110}ms`}><span>{line}</span></span>
+            ))}
+          </h1>
+          <p class="lead__dek">{lead.data.dek}</p>
+          <p class="lead__by">
+            Issue {lead.data.issue} · {fmtLong(lead.data.pubDate)} · by {lead.data.author}
+          </p>
+          <a class="lead__go" href={`/articles/${lead.slug}/`}>Read this morning's brief →</a>
+        </div>
+        <p class="lead__credit">{lead.data.hero.credit} · {lead.data.hero.license}</p>
+        <span class="lead__scroll" aria-hidden="true">Scroll</span>
+      </section>
+    )}
+
+    <section class="strip">
+      <p><b>{all.length}</b> briefs published</p>
+      <p><b>{outlets}</b> news organisations cited</p>
+      <p><b>1</b> read a day, every day</p>
+    </section>
+
+    <section class="wrap" id="latest">
+      <div class="shead">
+        <h2>Latest briefs</h2>
+        <a href="/articles/">All {all.length} issues →</a>
+      </div>
+      <div class="cards">
+        {latest.map((e) => (
+          <article class="card">
+            <a class="card__img" href={`/articles/${e.slug}/`}>
+              <img src={e.data.hero.src} alt={e.data.hero.alt} width="800" height="450" loading="lazy" />
+            </a>
+            <div class="card__meta">
+              <span class="card__tag">{e.data.tags[0] ?? 'Brief'}</span>
+              <span>{fmtShort(e.data.pubDate)}</span>
+              <span>Issue {e.data.issue}</span>
+            </div>
+            <h3><a href={`/articles/${e.slug}/`}>{e.data.title}</a></h3>
+            <p>{e.data.dek}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {feature && (
+      <section class="wrap feat">
+        <div class="shead">
+          <h2>Worth going back to</h2>
+          <a href="/articles/">Browse the archive →</a>
+        </div>
+        <div class="feat__grid">
+          <article class="big">
+            <a class="big__img" href={`/articles/${feature.slug}/`}>
+              <img src={feature.data.hero.src} alt={feature.data.hero.alt} width="1200" height="800" loading="lazy" />
+            </a>
+            <div class="big__txt">
+              <div class="card__meta">
+                <span class="card__tag">{feature.data.tags[0] ?? 'Brief'}</span>
+                <span>{fmtShort(feature.data.pubDate)}</span>
+              </div>
+              <h3><a href={`/articles/${feature.slug}/`}>{feature.data.title}</a></h3>
+              <p>{feature.data.dek}</p>
+              <ul class="big__crux">
+                {feature.data.crux.slice(0, 2).map((c) => <li>{c}</li>)}
+              </ul>
+            </div>
+          </article>
+          <div class="small">
+            {featureRest.map((e) => (
+              <article class="row">
+                <a class="row__img" href={`/articles/${e.slug}/`}>
+                  <img src={e.data.hero.src} alt={e.data.hero.alt} width="320" height="220" loading="lazy" />
+                </a>
+                <div>
+                  <div class="card__meta"><span class="card__tag">{e.data.tags[0] ?? 'Brief'}</span><span>{fmtShort(e.data.pubDate)}</span></div>
+                  <h4><a href={`/articles/${e.slug}/`}>{e.data.title}</a></h4>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="wrap" id="topics">
+      <div class="shead"><h2>By topic</h2></div>
+      <div class="topics">
+        {topics.map(([t, n]) => (
+          <a class="topic" href="/articles/">{t}<i>{n}</i></a>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap" id="archive">
+      <div class="shead">
+        <h2>Recent issues</h2>
+        <a href="/articles/">Everything since issue 1 →</a>
+      </div>
+      <ol class="arch">
+        {archive.map((e) => (
+          <li>
+            <a href={`/articles/${e.slug}/`}>
+              <span class="arch__n">#{e.data.issue}</span>
+              <span class="arch__d">{fmtShort(e.data.pubDate)}</span>
+              <span class="arch__t">{e.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="sign">
+      <h2>One brief. Every morning. Every source linked.</h2>
+      <p>No feed, no notifications, no app. Just the day explained once, properly.</p>
+      <div class="sign__btns">
+        <a class="btn btn--solid" href="/articles/">Read today's brief</a>
+        <a class="btn btn--line" href="/rss.xml">Subscribe by RSS</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__mark">The Crux <em>Brief</em></p>
+      <nav aria-label="Footer">
+        <a href="/articles/">Daily</a><a href="/career/">Career</a><a href="/lifestyle/">Lifestyle</a>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a>
+      </nav>
+      <p class="foot__fine">© 2026 The Crux Co · Photographs credited and openly licensed.</p>
+    </footer>
+  </main>
+
+  <style>
+    :root {
+      --bg: #0C100E; --card: #141A17; --ink: #F2F6F3; --dim: #93A49B;
+      --acc: #3DDC9B; --line: rgba(242,246,243,.11);
+      --display: "Fraunces", Georgia, serif;
+      --ui: "Schibsted Grotesk", system-ui, sans-serif;
+    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--ui); }
+    main { overflow-x: hidden; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--display); letter-spacing: -.02em; line-height: 1.12; }
+    a { color: inherit; }
+    .wrap { padding: clamp(50px, 8vh, 86px) clamp(20px, 5vw, 76px); }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 700; display: flex; align-items: center; gap: 26px;
+      padding: 13px clamp(20px, 5vw, 76px); background: rgba(12,16,14,.88);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .top__mark { font-family: var(--display); font-weight: 700; font-size: 18px;
+      text-decoration: none; letter-spacing: -.02em; }
+    .top__mark em { color: var(--acc); font-style: italic; }
+    .top__nav { display: flex; gap: 20px; }
+    .top__nav a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .top__nav a:hover { color: var(--ink); }
+    .top__sub { margin-left: auto; padding: 8px 16px; border: 1px solid var(--line);
+      border-radius: 999px; text-decoration: none; font-size: 13px; color: var(--ink); }
+    .top__sub:hover { border-color: var(--acc); color: var(--acc); }
+    @media (max-width: 860px) { .top__nav { display: none; } }
+
+    /* lead */
+    .lead { position: relative; min-height: 86svh; display: flex; align-items: flex-end;
+      padding: clamp(28px, 6vh, 70px) clamp(20px, 5vw, 76px) clamp(44px, 8vh, 88px); overflow: hidden; }
+    .lead__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .lead__scrim { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(12,16,14,.62) 0%, rgba(12,16,14,.26) 36%, rgba(12,16,14,.9) 76%, var(--bg) 100%); }
+    .lead__inner { position: relative; max-width: 940px; }
+    .chip { display: inline-block; padding: 6px 13px; border-radius: 999px; text-decoration: none;
+      background: rgba(61,220,155,.16); border: 1px solid rgba(61,220,155,.4); color: var(--acc);
+      font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .lead__h { margin: 20px 0 0; font-weight: 600;
+      font-size: clamp(31px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -.03em; }
+    .lead__ln { display: block; overflow: hidden; }
+    .lead__ln > span { display: block; transform: translateY(104%); animation: up .9s cubic-bezier(.2,.8,.25,1) forwards; animation-delay: var(--d); }
+    @keyframes up { to { transform: none; } }
+    .lead__dek { margin: 20px 0 0; max-width: 62ch; color: #D6E2DB; font-size: clamp(15px, 1.4vw, 18.5px); line-height: 1.6; }
+    .lead__by { margin: 16px 0 0; color: var(--dim); font-size: 13px; letter-spacing: .02em; }
+    .lead__go { display: inline-block; margin-top: 24px; padding: 13px 24px; border-radius: 999px;
+      background: var(--acc); color: #04140D; text-decoration: none; font-size: 14.5px; font-weight: 650;
+      transition: background .2s, transform .2s; }
+    .lead__go:hover { background: #fff; transform: translateY(-2px); }
+    .lead__credit { position: absolute; right: clamp(20px, 5vw, 76px); top: 24px; margin: 0;
+      color: rgba(242,246,243,.82); font-size: 11px; letter-spacing: .03em; text-align: right; max-width: 30ch;
+      text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+    .lead__scroll { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+      color: var(--dim); font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; }
+    .lead__scroll::after { content: " ↓"; }
+    @media (max-width: 680px) { .lead__credit { display: none; } }
+
+    /* strip */
+    .strip { display: flex; gap: clamp(18px, 4vw, 54px); flex-wrap: wrap; justify-content: center;
+      padding: 20px clamp(20px, 5vw, 76px); border-block: 1px solid var(--line); }
+    .strip p { margin: 0; color: var(--dim); font-size: 13.5px; }
+    .strip b { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 700; }
+
+    /* section heads */
+    .shead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .shead h2 { font-size: clamp(23px, 2.5vw, 34px); font-weight: 600; }
+    .shead a { color: var(--acc); text-decoration: none; font-family: var(--ui); font-size: 13.5px; }
+    .shead a:hover { text-decoration: underline; }
+
+    /* latest cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 30px 22px; }
+    .card__img { display: block; border-radius: 12px; overflow: hidden; background: var(--card); }
+    .card__img img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.25,1); }
+    .card__img:hover img { transform: scale(1.045); }
+    .card__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 9px;
+      color: var(--dim); font-size: 11.5px; letter-spacing: .03em; }
+    .card__tag { padding: 3px 9px; border-radius: 5px; background: rgba(61,220,155,.12);
+      color: var(--acc); font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+    .card h3 { font-size: 20px; font-weight: 600; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--acc); }
+    .card p { margin: 10px 0 0; color: var(--dim); font-family: var(--ui); font-size: 14px; line-height: 1.6; }
+
+    /* feature cluster */
+    .feat { border-top: 1px solid var(--line); }
+    .feat__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 34px; }
+    @media (max-width: 940px) { .feat__grid { grid-template-columns: 1fr; } }
+    .big__img { display: block; border-radius: 14px; overflow: hidden; }
+    .big__img img { width: 100%; aspect-ratio: 3/2; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.25,1); }
+    .big__img:hover img { transform: scale(1.035); }
+    .big__txt h3 { font-size: clamp(22px, 2.3vw, 31px); font-weight: 600; }
+    .big__txt h3 a { text-decoration: none; }
+    .big__txt h3 a:hover { color: var(--acc); }
+    .big__txt > p { margin: 12px 0 0; color: var(--dim); font-family: var(--ui); font-size: 15px; line-height: 1.62; }
+    .big__crux { margin: 18px 0 0; padding: 0 0 0 17px; display: grid; gap: 9px; }
+    .big__crux li { color: var(--dim); font-family: var(--ui); font-size: 13.5px; line-height: 1.6; }
+    .big__crux li::marker { color: var(--acc); }
+    .small { display: grid; gap: 18px; align-content: start; }
+    .row { display: grid; grid-template-columns: 112px 1fr; gap: 15px; padding-bottom: 18px;
+      border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .row__img { display: block; border-radius: 9px; overflow: hidden; }
+    .row__img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .row .card__meta { margin: 0 0 7px; }
+    .row h4 { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+    .row h4 a { text-decoration: none; }
+    .row h4 a:hover { color: var(--acc); }
+
+    /* topics */
+    .topics { display: flex; flex-wrap: wrap; gap: 9px; }
+    .topic { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+      text-decoration: none; font-size: 14px; transition: border-color .25s, background .25s; }
+    .topic:hover { border-color: var(--acc); background: #19211D; }
+    .topic i { font-style: normal; color: var(--dim); font-size: 11.5px; }
+
+    /* archive */
+    .arch { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .arch li { border-bottom: 1px solid var(--line); }
+    .arch a { display: grid; grid-template-columns: 62px 86px 1fr; gap: 14px; align-items: baseline;
+      padding: 15px 0; text-decoration: none; transition: padding-left .25s, color .25s; }
+    .arch a:hover { padding-left: 10px; color: var(--acc); }
+    .arch__n { color: var(--acc); font-size: 12.5px; font-weight: 650; }
+    .arch__d { color: var(--dim); font-size: 12.5px; }
+    .arch__t { font-family: var(--display); font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+    @media (max-width: 620px) { .arch a { grid-template-columns: 54px 1fr; } .arch__d { display: none; } }
+
+    /* sign-off */
+    .sign { padding: clamp(70px, 11vh, 120px) clamp(20px, 5vw, 76px); text-align: center;
+      border-top: 1px solid var(--line);
+      background: radial-gradient(110% 130% at 50% 0%, rgba(61,220,155,.08), transparent 60%); }
+    .sign h2 { font-size: clamp(26px, 3.6vw, 48px); font-weight: 600; max-width: 20ch; margin-inline: auto; }
+    .sign p { margin: 16px auto 0; max-width: 46ch; color: var(--dim); font-size: 16px; line-height: 1.6; }
+    .sign__btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { padding: 13px 24px; border-radius: 999px; text-decoration: none; font-size: 14.5px;
+      font-weight: 650; transition: background .2s, border-color .2s, transform .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--solid { background: var(--acc); color: #04140D; }
+    .btn--solid:hover { background: #fff; }
+    .btn--line { border: 1px solid var(--line); }
+    .btn--line:hover { border-color: var(--acc); }
+
+    /* footer */
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+      padding: 44px clamp(20px, 5vw, 76px) 94px; border-top: 1px solid var(--line); }
+    .foot__mark { margin: 0; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+    .foot__mark em { color: var(--acc); }
+    .foot nav { display: flex; gap: 19px; flex-wrap: wrap; }
+    .foot nav a { color: var(--dim); text-decoration: none; font-size: 13.5px; }
+    .foot nav a:hover { color: var(--acc); }
+    .foot__fine { margin: 0; color: var(--dim); font-size: 12.5px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lead__ln > span { transform: none !important; animation: none !important; }
+    }
+  </style>
+</Preview>
