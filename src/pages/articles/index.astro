@@ -37,7 +37,7 @@ const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
       <a href="/">Home</a><a href="#latest">Latest</a><a href="#topics">Topics</a><a href="#archive">Archive</a>
       <a href="/career/">Career</a><a href="/lifestyle/">Lifestyle</a>
     </nav>
-    <a class="top__sub" href={SITE.community || '/rss.xml'} {...(SITE.community ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Subscribe</a>
+    <a class="top__sub" href="/subscribe/">Subscribe</a>
   </header>
 
   <main id="main">
@@ -165,7 +165,7 @@ const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
       <p>No feed, no notifications, no app. Just the day explained once, properly.</p>
       <div class="sign__btns">
         <a class="btn btn--solid" href="/articles/">Read today's brief</a>
-        <a class="btn btn--line" href="/rss.xml">Get it by RSS</a>
+        <a class="btn btn--line" href="/subscribe/">Subscribe</a>
       </div>
     </section>
 
