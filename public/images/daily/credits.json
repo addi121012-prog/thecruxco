@@ -476,5 +476,15 @@
     "provider": "nasa",
     "w": 1600,
     "h": 1067
+  },
+  "2026-12-19": {
+    "credit": "NASA / ISS Expedition 63 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss063e002679",
+    "title": "iss063e002679: The northern tip of Oman on the Strait of Hormuz",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1067
   }
 }
