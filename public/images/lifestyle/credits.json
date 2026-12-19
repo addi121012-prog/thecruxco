@@ -88,5 +88,15 @@
     "provider": "wikimedia",
     "w": 1600,
     "h": 1064
+  },
+  "winter-electricity-bill-energy-saving": {
+    "credit": "Drazen Nesic",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+    "sourceUrl": "https://pixnio.com/media/electricity-white-light-bulb-object-voltage",
+    "title": "Electricity, white light bulb, object, voltage",
+    "provider": "pixnio",
+    "w": 1344,
+    "h": 896
   }
 }
