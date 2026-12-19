@@ -1,6 +1,7 @@
 ---
 import Section from '../../layouts/Section.astro';
 import { getCollection } from 'astro:content';
+import CommunityWidget from '../../components/CommunityWidget.astro';
 
 const all = (await getCollection('lifestyle', (e) => !e.data.draft))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
@@ -42,7 +43,8 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
     <div class="mast__in">
       <a class="mast__mark" href="/">The Crux <em>Lifestyle</em></a>
       <nav class="mast__nav" aria-label="Primary">
-        <a href="/lifestyle/" aria-current="page">Blog</a>
+        <a href="/">Home</a>
+        <a href="/lifestyle/" aria-current="page">Blogs</a>
         <a href="/articles/">Brief</a>
         <a href="/career/">Career</a>
         <a href="/about/">About</a>
@@ -52,15 +54,15 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
   </header>
 
   <main id="main">
-    <nav class="cats" aria-label="Categories">
-      <span class="cats__all">All {all.length}</span>
+    <div class="cats" role="group" aria-label="Filter blogs by category">
+      <button type="button" class="cats__btn cats__btn--all on" data-cat="all" aria-pressed="true">All <b>{all.length}</b></button>
       {cats.map(([c, n]) => (
-        <span class="cats__one" style={`--c:${catColour(c)}`}><i></i>{c}<b>{n}</b></span>
+        <button type="button" class="cats__btn" data-cat={c} aria-pressed="false" style={`--c:${catColour(c)}`}><i></i>{c}<b>{n}</b></button>
       ))}
-    </nav>
+    </div>
 
     {lead && (
-      <section class="lead" style={`--c:${catColour(lead.data.category)}`}>
+      <section class="lead" data-cat={lead.data.category} style={`--c:${catColour(lead.data.category)}`}>
         <a class="lead__img" href={`/lifestyle/${lead.slug}/`}>
           <img src={lead.data.hero.src} alt={lead.data.hero.alt} width="1400" height="900" loading="eager" fetchpriority="high" />
         </a>
@@ -79,10 +81,10 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
 
     <div class="cols">
       <div class="main">
-        <div class="shead"><h2>Recent</h2></div>
-        <div class="grid">
+        <div class="shead" data-block="recent"><h2>Recent</h2></div>
+        <div class="grid" data-grid>
           {recent.map((e) => (
-            <a class="card" href={`/lifestyle/${e.slug}/`} style={`--c:${catColour(e.data.category)}`}>
+            <a class="card" data-cat={e.data.category} href={`/lifestyle/${e.slug}/`} style={`--c:${catColour(e.data.category)}`}>
               <span class="card__img"><img src={e.data.hero.src} alt={e.data.hero.alt} width="640" height="420" loading="lazy" /></span>
               <span class="card__cat">{e.data.category}</span>
               <h3>{e.data.title}</h3>
@@ -94,10 +96,10 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
 
         {older.length > 0 && (
           <>
-            <div class="shead shead--sub"><h2>Everything else</h2></div>
-            <ol class="list">
+            <div class="shead shead--sub" data-block="older"><h2>Everything else</h2></div>
+            <ol class="list" data-list>
               {older.map((e) => (
-                <li style={`--c:${catColour(e.data.category)}`}>
+                <li data-cat={e.data.category} style={`--c:${catColour(e.data.category)}`}>
                   <a href={`/lifestyle/${e.slug}/`}>
                     <span class="list__cat">{e.data.category}</span>
                     <span class="list__t">{e.data.title}</span>
@@ -108,6 +110,7 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
             </ol>
           </>
         )}
+        <p class="empty" data-empty hidden>Nothing in this category yet.</p>
       </div>
 
       <aside class="rail">
@@ -184,11 +187,18 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
 
     .cats { max-width: 1280px; margin-inline: auto; padding: 16px clamp(20px, 5vw, 56px);
       display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--rule); }
-    .cats__all { padding: 7px 13px; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 650; }
-    .cats__one { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
-      background: var(--sheet); border: 1px solid var(--rule); font-size: 12.5px; }
-    .cats__one i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-    .cats__one b { color: #7A857F; font-weight: 500; font-size: 11px; }
+    .cats__btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
+      background: var(--sheet); border: 1px solid var(--rule); font: inherit; font-size: 12.5px;
+      color: var(--ink); cursor: pointer; transition: border-color .18s, background .18s, color .18s; }
+    .cats__btn i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+    .cats__btn b { color: #7A857F; font-weight: 500; font-size: 11px; }
+    .cats__btn:hover { border-color: var(--c, var(--ink)); }
+    .cats__btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    .cats__btn.on { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: #fff; }
+    .cats__btn.on b { color: rgba(255,255,255,.72); }
+    .cats__btn.on i { background: #fff; }
+    .cats__btn--all { --c: var(--ink); }
+    .empty { margin: 30px 0 0; color: var(--dim); font-size: 15px; }
 
     .lead { max-width: 1280px; margin-inline: auto; padding: clamp(28px, 5vh, 50px) clamp(20px, 5vw, 56px);
       display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(24px, 4vw, 52px);
@@ -292,4 +302,66 @@ const fmtShort = (d: Date) => new Intl.DateTimeFormat('en-IN',
     .foot nav a:hover { color: #4FE0A8; }
     .foot__fine { margin: 0; color: #6B8577; font-size: 12.5px; }
   </style>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('.cats__btn');
+      if (!btns.length) return;
+      var lead  = document.querySelector('.lead');
+      var cards = document.querySelectorAll('.card[data-cat]');
+      var rows  = document.querySelectorAll('.list li[data-cat]');
+      var grid  = document.querySelector('[data-grid]');
+      var list  = document.querySelector('[data-list]');
+      var empty = document.querySelector('[data-empty]');
+      var hRecent = document.querySelector('[data-block="recent"]');
+      var hOlder  = document.querySelector('[data-block="older"]');
+
+      function show(el, on) { if (el) el.hidden = !on; }
+
+      function apply(cat) {
+        var all = cat === 'all', shown = 0;
+
+        if (lead) {
+          var leadOn = all || lead.getAttribute('data-cat') === cat;
+          show(lead, leadOn);
+          if (leadOn) shown++;
+        }
+
+        var gridCount = 0;
+        cards.forEach(function (c) {
+          var on = all || c.getAttribute('data-cat') === cat;
+          c.hidden = !on;
+          if (on) { gridCount++; shown++; }
+        });
+        show(grid, gridCount > 0);
+        show(hRecent, gridCount > 0);
+
+        var listCount = 0;
+        rows.forEach(function (r) {
+          var on = all || r.getAttribute('data-cat') === cat;
+          r.hidden = !on;
+          if (on) { listCount++; shown++; }
+        });
+        show(list, listCount > 0);
+        show(hOlder, listCount > 0);
+
+        show(empty, shown === 0);
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle('on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          apply(b.getAttribute('data-cat'));
+          var y = document.querySelector('.cats');
+          if (y) window.scrollTo({ top: y.offsetTop - 10, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+  <CommunityWidget />
 </Section>

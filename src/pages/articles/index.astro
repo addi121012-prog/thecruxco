@@ -1,6 +1,8 @@
 ---
 import Section from '../../layouts/Section.astro';
 import { getCollection } from 'astro:content';
+import { SITE } from '../../config/site';
+import CommunityWidget from '../../components/CommunityWidget.astro';
 
 const all = (await getCollection('articles', (e) => !e.data.draft))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
@@ -32,10 +34,10 @@ const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
   <header class="top">
     <a class="top__mark" href="/">The Crux <em>Brief</em></a>
     <nav class="top__nav" aria-label="Primary">
-      <a href="#latest">Latest</a><a href="#topics">Topics</a><a href="#archive">Archive</a>
+      <a href="/">Home</a><a href="#latest">Latest</a><a href="#topics">Topics</a><a href="#archive">Archive</a>
       <a href="/career/">Career</a><a href="/lifestyle/">Lifestyle</a>
     </nav>
-    <a class="top__sub" href="/rss.xml">Subscribe</a>
+    <a class="top__sub" href={SITE.community || '/rss.xml'} {...(SITE.community ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Subscribe</a>
   </header>
 
   <main id="main">
@@ -163,7 +165,7 @@ const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
       <p>No feed, no notifications, no app. Just the day explained once, properly.</p>
       <div class="sign__btns">
         <a class="btn btn--solid" href="/articles/">Read today's brief</a>
-        <a class="btn btn--line" href="/rss.xml">Subscribe by RSS</a>
+        <a class="btn btn--line" href="/rss.xml">Get it by RSS</a>
       </div>
     </section>
 
@@ -334,4 +336,5 @@ const headlineLines = lead ? lead.data.title.split(/(?<=[:,—])\s+/) : [];
       .lead__ln > span { transform: none !important; animation: none !important; }
     }
   </style>
+  <CommunityWidget />
 </Section>
