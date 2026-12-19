@@ -10,6 +10,10 @@ export const SITE = {
     'The Crux: hands-on courses with a verifiable certificate for professionals and students, a daily read on India and the world, and daily lifestyle blogs.',
   email: 'hello@thecruxco.com',
   location: 'India',
+  city: 'Mumbai',
+  // WhatsApp community invite link (https://chat.whatsapp.com/...).
+  // The community widget and the Subscribe button stay hidden until this is set.
+  community: '',
 } as const;
 
 // Brand colours referenced in non-CSS contexts.

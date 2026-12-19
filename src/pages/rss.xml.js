@@ -9,5 +9,13 @@ export async function GET(context) {
     ...articles.map((e) => ({ title: e.data.title, pubDate: e.data.pubDate, description: e.data.dek, link: `/articles/${e.slug}/` })),
     ...lifestyle.map((e) => ({ title: e.data.title, pubDate: e.data.pubDate, description: e.data.dek, link: `/lifestyle/${e.slug}/` })),
   ].sort((a, b) => +b.pubDate - +a.pubDate);
-  return rss({ title: SITE.name, description: SITE.description, site: context.site, items, customData: `<language>en-in</language>` });
+  return rss({
+    title: SITE.name,
+    description: SITE.description,
+    site: context.site,
+    items,
+    // Renders the feed as a readable page in a browser instead of raw XML.
+    stylesheet: '/rss-styles.xsl',
+    customData: `<language>en-in</language>`,
+  });
 }

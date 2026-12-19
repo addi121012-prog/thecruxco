@@ -3,6 +3,7 @@ import Section from '../layouts/Section.astro';
 import { getCollection } from 'astro:content';
 import { COURSES, CAREER } from '../config/career';
 import { SITE } from '../config/site';
+import CommunityWidget from '../components/CommunityWidget.astro';
 
 const articles = (await getCollection('articles', (e) => !e.data.draft))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
@@ -42,8 +43,8 @@ const sections = [
     meta: `${COURSES.length} courses · from ₹499`,
     line: 'Product Management, AI for Professionals, Data Storytelling and seven more' },
   { tag: 'Lifestyle', href: '/lifestyle/', title: 'The Crux Lifestyle',
-    blurb: 'A blog a day on money, health, travel and the tools everyone is arguing about.',
-    meta: latestEssay ? `Latest · ${fmt(latestEssay.data.pubDate)}` : 'Published daily',
+    blurb: 'Daily blogs across money, health, travel, food and the tools everyone is arguing about.',
+    meta: latestEssay ? `${lifestyle.length} blogs · latest ${fmt(latestEssay.data.pubDate)}` : 'Published daily',
     line: latestEssay?.data.title ?? '' },
 ];
 ---
@@ -65,15 +66,15 @@ const sections = [
       <div class="hero__grid">
         <div class="hero__mark">
           <span class="hero__wordmark">The&nbsp;Crux</span>
-          <span class="hero__sub">Est. 2026 · Pune, India</span>
+          <span class="hero__sub">Est. 2026 · {SITE.city}, India</span>
         </div>
         <h1 class="hero__line" data-reveal>
-          <span>Everything</span> <span>worth</span> <span>knowing,</span>
-          <span class="em">once</span> <span class="em">a</span> <span class="em">day.</span>
+          <span>Everything</span> <span>worth</span>
+          <span class="em">your</span> <span class="em">time.</span>
         </h1>
         <p class="hero__dek" data-fade>
-          A daily brief, ten career courses and a daily blog — for people who would rather
-          understand a few things properly than skim a hundred.
+          A daily brief, ten career courses and daily blogs across different verticals — for
+          people who would rather understand a few things properly than skim a hundred.
         </p>
       </div>
       <div class="hero__floor">
@@ -338,4 +339,5 @@ const sections = [
       targets.forEach(function (el) { io.observe(el); });
     })();
   </script>
+  <CommunityWidget />
 </Section>
