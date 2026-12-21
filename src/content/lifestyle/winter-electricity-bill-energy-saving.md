@@ -1,5 +1,6 @@
 ---
 title: "\"Energy saving tips\" made India's 2026 search list. Here's where a winter power bill actually goes"
+seoTitle: "Energy saving tips: cut your winter electricity bill"
 dek: "Indians searched for ways to save energy this year, and winter brings its own power hogs: the geyser, the heater and lights that stay on longer. A practical guide built on the government's star-label system."
 pubDate: 2026-12-19
 category: "Home"

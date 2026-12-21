@@ -1,5 +1,6 @@
 ---
 title: "Gemini and Claude made India's top 10 searches. Here's how to actually use them well"
+seoTitle: "How to use Gemini and Claude well: a practical guide"
 dek: "Two AI assistants broke into India's list of most-trending Google searches this year. A plain-English guide to getting useful answers, and to the things you should never type in."
 pubDate: 2026-12-15
 category: "Work & Tech"

@@ -1,5 +1,6 @@
 ---
 title: "India googled \"workout routines for beginners\" all year. Here is one that fits a busy week"
+seoTitle: "Beginner workout routine for a busy week, no equipment"
 dek: "Beginner workouts were among India's top new interests on Google in 2026. A simple, equipment-light plan built on the WHO's activity guidelines, for people starting from zero."
 pubDate: 2026-12-17
 category: "Fitness"

@@ -1,5 +1,6 @@
 ---
 title: "India's most-searched question of 2026: what is the gold rate today?"
+seoTitle: "Gold rate today in India, explained"
 dek: "Gold topped Google's list of India's trending searches this year. Here is what moves the number you check, and five things to look for before you buy."
 pubDate: 2026-12-13
 category: "Money"

@@ -1,5 +1,6 @@
 ---
 title: "Python tutorials topped India's new-interest searches in 2026. Here is a free way to start"
+seoTitle: "Learn Python free in 2027: a beginner's plan"
 dek: "India's most-searched new interest this year was learning Python. You don't need a paid bootcamp: an IIT course, the official tutorial and a small project are enough to get going in January."
 pubDate: 2026-12-18
 category: "Careers & Skills"

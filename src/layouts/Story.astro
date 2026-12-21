@@ -7,18 +7,18 @@ type Src = { outlet: string; title: string; url: string };
 type Nav = { href: string; title: string; date: Date } | null;
 export interface Props {
   kind: 'daily' | 'lifestyle';
-  title: string; dek: string; pubDate: Date; author: string;
+  title: string; seoTitle?: string; dek: string; pubDate: Date; author: string;
   hero: Img; issue?: number; category?: string; readingTime: number;
   summary: string[]; summaryTitle: string; sources: Src[];
   prev?: Nav; next?: Nav;
 }
-const { kind, title, dek, pubDate, author, hero, issue, category, readingTime, summary, summaryTitle, sources, prev, next } = Astro.props;
+const { kind, title, seoTitle, dek, pubDate, author, hero, issue, category, readingTime, summary, summaryTitle, sources, prev, next } = Astro.props;
 const long = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(pubDate);
 const short = (d: Date) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(d);
 const section = kind === 'daily' ? { name: 'The Crux Brief', href: '/articles/' } : { name: 'The Crux Lifestyle', href: '/lifestyle/' };
 const outlets = [...new Set(sources.map((s) => s.outlet))];
 ---
-<Base title={title} description={dek} ogType="article" pubDate={pubDate} author={author} ogImage={hero.src}>
+<Base title={seoTitle ?? title} description={dek} ogType="article" pubDate={pubDate} author={author} ogImage={hero.src}>
   <link slot="head" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript slot="head"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" /></noscript>
   <article class={`st st--${kind}`}>

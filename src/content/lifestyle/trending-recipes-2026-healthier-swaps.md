@@ -1,5 +1,6 @@
 ---
 title: "Granola, ambali and overnight oats: the recipes India googled most in 2026, made weekday-healthy"
+seoTitle: "Granola, ambali, overnight oats: healthier weekday swaps"
 dek: "Google's Year in Search shows India cooking breakfast bowls and old millet staples. Here is how to keep the trend tasty without letting sugar sneak in."
 pubDate: 2026-12-16
 category: "Food"
