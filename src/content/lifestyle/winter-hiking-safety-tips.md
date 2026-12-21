@@ -1,5 +1,6 @@
 ---
 title: "\"Hiking safety tips\" trended in India this year. Here's what matters on a winter trek"
+seoTitle: "Winter hiking safety tips for treks in India"
 dek: "Winter is snow-trek season in the Himalaya, and Indians have been searching for how to do it safely. The biggest risks are altitude, cold and poor preparation. Here is a short, practical checklist."
 pubDate: 2026-12-18
 category: "Travel"

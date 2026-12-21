@@ -11,7 +11,7 @@ const { Content } = await entry.render();
 const mins = Math.max(2, Math.round(entry.body.split(/\s+/).length / 230));
 const nav = (e: any) => e && { href: `/articles/${e.slug}/`, title: e.data.title, date: e.data.pubDate };
 ---
-<Story kind="daily" title={data.title} dek={data.dek} pubDate={data.pubDate} author={data.author} hero={data.hero} issue={data.issue}
+<Story kind="daily" title={data.title} seoTitle={data.seoTitle} dek={data.dek} pubDate={data.pubDate} author={data.author} hero={data.hero} issue={data.issue}
   readingTime={mins} summary={data.crux} summaryTitle="The 60-second crux" sources={data.sources} prev={nav(prev)} next={nav(next)}>
   <Content />
 </Story>

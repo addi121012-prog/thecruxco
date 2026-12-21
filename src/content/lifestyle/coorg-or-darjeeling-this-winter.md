@@ -1,5 +1,6 @@
 ---
 title: "Coorg or Darjeeling? India's two most-searched getaways, compared for winter"
+seoTitle: "Coorg or Darjeeling in winter? The two compared"
 dek: "The two hill towns topped Google's 2026 travel searches in India. One gives you coffee country and mild sun, the other mountain sunrises and a heritage train. Here is how to choose."
 pubDate: 2026-12-14
 category: "Travel"

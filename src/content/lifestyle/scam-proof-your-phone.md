@@ -1,5 +1,6 @@
 ---
 title: "Scam-proof your phone: the 10-minute safety check India searched for most"
+seoTitle: "Scam-proof your phone: a 10-minute safety check"
 dek: "Cybersecurity tips topped the list of tips Indians searched for in 2026. Here is a short, practical routine, and exactly where to go if a scam gets through."
 pubDate: 2026-12-15
 category: "Tech & Safety"

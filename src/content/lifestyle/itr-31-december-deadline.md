@@ -1,5 +1,6 @@
 ---
 title: "Missed the July ITR deadline? You have until 31 December. Here is what filing late costs"
+seoTitle: "Belated ITR by 31 December: what filing late costs"
 dek: "The window for a belated income tax return for FY 2025-26 closes on 31 December 2026. What you pay, what you lose, and why the revised-return rules changed this year."
 pubDate: 2026-12-17
 category: "Money"

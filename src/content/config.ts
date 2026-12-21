@@ -10,6 +10,7 @@ const articles = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().max(60).optional(), // shorter <title> for search when the headline runs past 60 characters
     dek: z.string(),
     pubDate: z.coerce.date(),
     issue: z.number(),
@@ -27,6 +28,7 @@ const lifestyle = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().max(60).optional(), // shorter <title> for search when the headline runs past 60 characters
     dek: z.string(),
     pubDate: z.coerce.date(),
     category: z.string(),
