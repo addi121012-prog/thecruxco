@@ -486,5 +486,15 @@
     "provider": "nasa",
     "w": 1600,
     "h": 1067
+  },
+  "2026-12-22": {
+    "credit": "NASA / ISS Expedition 73 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss073e0685684",
+    "title": "iss073e0685684: The city lights of New Delhi, India, underneath a starry night sky",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1067
   }
 }
