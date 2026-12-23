@@ -48,19 +48,22 @@ export function isAdmin(email?: string | null): boolean {
 
 export const LAUNCH_COUPON = { code: 'CRUXFIRST100', seats: 100, label: 'Founding 100' };
 
-// Private codes. Never shown anywhere in the UI, unlike LAUNCH_COUPON, which the
-// checkout page advertises with a seats-left bar.
-//   all   — one claim unlocks every live course, instead of just the one in hand.
-//   seats — how many people can ever claim it. Keep this small: a short code is
-//           easy to guess, and the cap is what bounds the damage if it leaks.
-//           Raise it, change the code, or delete the entry to revoke it.
+// Private team code. The code itself is never written here: it is read from the
+// TEAM_COUPON_CODE secret in Cloudflare, so it can't leak through the repository.
+// Delete the secret to switch it off, or change it to rotate the code.
+//   all   - one claim unlocks every live course, instead of just the one in hand.
+//   seats - how many people can ever claim it; this bounds the damage if it leaks.
 export interface Coupon { code: string; seats: number; label: string; all?: boolean }
-export const PRIVATE_COUPONS: Coupon[] = [
-  { code: 'SPECIAL_CRUX_26', seats: 25, label: 'Team and testers', all: true },
-];
-export function findCoupon(code: string): Coupon | null {
+export const TEAM_COUPON = { seats: 25, label: 'Team and testers', all: true };
+const TEAM_CODE_MIN_LENGTH = 12; // shorter codes are ignored: too easy to guess
+export function normaliseCode(raw: string): string {
+  return raw.trim().toUpperCase().replace(/\s+/g, '');
+}
+export function findCoupon(code: string, teamCode = ''): Coupon | null {
   if (code === LAUNCH_COUPON.code) return LAUNCH_COUPON;
-  return PRIVATE_COUPONS.find((c) => c.code === code) || null;
+  const team = normaliseCode(teamCode);
+  if (team.length >= TEAM_CODE_MIN_LENGTH && code === team) return { code: team, ...TEAM_COUPON };
+  return null;
 }
 
 export interface Course {
