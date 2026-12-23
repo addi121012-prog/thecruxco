@@ -496,5 +496,15 @@
     "provider": "nasa",
     "w": 1600,
     "h": 1067
+  },
+  "2026-12-23": {
+    "credit": "NASA / ISS Expedition 40 crew",
+    "license": "Public domain",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "sourceUrl": "https://images.nasa.gov/details/iss040e073872",
+    "title": "iss040e073872: Earth Observation (Cairo and Israel at night)",
+    "provider": "nasa",
+    "w": 1600,
+    "h": 1064
   }
 }
