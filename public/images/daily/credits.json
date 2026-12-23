@@ -468,43 +468,53 @@
     "h": 1066
   },
   "2026-12-18": {
-    "credit": "NASA / ISS Expedition 64 crew",
-    "license": "Public domain",
-    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "sourceUrl": "https://images.nasa.gov/details/iss064e046338",
-    "title": "iss064e046338: The Strait of Hormuz",
-    "provider": "nasa",
-    "w": 1600,
-    "h": 1067
+    "credit": "Kanad Sanyal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Office_Block_at_Horniman_Circle.jpg",
+    "title": "An Office Block at Horniman Circle.jpg",
+    "provider": "wikimedia",
+    "w": 1280,
+    "h": 720
   },
   "2026-12-19": {
-    "credit": "NASA / ISS Expedition 63 crew",
-    "license": "Public domain",
-    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "sourceUrl": "https://images.nasa.gov/details/iss063e002679",
-    "title": "iss063e002679: The northern tip of Oman on the Strait of Hormuz",
-    "provider": "nasa",
-    "w": 1600,
-    "h": 1067
+    "credit": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indane_LPG_cylinders_of_Tamilnadu.jpg",
+    "title": "Indane LPG cylinders of Tamilnadu.jpg",
+    "provider": "wikimedia",
+    "w": 1280,
+    "h": 720
   },
   "2026-12-22": {
-    "credit": "NASA / ISS Expedition 73 crew",
-    "license": "Public domain",
-    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "sourceUrl": "https://images.nasa.gov/details/iss073e0685684",
-    "title": "iss073e0685684: The city lights of New Delhi, India, underneath a starry night sky",
-    "provider": "nasa",
-    "w": 1600,
-    "h": 1067
+    "credit": "Balakets",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kannanelectrical.jpg",
+    "title": "Kannanelectrical.jpg",
+    "provider": "wikimedia",
+    "w": 1280,
+    "h": 720
   },
   "2026-12-23": {
-    "credit": "NASA / ISS Expedition 40 crew",
-    "license": "Public domain",
-    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "sourceUrl": "https://images.nasa.gov/details/iss040e073872",
-    "title": "iss040e073872: Earth Observation (Cairo and Israel at night)",
-    "provider": "nasa",
+    "credit": "Harshaddu",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open_(visible)_Coal_Mines.jpg",
+    "title": "Open (visible) Coal Mines.jpg",
+    "provider": "wikimedia",
+    "w": 1280,
+    "h": 720
+  },
+  "2026-12-24": {
+    "credit": "Sailko",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_02.jpg",
+    "title": "Mumbai, reserve bank of india 02.jpg",
+    "provider": "wikimedia",
     "w": 1600,
-    "h": 1064
+    "h": 900
   }
 }
