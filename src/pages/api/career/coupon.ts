@@ -3,7 +3,8 @@ import { readBody, ok, fail } from '../../../server/response';
 import { str } from '../../../server/validate';
 import { rateLimit, clientIp } from '../../../server/ratelimit';
 import { careerContext, enrol, isEnrolled, claimCoupon } from '../../../server/career/core';
-import { getCourse, findCoupon, COURSES } from '../../../config/career';
+import { getEnv } from '../../../server/db';
+import { getCourse, findCoupon, normaliseCode, COURSES } from '../../../config/career';
 export const prerender = false;
 // Applies a coupon. Every code here is 100% off, so a valid claim enrols straight away.
 export const POST: APIRoute = async ({ locals, request }) => {
@@ -13,8 +14,8 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const body = await readBody(request);
     const course = getCourse(str(body.course, 80));
     if (!course || course.status !== 'live') return fail('Course not found', 404);
-    const code = str(body.code, 40).trim().toUpperCase().replace(/\s+/g, '');
-    const coupon = code ? findCoupon(code) : null;
+    const code = normaliseCode(str(body.code, 40));
+    const coupon = code ? findCoupon(code, String(getEnv(locals).TEAM_COUPON_CODE || '')) : null;
     // An all-courses code still has the other courses to grant, so owning this one is not the end of it.
     if (!(coupon && coupon.all) && (await isEnrolled(db, user.id, course.slug))) return ok({ redirect: `/career/learn/${course.slug}/` });
     if (!(await rateLimit(db, 'ccoupon:' + user.id, 15, 3600000))) return fail('Too many attempts. Please wait a while and try again.', 429);

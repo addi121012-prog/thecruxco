@@ -30,6 +30,7 @@ Until the keys are added, checkout shows "Payments are being switched on" and ta
 
 ## 3. Optional
 - `RESEND_API_KEY` so password-reset emails are actually sent.
+- `TEAM_COUPON_CODE` (12 to 40 characters, no spaces): private code that unlocks every course for up to 25 people. Add it as a secret, never in the code. Without it, no team code works.
 
 ## Test locally
 `APP_ENV="development"` in `.dev.vars` shows a "Test mode: enrol without paying" button on checkout.
