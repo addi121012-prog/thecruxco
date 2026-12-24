@@ -118,5 +118,15 @@
     "provider": "pixnio",
     "w": 1600,
     "h": 1067
+  },
+  "thrifting-india-guide": {
+    "credit": "Marko Milivojevic (Pixnio)",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+    "sourceUrl": "https://pixnio.com/media/boutique-shopping-merchandise-fashion-hanging",
+    "title": "Boutique, shopping, merchandise, fashion, hanging",
+    "provider": "pixnio",
+    "w": 1600,
+    "h": 1067
   }
 }
