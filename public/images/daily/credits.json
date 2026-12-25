@@ -516,5 +516,15 @@
     "provider": "wikimedia",
     "w": 1600,
     "h": 900
+  },
+  "2026-12-25": {
+    "credit": "Drazen Nesic (Pixnio)",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+    "sourceUrl": "https://pixnio.com/media/grey-hands-mobile-phone-screen-cellphone",
+    "title": "Hands holding a mobile phone",
+    "provider": "pixnio",
+    "w": 1344,
+    "h": 756
   }
 }
