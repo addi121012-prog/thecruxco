@@ -128,5 +128,15 @@
     "provider": "pixnio",
     "w": 1600,
     "h": 1067
+  },
+  "yoga-for-beginners-india": {
+    "credit": "BrightonYoga (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BrightonYoga_couver_outdooryoga_hove_lawns.jpg",
+    "title": "BrightonYoga couver outdooryoga hove lawns",
+    "provider": "wikimedia",
+    "w": 1600,
+    "h": 928
   }
 }
