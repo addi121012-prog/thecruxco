@@ -526,5 +526,15 @@
     "provider": "pixnio",
     "w": 1344,
     "h": 756
+  },
+  "2026-12-26": {
+    "credit": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Srisailam_Dam_(Perspective).jpg",
+    "title": "Srisailam Dam (Perspective)",
+    "provider": "wikimedia",
+    "w": 960,
+    "h": 540
   }
 }
