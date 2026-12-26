@@ -536,5 +536,15 @@
     "provider": "wikimedia",
     "w": 960,
     "h": 540
+  },
+  "2026-12-27": {
+    "credit": "Adbh266",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Komatipally_Toll_Plaza.jpg",
+    "title": "Komatipally Toll Plaza",
+    "provider": "wikimedia",
+    "w": 1600,
+    "h": 900
   }
 }
