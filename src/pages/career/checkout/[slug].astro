@@ -58,7 +58,7 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
       </form>
       <div class="cx-err" id="err" role="alert"></div>
       <button class="cx-btn cx-btn--block" id="pay" type="button" data-slug={slug}>Pay {inr(p.price)} securely</button>
-      <div class="cx-secure">UPI · Cards · Netbanking · Wallets, processed by Razorpay</div>
+      <div class="cx-secure">UPI · Cards · Netbanking, processed by Razorpay</div>
       {payReady && testMode && (
         <div class="cx-note">
           <strong>Test mode — no real money moves.</strong>
