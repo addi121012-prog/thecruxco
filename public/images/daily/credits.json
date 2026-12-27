@@ -546,5 +546,15 @@
     "provider": "wikimedia",
     "w": 1600,
     "h": 900
+  },
+  "2026-12-28": {
+    "credit": "Hans Vivek (Unsplash)",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Park_Extension,_New_Delhi,_India_(Unsplash).jpg",
+    "title": "Green Park Extension, New Delhi, India",
+    "provider": "wikimedia",
+    "w": 960,
+    "h": 540
   }
 }
