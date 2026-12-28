@@ -3,6 +3,7 @@ import Section from '../../layouts/Section.astro';
 import { COURSES, BUNDLES, OFFER_LABEL, CAREER, CATEGORIES, COURSE_CATEGORY, priceOf, getCourse, bundleValue, BUNDLE_CHECKOUT } from '../../config/career';
 import { COURSE_CONTENT } from '../../courses/index';
 import CommunityWidget from '../../components/CommunityWidget.astro';
+import { safeJson } from '../../server/security';
 
 const desc = 'The Crux Career: short, hands-on courses for professionals and students, with an exercise in every lesson, lifetime access and a verifiable certificate. Ten courses open now across product, AI, leadership, data, projects, growth and career skills.';
 const live = COURSES.filter((c) => c.status === 'live');
@@ -35,6 +36,12 @@ const faqs: [string, string][] = [
   ['How do I pay?', 'Securely through Razorpay: UPI, debit or credit card or netbanking. You get access the moment the payment goes through.'],
   ['Can I get a refund?', 'Yes. You get a full refund if you ask within 7 days of purchase, no questions asked.'],
 ];
+// FAQPage JSON-LD built from the same questions shown on the page, word for word.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 ---
 <Section
   title="The Crux Career"
@@ -250,6 +257,7 @@ const faqs: [string, string][] = [
           </details>
         ))}
       </div>
+      <script type="application/ld+json" set:html={safeJson(faqSchema)} />
     </section>
 
     <section class="close">
