@@ -556,5 +556,15 @@
     "provider": "wikimedia",
     "w": 960,
     "h": 540
+  },
+  "2026-12-29": {
+    "credit": "Bicanski (Pixnio)",
+    "license": "Public domain (CC0)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://pixnio.com/transportation-vehicles/cars-automobile/dashboard-speed-limit-speedometer-odometer-instrument-car-device-control",
+    "title": "Dashboard, speed limit, speedometer",
+    "provider": "pixnio",
+    "w": 1600,
+    "h": 900
   }
 }
