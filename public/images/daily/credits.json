@@ -566,5 +566,15 @@
     "provider": "pixnio",
     "w": 1600,
     "h": 900
+  },
+  "2026-12-30": {
+    "credit": "Press Information Bureau (PIB), Ministry of Railways",
+    "license": "GODL-India",
+    "licenseUrl": "https://www.data.gov.in/Godl",
+    "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163368",
+    "title": "Steel bridge over NH-48 near Nadiad for the Mumbai-Ahmedabad bullet train",
+    "provider": "pib",
+    "w": 1600,
+    "h": 900
   }
 }
