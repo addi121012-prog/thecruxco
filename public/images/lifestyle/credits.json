@@ -178,5 +178,15 @@
     "provider": "pixnio",
     "w": 1536,
     "h": 1024
+  },
+  "learn-chess-as-an-adult": {
+    "credit": "The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/1986",
+    "title": "Chess set (India, ca. 1800)",
+    "provider": "metmuseum",
+    "w": 1600,
+    "h": 1067
   }
 }
