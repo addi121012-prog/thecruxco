@@ -576,5 +576,15 @@
     "provider": "pib",
     "w": 1600,
     "h": 900
+  },
+  "2026-12-31": {
+    "credit": "Press Information Bureau (PIB), Ministry of Road Transport and Highways",
+    "license": "GODL-India",
+    "licenseUrl": "https://www.data.gov.in/Godl",
+    "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+    "title": "New expressway through farmland, from a June 2026 PIB note on India's highway network",
+    "provider": "pib",
+    "w": 1200,
+    "h": 675
   }
 }
