@@ -586,5 +586,15 @@
     "provider": "pib",
     "w": 1200,
     "h": 675
+  },
+  "2027-01-01": {
+    "credit": "Ubahnverleih",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:30C3_Congress_Sim_card.jpg",
+    "title": "A SIM card in its plastic carrier, resting on a laptop",
+    "provider": "wikimedia",
+    "w": 1280,
+    "h": 720
   }
 }
