@@ -596,5 +596,15 @@
     "provider": "wikimedia",
     "w": 1280,
     "h": 720
+  },
+  "2027-01-02": {
+    "credit": "Sahil Dhiman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mobile_tower_in_fields_in_Punjab.jpg",
+    "title": "Two mobile phone towers among trees and green fields in Punjab",
+    "provider": "wikimedia",
+    "w": 1600,
+    "h": 900
   }
 }
