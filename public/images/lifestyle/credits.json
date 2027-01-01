@@ -208,5 +208,15 @@
     "provider": "pixnio",
     "w": 1600,
     "h": 946
+  },
+  "online-shopping-rules-fake-discounts": {
+    "credit": "Bicanski (Pixnio)",
+    "license": "Public domain",
+    "licenseUrl": "https://pixnio.com/license",
+    "sourceUrl": "https://pixnio.com/media/sale-sign-shop-shopping-marketing",
+    "title": "Sale up to 50% discount sign in shop",
+    "provider": "pixnio",
+    "w": 1344,
+    "h": 896
   }
 }
